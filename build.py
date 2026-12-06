@@ -62,6 +62,9 @@ UI = {
         "products_lede": "หนังสือ อีบุ๊ก และคู่มือที่เขียนและออกแบบเอง — ซื้อผ่านอีเมลได้เลย",
         "about_title": "เกี่ยวกับ Between Lines",
         "contact_title": "ติดต่อเรา",
+        "nav_privacy": "นโยบายความเป็นส่วนตัว",
+        "nav_terms": "ข้อกำหนดการใช้บริการ",
+        "legal_label": "ข้อมูลทางกฎหมาย",
         "contact_lede": "มีคำถามเรื่องหนังสือ คำขอทำคอนเทนต์ หรืออยากร่วมงานกัน — ส่งข้อความมาได้เลย",
         "email": "อีเมล",
         "social": "ช่องทางอื่น",
@@ -140,6 +143,9 @@ UI = {
         "products_lede": "Books, e-books and guides we write and design ourselves — order by email.",
         "about_title": "About Between Lines",
         "contact_title": "Contact",
+        "nav_privacy": "Privacy policy",
+        "nav_terms": "Terms of service",
+        "legal_label": "Legal",
         "contact_lede": "Questions about a book, a content request, or a collaboration — send a message.",
         "email": "Email",
         "social": "Elsewhere",
@@ -233,6 +239,8 @@ PAGE_PATHS = {
     "products": "products/",
     "about": "about/",
     "contact": "contact/",
+    "privacy": "privacy/",
+    "terms": "terms/",
 }
 
 
@@ -564,7 +572,13 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
     <div class="social-row">%(social_chips)s</div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© %(year)s %(brand_name)s</p>
+    <div class="footer-legal-row">
+      <p>© %(year)s %(brand_name)s</p>
+      <nav class="legal-links" aria-label="%(legal_label)s">
+        <a href="%(privacy_url)s">%(privacy_label)s</a>
+        <a href="%(terms_url)s">%(terms_label)s</a>
+      </nav>
+    </div>
     <p class="disclaimer">%(disclaimer)s</p>
   </div>
 </footer>
@@ -605,6 +619,11 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "products_url": esc(rel(url, page_url(lang, "products"))),
         "manual": esc(t["nav_cta"]),
         "year": str(date.today().year),
+        "legal_label": esc(t["legal_label"]),
+        "privacy_url": esc(rel(url, page_url(lang, "privacy"))),
+        "privacy_label": esc(t["nav_privacy"]),
+        "terms_url": esc(rel(url, page_url(lang, "terms"))),
+        "terms_label": esc(t["nav_terms"]),
         "follow": esc(t["follow"]),
         "handle": esc(socials[0].get("handle", "") if socials else ""),
         "social_chips": social_chips,
@@ -1812,6 +1831,38 @@ def modals_html(lang: str) -> str:
     }
 
 
+def render_legal(lang: str, name: str, site: dict) -> str:
+    data = load_page(name)
+    url = page_url(lang, name)
+    title = data["title"][lang]
+    body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, {})
+    toc = render_toc(heads, lang)
+    lede = data[lang].get("lede", "")
+    body = ('<header class="page-head"><h1>%s</h1>%s</header>'
+            '<section class="section">%s<div class="prose legal">%s</div></section>'
+            % (esc(title),
+               '<p class="lede">%s</p>' % esc(lede) if lede else "",
+               toc, body_html))
+    base = site["base_url"].rstrip("/")
+    head = head_block(
+        lang=lang, url=url,
+        title=data["seo"][lang]["title"],
+        description=data["seo"][lang]["description"],
+        site=site, page_type="website",
+        alternates={"th": page_url("th", name), "en": page_url("en", name)},
+        structured=[{
+            "@type": "WebPage", "name": title, "url": base + "/" + url,
+            "inLanguage": SCHEMA_LANG[lang],
+            "description": data["seo"][lang]["description"],
+            "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
+        }, breadcrumb(lang, site, name, title)],
+        image={"path": "assets/img/og-%s-%s.jpg" % (name, lang),
+               "width": 1200, "height": 630, "alt": title},
+    )
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], name)), active="")
+
+
 def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
     data = load_page("about")
     url = page_url(lang, "about")
@@ -1860,7 +1911,7 @@ def render_sitemap(posts: list, site: dict) -> str:
     newest = posts[0]["date"] if posts else "2026-01-01"
 
     add(url_for("th"), url_for("en"), newest, "1.0")
-    for name in ("articles", "products", "about", "contact"):
+    for name in ("articles", "products", "about", "contact", "privacy", "terms"):
         add(page_url("th", name), page_url("en", name), newest, "0.7")
     for post in posts:
         lastmod = post.get("updated") or post["date"]
@@ -1974,6 +2025,10 @@ def build(quiet: bool = False) -> int:
         "en/about/index.html": render_about("en", posts, by_slug, site),
         "contact/index.html": render_contact("th", site),
         "en/contact/index.html": render_contact("en", site),
+        "privacy/index.html": render_legal("th", "privacy", site),
+        "en/privacy/index.html": render_legal("en", "privacy", site),
+        "terms/index.html": render_legal("th", "terms", site),
+        "en/terms/index.html": render_legal("en", "terms", site),
     }
     for post in posts:
         pages["post/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
@@ -2031,7 +2086,7 @@ def build(quiet: bool = False) -> int:
         fh.write(mode + "\n")
 
     if not quiet:
-        count = 10 + len(posts) * 2
+        count = 14 + len(posts) * 2
         print("built %d pages + sitemap/robots -> %s" % (count, OUT_DIR))
         warnings = check_seo(posts, site)
         if warnings:

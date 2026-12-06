@@ -1,0 +1,22 @@
+{
+  "title": {
+    "th": "ข้อกำหนดการใช้บริการ",
+    "en": "Terms of service"
+  },
+  "seo": {
+    "th": {
+      "title": "ข้อกำหนดการใช้บริการ — CalmBeforeClick",
+      "description": "เงื่อนไขการซื้อคู่มือดิจิทัล สิทธิ์การใช้งาน นโยบายคืนเงิน และข้อจำกัดความรับผิด — อ่านให้ครบก่อนสั่งซื้อ"
+    },
+    "en": {
+      "title": "Terms of service — CalmBeforeClick",
+      "description": "Purchase terms for the digital manual, licence, refund policy and limitation of liability — please read before you buy."
+    }
+  },
+  "th": {
+    "lede": "เงื่อนไขการซื้อ สิทธิ์การใช้งาน และสิ่งที่เราไม่ได้สัญญาไว้"
+  },
+  "en": {
+    "lede": "How purchasing works, what the licence allows, and what we do not promise."
+  }
+}

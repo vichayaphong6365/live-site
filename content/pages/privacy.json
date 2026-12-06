@@ -1,0 +1,22 @@
+{
+  "title": {
+    "th": "นโยบายความเป็นส่วนตัว",
+    "en": "Privacy policy"
+  },
+  "seo": {
+    "th": {
+      "title": "นโยบายความเป็นส่วนตัว — CalmBeforeClick",
+      "description": "CalmBeforeClick เก็บข้อมูลอะไร ใช้ทำอะไร เก็บนานแค่ไหน และคุณจะขอดู แก้ไข หรือลบข้อมูลของตัวเองได้อย่างไร — อธิบายครบตาม PDPA"
+    },
+    "en": {
+      "title": "Privacy policy — CalmBeforeClick",
+      "description": "What CalmBeforeClick collects, why we collect it, how long we keep it, and how to access, correct or delete your data — written to match Thailand's PDPA."
+    }
+  },
+  "th": {
+    "lede": "เราเก็บข้อมูลน้อยที่สุดเท่าที่จำเป็น ไม่ขายข้อมูล และคุณขอลบได้ทุกเมื่อ"
+  },
+  "en": {
+    "lede": "We collect the minimum we need, never sell it, and delete it whenever you ask."
+  }
+}
