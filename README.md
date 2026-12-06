@@ -102,3 +102,13 @@ python tools\make_product_image.py
 
 เหมือนเดิม — push `main` แล้ว `.github/workflows/deploy.yml` build + deploy เอง
 ก่อนขึ้นจริงควรอัปเดต `base_url` ผ่าน `SITE_BASE_URL` ใน workflow ให้ตรงโดเมน
+
+## Performance (สรุป)
+
+- CSS inline ลง `<head>` ทุกหน้า — ไม่มี render-blocking stylesheet
+- ฟอนต์ self-host + preload เฉพาะ `sarabun-700` (ไทย+ละติน, 21 KB) ที่ H1 ใช้
+- Hero H1 ใช้ sans (Sarabun) ไม่ใช่ Merriweather 48 KB — LCP มือถือ 1.0s
+- ไม่ preload รูปใต้ fold (หน้าแรกมีแค่ฟอนต์), `/articles/` preload รูป featured
+- รูปสินค้า 600 / 450 px (WebP 15 / 10 KB) + `sizes` ให้เดสก์ท็อปเลือก 450w
+- `public\_headers` ใส่ `Cache-Control: immutable` ให้ `/assets/*`
+  (GitHub Pages ไม่สนใจไฟล์นี้ — ถ้าย้ายไป Cloudflare Pages / Netlify จะมีผลทันที)
