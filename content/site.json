@@ -9,12 +9,12 @@
       "en": "Every message is answered within 24 working hours."
     },
     "social": [
-      { "label": "YouTube", "handle": "@calmbeforeclick", "url": "" },
-      { "label": "X", "handle": "@calmbeforeclick", "url": "" },
-      { "label": "Instagram", "handle": "@calmbeforeclick", "url": "" },
-      { "label": "TikTok", "handle": "@calmbeforeclick", "url": "" },
-      { "label": "Facebook", "handle": "@calmbeforeclick", "url": "" },
-      { "label": "Threads", "handle": "@calmbeforeclick", "url": "" }
+      { "label": "YouTube", "handle": "@calmbeforeclick", "url": "https://www.youtube.com/@calmbeforeclick" },
+      { "label": "X", "handle": "@calmbeforeclick", "url": "https://x.com/calmbeforeclick" },
+      { "label": "Instagram", "handle": "@calmbeforeclick", "url": "https://www.instagram.com/calmbeforeclick" },
+      { "label": "TikTok", "handle": "@calmbeforeclick", "url": "https://www.tiktok.com/@calmbeforeclick" },
+      { "label": "Facebook", "handle": "@calmbeforeclick", "url": "https://www.facebook.com/calmbeforeclick" },
+      { "label": "Threads", "handle": "@calmbeforeclick", "url": "https://www.threads.net/@calmbeforeclick" }
     ]
   },
   "tags": {

@@ -603,6 +603,40 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 .footer-bottom p { margin: 0; font-size: .78rem; color: var(--muted); }
 .footer-bottom .disclaimer { max-width: 72ch; }
 
+/* follow strip */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.footer-social p { margin: 0; font-size: .82rem; color: var(--muted); }
+.footer-social .handle { color: var(--text); font-weight: 600; }
+.social-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .42em .9em;
+  font-size: .82rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: color .18s, border-color .18s;
+}
+.social-chip .arrow {
+  color: var(--muted);
+  font-size: .9em;
+  transition: transform .18s, color .18s;
+}
+.social-chip:hover { color: var(--accent); border-color: var(--accent); }
+.social-chip:hover .arrow { transform: translate(2px, -2px); color: var(--accent); }
+
 /* =========================================================
    Responsive
    ========================================================= */
@@ -1068,6 +1102,7 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
   .hero-media { order: -1; }
   .hero-media svg { max-width: 300px; margin: 0 auto; }
   .footer-grid { grid-template-columns: 1fr; gap: 26px; padding-bottom: 28px; }
+  .footer-social { justify-content: flex-start; padding: 18px 0; }
   .product-split, .product-hero, .quote-grid,
   .contact-layout, .newsletter, .featured { grid-template-columns: 1fr; }
   .featured-media { min-height: 200px; }

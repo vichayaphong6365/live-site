@@ -55,6 +55,7 @@ UI = {
         "nav_contact": "ติดต่อเรา",
         "menu": "เมนู",
         "reach": "ช่องทาง",
+        "follow": "ติดตาม",
         "latest": "บทความล่าสุด",
         "view_all": "ดูทั้งหมด",
         "products_title": "หนังสือและคู่มือ",
@@ -128,6 +129,7 @@ UI = {
         "nav_contact": "Contact",
         "menu": "Menu",
         "reach": "Reach us",
+        "follow": "Follow",
         "latest": "Latest articles",
         "view_all": "View all",
         "products_title": "Books & guides",
@@ -466,6 +468,14 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
                      esc(rel(url, "assets/brand/logo-dark.svg")), esc(site["name"])))
     lang_attr = "th" if lang == "th" else "en"
 
+    socials = [s for s in ((site.get("contact") or {}).get("social") or []) if s.get("url")]
+    social_chips = "".join(
+        '<a class="social-chip" href="%s" rel="noopener" target="_blank">%s'
+        '<span class="arrow" aria-hidden="true">↗</span></a>'
+        % (esc(s["url"]), esc(s.get("label", "")))
+        for s in socials
+    )
+
     return """<!doctype html>
 <html lang="%(lang)s" data-theme="light">
 <head>
@@ -520,6 +530,10 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
       </ul>
     </div>
   </div>
+  <div class="wrap footer-social">
+    <p>%(follow)s <span class="handle">%(handle)s</span></p>
+    <div class="social-row">%(social_chips)s</div>
+  </div>
   <div class="wrap footer-bottom">
     <p>© %(year)s %(brand_name)s</p>
     <p class="disclaimer">%(disclaimer)s</p>
@@ -562,6 +576,9 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "products_url": esc(rel(url, page_url(lang, "products"))),
         "manual": esc(t["nav_cta"]),
         "year": str(date.today().year),
+        "follow": esc(t["follow"]),
+        "handle": esc(socials[0].get("handle", "") if socials else ""),
+        "social_chips": social_chips,
         "disclaimer": esc(site[lang].get("disclaimer", "")),
         "footer": esc(site[lang]["footer"]),
     }
@@ -1063,7 +1080,8 @@ def render_home(lang: str, posts: list, site: dict) -> str:
     structured = [
         {"@type": "WebSite", "name": site["name"], "url": base + "/",
          "inLanguage": SCHEMA_LANG[lang], "description": s["tagline"]},
-        {"@type": "Organization", "name": site["author"], "url": base + "/"},
+        {"@type": "Organization", "name": site["author"], "url": base + "/",
+         "sameAs": [x["url"] for x in ((site.get("contact") or {}).get("social") or []) if x.get("url")]},
         {"@type": "Product", "name": loc(prod["title"], lang),
          "description": loc(prod["subtitle"], lang),
          "brand": {"@type": "Brand", "name": site["name"]},
