@@ -1022,7 +1022,7 @@ def jpeg_size(path: str) -> tuple[int, int]:
     return 0, 0
 
 
-def product_visual(lang: str, url: str, product: dict) -> str:
+def product_visual(lang: str, url: str, product: dict, eager: bool = False) -> str:
     """Real mockup if it exists, otherwise the CSS book fallback."""
     big = os.path.join(ASSETS_DIR, "img", "product-cover-full.jpg")
     small = os.path.join(ASSETS_DIR, "img", "product-cover-half.jpg")
@@ -1032,6 +1032,7 @@ def product_visual(lang: str, url: str, product: dict) -> str:
     width, height = jpeg_size(big)
     small_w, _small_h = jpeg_size(small)
     sizes = "(max-width: 900px) 62vw, 300px"
+    loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
 
     def srcset(ext):
         return "%s %dw, %s %dw" % (
@@ -1041,11 +1042,11 @@ def product_visual(lang: str, url: str, product: dict) -> str:
     return ('<picture>'
             '<source type="image/webp" srcset="%s" sizes="%s">'
             '<img src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" '
-            'loading="lazy" decoding="async">'
+            '%s decoding="async">'
             "</picture>"
             % (srcset("webp"), sizes,
                esc(rel(url, "assets/img/product-cover-half.jpg")), srcset("jpg"), sizes,
-               width, height, esc(loc(product.get("title"), lang))))
+               width, height, esc(loc(product.get("title"), lang)), loading))
 
 
 def book_cover(product: dict, lang: str, tone: int = 1) -> str:
@@ -1183,8 +1184,9 @@ def render_home(lang: str, posts: list, site: dict) -> str:
 </li>""" % (esc(p["num"]), esc(loc(p["title"], lang)), esc(loc(p["body"], lang)))
         for p in home["pillars"]["items"])
 
-    cards = "".join(post_card(p, lang, url, site, eager=i < 3, priority=(i == 0))
-                    for i, p in enumerate(posts[:3]))
+    # the insight cards sit far below the fold — never compete with the hero
+    cards = "".join(post_card(p, lang, url, site)
+                    for p in posts[:3])
 
     testimonials = "".join("""<figure class="testimonial">
   <blockquote>%s</blockquote>
@@ -1348,7 +1350,7 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
             "read_more": esc(t["read_article"]),
         }
 
-    cards = "".join(post_card(p, lang, url, site, eager=i < 2, priority=(i == 0))
+    cards = "".join(post_card(p, lang, url, site, eager=(i == 0), priority=(i == 0))
                     for i, p in enumerate(rest))
 
     by_tag: dict = {}
@@ -1612,7 +1614,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "price_full": esc("฿%s" % p.get("price_full", "")),
         "cta": esc(loc(p["cta"], lang)),
         "cta2": esc(loc(p["cta2"], lang)),
-        "cover": product_visual(lang, url, p),
+        "cover": product_visual(lang, url, p, eager=True),
         "problem_title": esc(loc(p["problem_title"], lang)),
         "problem_cards": problem_cards,
         "curriculum_title": esc(loc(p["curriculum_title"], lang)),

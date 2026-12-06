@@ -119,5 +119,7 @@ python tools\make_product_image.py
 - Hero H1 ใช้ sans (Sarabun) ไม่ใช่ Merriweather 48 KB — LCP มือถือ 1.0s
 - ไม่ preload รูปใต้ fold (หน้าแรกมีแค่ฟอนต์), `/articles/` preload รูป featured
 - รูปสินค้า 600 / 450 px (WebP 15 / 10 KB) + `sizes` ให้เดสก์ท็อปเลือก 450w
+- รูปใต้ fold ทั้งหมด `loading="lazy"` + `decoding="async"` — เฉพาะ hero / featured ที่ eager
+  (หน้าแรกโหลดรูปแค่ ~6 ใบ ~38 KB, `/products/` 3 ใบ ~12 KB ก่อนเลื่อนจอ)
 - `public\_headers` ใส่ `Cache-Control: immutable` ให้ `/assets/*`
   (GitHub Pages ไม่สนใจไฟล์นี้ — ถ้าย้ายไป Cloudflare Pages / Netlify จะมีผลทันที)
