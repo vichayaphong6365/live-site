@@ -706,6 +706,7 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 
 .hero-band h1 {
   margin: 0 0 .5em;
+  font-family: var(--sans);
   font-size: clamp(1.95rem, 3.9vw, 3.15rem);
   line-height: 1.14;
   letter-spacing: -.025em;
@@ -744,7 +745,7 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   border-top: 1px solid rgba(251, 246, 239, .12);
 }
 .hero-stats li { display: flex; flex-direction: column; gap: 2px; }
-.hero-stats strong { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; color: #fbf6ef; }
+.hero-stats strong { font-family: var(--sans); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: #fbf6ef; }
 .hero-stats span {
   font-size: .67rem;
   letter-spacing: .1em;
@@ -779,7 +780,8 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 }
 .breath-core {
   position: relative;
-  font-family: var(--serif);
+  font-family: var(--sans);
+  font-weight: 700;
   font-size: clamp(2.8rem, 5.5vw, 3.8rem);
   line-height: 1;
   color: #fbf6ef;
