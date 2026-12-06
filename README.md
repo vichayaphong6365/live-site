@@ -35,7 +35,8 @@ live-site\
 ├─ tools\
 │  ├─ fetch_images.py     ดึงรูป CC0 จาก Openverse
 │  ├─ preview_candidates.py  ดูตัวอย่างรูปก่อนเลือก
-│  └─ make_variants.py    สร้าง variant 5 ขนาด × AVIF/WebP/JPEG
+│  ├─ make_variants.py    สร้าง variant 5 ขนาด × AVIF/WebP/JPEG
+│  └─ make_favicon.py     สร้าง favicon (svg / ico / apple-touch-icon)
 └─ public\                ★ ไฟล์เว็บที่ generate แล้ว (ลบทิ้งได้ สร้างใหม่ได้)
    ├─ index.html                 หน้าแรก TH          → /
    ├─ en\index.html              หน้าแรก EN          → /en/

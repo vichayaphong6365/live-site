@@ -282,6 +282,9 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="%(icon_svg)s" type="image/svg+xml">
+<link rel="icon" href="%(icon_ico)s" sizes="any">
+<link rel="apple-touch-icon" href="%(icon_apple)s">
 <script>try{var t=localStorage.getItem("bl-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 %(head)s
 <link rel="stylesheet" href="%(css)s">
@@ -315,6 +318,9 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "body": body,
         "css": esc(rel(url, "assets/style.css")),
         "js": esc(rel(url, "assets/app.js")),
+        "icon_svg": esc(rel(url, "assets/favicon.svg")),
+        "icon_ico": esc(rel(url, "favicon.ico")),
+        "icon_apple": esc(rel(url, "assets/apple-touch-icon.png")),
         "skip": esc(t["skip"]),
         "home": esc(home),
         "brand": brand_html,
@@ -844,6 +850,12 @@ def build(quiet: bool = False) -> int:
             for name in filenames:
                 full = os.path.join(dirpath, name)
                 generated.add(os.path.relpath(full, OUT_DIR).replace(os.sep, "/"))
+
+    # legacy /favicon.ico at the site root
+    icon = os.path.join(ASSETS_DIR, "favicon.ico")
+    if os.path.exists(icon):
+        shutil.copyfile(icon, os.path.join(OUT_DIR, "favicon.ico"))
+        generated.add("favicon.ico")
 
     for stale in sorted(previous - generated):
         try:

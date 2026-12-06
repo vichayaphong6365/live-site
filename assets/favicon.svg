@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Between Lines">
+  <rect width="64" height="64" rx="14" fill="#B4532A"/>
+  <path d="M22 14h20v38l-10-8-10 8z" fill="#FFF8F2"/>
+  <path d="M27 23h10M27 29h10" stroke="#B4532A" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
