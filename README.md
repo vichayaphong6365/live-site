@@ -112,8 +112,23 @@ python tools\make_product_image.py
 เหมือนเดิม — push `main` แล้ว `.github/workflows/deploy.yml` build + deploy เอง
 ก่อนขึ้นจริงควรอัปเดต `base_url` ผ่าน `SITE_BASE_URL` ใน workflow ให้ตรงโดเมน
 
-## ย้ายไป Cloudflare Pages (ฟรี — auto deploy + cache immutable)
+## Cloudflare Workers (static assets) — ทางที่ dashboard เสนอตอนนี้
 
+ถ้าเลือก **Workers** แทน Pages ต้องมี `wrangler.toml` (มีอยู่ใน repo แล้ว) และตั้งค่า:
+
+| ช่อง (Settings → Build) | ค่า |
+|---|---|
+| Build command | `python build.py` |
+| Deploy command | `npx wrangler deploy` |
+| Environment variable | `SITE_BASE_URL` = `https://<worker>.<account>.workers.dev` |
+
+`wrangler.toml` กำหนด `[assets] directory = "./public"`, `not_found_handling = "404-page"`
+(ใช้ `public/404.html` เป็นหน้า 404 จริง) และ `html_handling = "auto-trailing-slash"`
+
+> `name` ใน `wrangler.toml` ต้องตรงกับชื่อ Worker ใน dashboard ไม่งั้นจะไปสร้างตัวใหม่
+> ไฟล์ `_headers` / `_redirects` ใน `public/` ทำงานเหมือนบน Pages
+
+## ย้ายไป Cloudflare Pages (ฟรี — auto deploy + cache immutable)
 Cloudflare Pages ต่อ repo แล้ว build/deploy เองทุกครั้งที่ push `main` (เหมือน GitHub Actions)
 แต่ได้ `Cache-Control: immutable` จาก `_headers`, bandwidth ไม่จำกัด และ preview URL ต่อ PR
 

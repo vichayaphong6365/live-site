@@ -1,0 +1,19 @@
+# Cloudflare Workers (static assets) — deploy config
+#
+# Dashboard → Workers & Pages → <project> → Settings:
+#   Build command   : python build.py
+#   Deploy command  : npx wrangler deploy
+#   Env variable    : SITE_BASE_URL = https://<worker>.<account>.workers.dev
+#
+# `name` must match the Worker name shown in the dashboard.
+
+name = "calmbeforeclick"
+compatibility_date = "2026-12-06"
+workers_dev = true
+
+[assets]
+directory = "./public"
+# serve public/404.html with a real 404 status for unknown paths
+not_found_handling = "404-page"
+# /articles/ -> public/articles/index.html, /articles -> /articles/
+html_handling = "auto-trailing-slash"
