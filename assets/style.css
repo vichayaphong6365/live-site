@@ -13,6 +13,7 @@
   --accent: #8c4e29;
   --accent-ink: #6d3a1c;
   --accent-soft: #ffdbca;
+  --band: #f6ebdf;
   --on-accent: #fffaf6;
   --shadow: 0 1px 2px rgba(31, 26, 18, .05), 0 14px 34px -20px rgba(31, 26, 18, .30);
   --r: 16px;
@@ -32,6 +33,7 @@ html[data-theme="dark"] {
   --accent: #e29b6f;
   --accent-ink: #f0b488;
   --accent-soft: #2e211a;
+  --band: #2a211b;
   --on-accent: #1a1412;
   --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 18px 40px -22px rgba(0, 0, 0, .85);
 }
@@ -1266,7 +1268,16 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 /* =========================================================
    Sections, static pages, products, contact
    ========================================================= */
-.section { margin: 0 0 56px; padding: 0; }
+.section {
+  margin-block: 0;
+  padding-block: clamp(26px, 3.4vw, 44px);
+}
+/* full-bleed tinted band (extends to the viewport edges, clipped) */
+.section.band {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
 .section[id] { scroll-margin-top: 84px; }
 .section .grid { padding-bottom: 0; }
 

@@ -458,6 +458,17 @@ def footer_nav(lang: str, url: str) -> str:
                    for name, key in items)
 
 
+def zebra_bands(html: str) -> str:
+    """Give every second `.section` a full-bleed tint so pages read in bands."""
+    counter = {"n": 0}
+
+    def repl(match):
+        counter["n"] += 1
+        return match.group(0) + (" band" if counter["n"] % 2 else "")
+
+    return re.sub(r'<section class="section(?=[ "])', repl, html)
+
+
 def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
                other_url: str, active: str = "home") -> str:
     t = UI[lang]
@@ -544,7 +555,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 """ % {
         "lang": lang_attr,
         "head": head,
-        "body": body,
+        "body": zebra_bands(body),
         "css": inlined_css(url),
         "fonts": font_preloads(url),
         "js": esc(rel(url, "assets/app.js")),
@@ -1724,7 +1735,7 @@ def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
     title = data["title"][lang]
     body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, by_slug)
     toc = render_toc(heads, lang)
-    body = ('<header class="page-head"><h1>%s</h1>%s</header>%s<div class="prose">%s</div>'
+    body = ('<header class="page-head"><h1>%s</h1>%s</header><section class="section">%s<div class="prose">%s</div></section>'
             % (esc(title), '<p class="lede">%s</p>' % esc(data[lang].get("lede", ""))
                if data[lang].get("lede") else "", toc, body_html))
     base = site["base_url"].rstrip("/")
