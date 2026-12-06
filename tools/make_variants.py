@@ -24,7 +24,6 @@ RATIO = 16 / 10
 OG_SIZE = (1200, 630)
 QUALITY = {"jpg": 82, "webp": 80, "avif": 62}
 
-
 def crop_to(image, width, height):
     target = width / height
     w, h = image.size
@@ -39,6 +38,16 @@ def crop_to(image, width, height):
     return image.crop(box).resize((width, height), Image.LANCZOS)
 
 
+def variant_widths(size) -> list[int]:
+    """Never upscale: cap at the widest 16:10 crop the original can actually give."""
+    width, height = size
+    natural = min(width, int(height * RATIO))
+    natural -= natural % 20
+    widths = [w for w in WIDTHS if w < natural]
+    widths.append(natural)
+    return sorted(set(widths))
+
+
 def build(slug, quiet=False):
     src_path = os.path.join(SRC_DIR, slug + "-source.jpg")
     if not os.path.exists(src_path):
@@ -48,9 +57,10 @@ def build(slug, quiet=False):
 
     with Image.open(src_path) as raw:
         image = raw.convert("RGB")
+        widths = variant_widths(image.size)
 
         total = 0
-        for width in WIDTHS:
+        for width in widths:
             height = round(width / RATIO)
             frame = crop_to(image, width, height)
             for ext, quality in QUALITY.items():
@@ -68,7 +78,8 @@ def build(slug, quiet=False):
         total += os.path.getsize(og_path)
 
     if not quiet:
-        print("  %-32s %d files, %.1f MB" % (slug, len(WIDTHS) * 3 + 1, total / 1024 / 1024))
+        print("  %-32s %d files (%s px), %.1f MB" % (
+            slug, len(widths) * 3 + 1, "/".join(str(w) for w in widths), total / 1024 / 1024))
 
 
 def main():

@@ -56,7 +56,7 @@ public/                   ไฟล์เว็บที่ generate แล้�
 - title/description แยกหน้า, OpenGraph/Twitter, `og:image` 1200×630
 - JSON-LD: `Product` + `Offer`, `FAQPage`, `CollectionPage`, `AboutPage`, `ContactPage`, `Article`
 - sitemap.xml (พร้อม alternates) + robots.txt
-- CSS inline (ไม่มี render-blocking), รูป AVIF/WebP/JPEG 5 ขนาด, preload รูป LCP
+- CSS inline (ไม่มี render-blocking), รูป AVIF/WebP/JPEG หลายขนาด (ไม่เกินความละเอียดต้นฉบับ), preload รูป LCP
 - dark mode + คอนทราสต์ผ่าน AA (ตรวจแล้ว 0 fail)
 
 ## โลโก้และ favicon
@@ -119,6 +119,8 @@ python tools\make_product_image.py
 - Hero H1 ใช้ sans (Sarabun) ไม่ใช่ Merriweather 48 KB — LCP มือถือ 1.0s
 - ไม่ preload รูปใต้ fold (หน้าแรกมีแค่ฟอนต์), `/articles/` preload รูป featured
 - รูปสินค้า 600 / 450 px (WebP 15 / 10 KB) + `sizes` ให้เดสก์ท็อปเลือก 450w
+- รูปบทความ **ไม่ upscale เกินต้นฉบับ** — ต้นฉบับ 960px จึงได้ 400/800/960 เท่านั้น
+  (เดิม generate ถึง 2400 = ภาพเบลอปลอม ๆ แต่ไฟล์ใหญ่) → รูปรวม 4.99 MB → **1.74 MB**
 - รูปใต้ fold ทั้งหมด `loading="lazy"` + `decoding="async"` — เฉพาะ hero / featured ที่ eager
   (หน้าแรกโหลดรูปแค่ ~6 ใบ ~38 KB, `/products/` 3 ใบ ~12 KB ก่อนเลื่อนจอ)
 - `public\_headers` ใส่ `Cache-Control: immutable` ให้ `/assets/*`

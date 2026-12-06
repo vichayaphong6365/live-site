@@ -302,36 +302,56 @@ def count_internal_links(body: str) -> int:
 # responsive images
 # --------------------------------------------------------------------------
 
-IMG_WIDTHS = (400, 800, 1200, 1600, 2400)
+IMG_WIDTHS = (400, 800, 1200, 1600, 2400)  # candidates; each post only ships what its source supports
 HERO_SIZES = "(max-width: 764px) calc(100vw - 44px), 720px"
 CARD_SIZES = "(max-width: 700px) calc(100vw - 44px), (max-width: 1000px) 50vw, 33vw"
+_width_cache: dict[str, list[int]] = {}
+
+
+def image_widths(slug: str) -> list[int]:
+    """Widths actually generated for this slug (never upscaled past the source)."""
+    if slug not in _width_cache:
+        folder = os.path.join(ASSETS_DIR, "img")
+        found = []
+        prefix = slug + "-"
+        for name in os.listdir(folder):
+            if name.startswith(prefix) and name.endswith(".jpg"):
+                tail = name[len(prefix):-4]
+                if tail.isdigit():
+                    found.append(int(tail))
+        _width_cache[slug] = sorted(set(found)) or [1200]
+    return _width_cache[slug]
 
 
 def srcset(slug: str, url: str, ext: str) -> str:
     return ", ".join(
         "%s %dw" % (rel(url, "assets/img/%s-%d.%s" % (slug, width, ext)), width)
-        for width in IMG_WIDTHS
+        for width in image_widths(slug)
     )
 
 
 def picture(slug: str, alt: str, sizes: str, url: str,
             eager: bool = False, priority: bool = False) -> str:
-    """AVIF -> WebP -> JPEG, five widths, correct sizes and intrinsic ratio."""
+    """AVIF -> WebP -> JPEG at every width the source supports, with intrinsic ratio."""
     loading = "eager" if eager else "lazy"
     prio = ' fetchpriority="high"' if priority else ""
+    widths = image_widths(slug)
+    max_w = widths[-1]
+    max_h = round(max_w / 1.6)
+    fallback = max_w if 1200 not in widths else 1200
     return (
         "<picture>"
         '<source type="image/avif" srcset="%s" sizes="%s">'
         '<source type="image/webp" srcset="%s" sizes="%s">'
-        '<img src="%s" srcset="%s" sizes="%s" width="2400" height="1500" alt="%s" '
+        '<img src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" '
         'loading="%s" decoding="async"%s>'
         "</picture>"
     ) % (
         esc(srcset(slug, url, "avif")), esc(sizes),
         esc(srcset(slug, url, "webp")), esc(sizes),
-        esc(rel(url, "assets/img/%s-1200.jpg" % slug)),
+        esc(rel(url, "assets/img/%s-%d.jpg" % (slug, fallback))),
         esc(srcset(slug, url, "jpg")), esc(sizes),
-        esc(alt), loading, prio,
+        max_w, max_h, esc(alt), loading, prio,
     )
 
 
