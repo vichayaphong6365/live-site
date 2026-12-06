@@ -107,10 +107,19 @@ python tools\make_product_image.py
 | รีวิวในหน้าแรก | ข้อความตัวอย่างจากสเปก — **ต้องเปลี่ยนเป็นรีวิวจริง** ก่อนเผยแพร่ |
 | ฟอนต์ | **self-host แล้ว** — Merriweather 700 (latin) + Sarabun 400/600/700 (thai+latin) ใน `assets\fonts\` (110 KB) พร้อม OFL licence, `font-display: swap`, preload 2 ไฟล์ |
 
-## Deploy (GitHub Pages)
+## Deploy
 
-เหมือนเดิม — push `main` แล้ว `.github/workflows/deploy.yml` build + deploy เอง
-ก่อนขึ้นจริงควรอัปเดต `base_url` ผ่าน `SITE_BASE_URL` ใน workflow ให้ตรงโดเมน
+**Production: Cloudflare Workers (static assets)**
+`https://calmbeforeclick.vichayaphong6365.workers.dev` — push `main` แล้ว Workers Builds
+รัน `python build.py` + `npx wrangler deploy` เอง (ตั้งค่าใน `wrangler.toml`)
+
+`base_url` ฝังอยู่ใน `content/site.json` แล้ว → ไม่ต้องตั้ง env ใน dashboard
+(ถ้าตั้ง `SITE_BASE_URL` ใน dashboard ด้วย ค่านั้นจะ override)
+
+### GitHub Pages (เดิม — ยังเปิดอยู่เป็น backup)
+
+`.github/workflows/deploy.yml` ยัง build + deploy ไปที่ `vichayaphong6365.github.io/live-site/`
+ทุกครั้งที่ push ถ้าไม่ต้องการให้มีสองโดเมน serving เนื้อหาเดียวกัน ให้ลบ/ปิด workflow นี้
 
 ## Cloudflare Workers (static assets) — ทางที่ dashboard เสนอตอนนี้
 
