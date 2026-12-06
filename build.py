@@ -982,13 +982,11 @@ def render_home(lang: str, posts: list, site: dict) -> str:
 
     lead = next((p for p in posts if p.get("image")), None)
     home_image = None
-    home_preload = ""
     if lead:
         home_image = {"path": "assets/img/%s-og.jpg" % lead["slug"],
                       "width": 1200, "height": 630, "alt": s["tagline"]}
-        home_preload = ('<link rel="preload" as="image" type="image/avif" '
-                        'imagesrcset="%s" imagesizes="%s">\n'
-                        % (esc(srcset(lead["slug"], url, "avif")), esc(CARD_SIZES)))
+    # no image preload here: the cards sit below the fold while the hero text is
+    # the LCP element, so preloading them only competes for bandwidth
 
     structured = [
         {"@type": "WebSite", "name": site["name"], "url": base + "/",
@@ -1007,7 +1005,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         lang=lang, url=url, title=s["seo_title"], description=s["seo_description"],
         site=site, page_type="website",
         alternates={"th": url_for("th"), "en": url_for("en")},
-        structured=structured, image=home_image, preload=home_preload,
+        structured=structured, image=home_image,
     )
 
     problem_cards = "".join("""<article class="problem-card">
