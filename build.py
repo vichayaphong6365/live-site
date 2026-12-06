@@ -975,6 +975,36 @@ def newsletter_block(lang: str, title: str, body: str, compact: bool = False) ->
 # home
 # --------------------------------------------------------------------------
 
+def hero_art() -> str:
+    """Hand-drawn inline SVG: a noisy chart settling into one calm line. ~1 KB, no request."""
+    return """<figure class="hero-media" aria-hidden="true">
+  <svg viewBox="0 0 400 300" role="presentation" focusable="false">
+    <rect width="400" height="300" rx="22" fill="var(--accent-soft)"></rect>
+    <g stroke="currentColor" stroke-width="2" opacity=".26">
+      <line x1="56" y1="92" x2="56" y2="176"></line>
+      <rect x="48" y="110" width="16" height="46" rx="2" fill="currentColor" stroke="none"></rect>
+      <line x1="88" y1="78" x2="88" y2="168"></line>
+      <rect x="80" y="96" width="16" height="52" rx="2" fill="currentColor" stroke="none"></rect>
+      <line x1="120" y1="104" x2="120" y2="196"></line>
+      <rect x="112" y="124" width="16" height="54" rx="2" fill="currentColor" stroke="none"></rect>
+      <line x1="152" y1="70" x2="152" y2="158"></line>
+      <rect x="144" y="86" width="16" height="50" rx="2" fill="currentColor" stroke="none"></rect>
+      <line x1="184" y1="96" x2="184" y2="184"></line>
+      <rect x="176" y="116" width="16" height="46" rx="2" fill="currentColor" stroke="none"></rect>
+      <line x1="216" y1="108" x2="216" y2="192"></line>
+      <rect x="208" y="126" width="16" height="44" rx="2" fill="currentColor" stroke="none"></rect>
+    </g>
+    <path d="M250 148 C 276 148 290 138 314 148 S 342 156 366 146"
+          fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"></path>
+    <circle cx="374" cy="146" r="6" fill="var(--accent)"></circle>
+    <g fill="var(--accent)">
+      <rect x="326" y="34" width="7" height="26" rx="3.5"></rect>
+      <rect x="341" y="34" width="7" height="26" rx="3.5"></rect>
+    </g>
+  </svg>
+</figure>"""
+
+
 def render_home(lang: str, posts: list, site: dict) -> str:
     t = UI[lang]
     s = site[lang]
@@ -1037,6 +1067,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         for item in home["quotes"]["testimonials"])
 
     body = """<section class="hero-simple">
+  <div class="hero-copy">
   <p class="kicker">%(eyebrow)s</p>
   <h1>%(h1)s</h1>
   <p class="hero-lede">%(text)s</p>
@@ -1049,6 +1080,8 @@ def render_home(lang: str, posts: list, site: dict) -> str:
     <li><strong>15</strong><span>%(stat_chapters)s</span></li>
     <li><strong>฿490</strong><span>%(stat_price)s</span></li>
   </ul>
+  </div>
+  %(art)s
 </section>
 
 <section class="section">
@@ -1117,6 +1150,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "articles": esc(rel(url, page_url(lang, "articles"))),
         "breath": esc(t["breath_hint"]),
         "unit": esc(t["unit"]),
+        "art": hero_art(),
         "stat_parts": esc(t["stat_parts"]),
         "stat_chapters": esc(t["stat_chapters"]),
         "stat_price": esc(t["stat_price"]),
