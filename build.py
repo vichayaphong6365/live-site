@@ -864,6 +864,54 @@ def money(product: dict) -> str:
     return ("฿%s" % price) if currency == "THB" else ("%s %s" % (price, currency))
 
 
+def jpeg_size(path: str) -> tuple[int, int]:
+    """Read width/height from a JPEG header (no Pillow needed in CI)."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    i = 2
+    while i < len(data) - 9:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            height = int.from_bytes(data[i + 5:i + 7], "big")
+            width = int.from_bytes(data[i + 7:i + 9], "big")
+            return width, height
+        if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        i += 2 + length
+    return 0, 0
+
+
+def product_visual(lang: str, url: str, product: dict) -> str:
+    """Real mockup if it exists, otherwise the CSS book fallback."""
+    big = os.path.join(ASSETS_DIR, "img", "product-cover-full.jpg")
+    small = os.path.join(ASSETS_DIR, "img", "product-cover-half.jpg")
+    if not (os.path.exists(big) and os.path.exists(small)):
+        return book_cover(product, lang, 1)
+
+    width, height = jpeg_size(big)
+    small_w, _small_h = jpeg_size(small)
+    sizes = "(max-width: 900px) 64vw, 320px"
+
+    def srcset(ext):
+        return "%s %dw, %s %dw" % (
+            esc(rel(url, "assets/img/product-cover-full.%s" % ext)), width,
+            esc(rel(url, "assets/img/product-cover-half.%s" % ext)), small_w)
+
+    return ('<picture>'
+            '<source type="image/webp" srcset="%s" sizes="%s">'
+            '<img src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" '
+            'loading="lazy" decoding="async">'
+            "</picture>"
+            % (srcset("webp"), sizes,
+               esc(rel(url, "assets/img/product-cover-half.jpg")), srcset("jpg"), sizes,
+               width, height, esc(loc(product.get("title"), lang))))
+
+
 def book_cover(product: dict, lang: str, tone: int = 1) -> str:
     return ('<div class="book t%d" aria-hidden="true"><span class="book-title">%s</span>'
             '<span class="book-brand">CalmBeforeClick</span></div>'
@@ -1072,7 +1120,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "pillars_title": esc(loc(home["pillars"]["title"], lang)),
         "pillars_lede": esc(loc(home["pillars"]["lede"], lang)),
         "pillars": pillars,
-        "cover": book_cover(prod, lang, 1),
+        "cover": product_visual(lang, url, prod),
         "badge": esc(t["instant"]),
         "book_title": esc(loc(prod["title"], lang)),
         "book_sub": esc(loc(prod["subtitle"], lang)),
@@ -1340,7 +1388,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "price_full": esc("฿%s" % p.get("price_full", "")),
         "cta": esc(loc(p["cta"], lang)),
         "cta2": esc(loc(p["cta2"], lang)),
-        "cover": book_cover(p, lang, 1),
+        "cover": product_visual(lang, url, p),
         "problem_title": esc(loc(p["problem_title"], lang)),
         "problem_cards": problem_cards,
         "curriculum_title": esc(loc(p["curriculum_title"], lang)),
@@ -1748,10 +1796,11 @@ def build(quiet: bool = False) -> int:
     assets_out = os.path.join(OUT_DIR, "assets")
     if os.path.isdir(ASSETS_DIR):
         shutil.copytree(ASSETS_DIR, assets_out, dirs_exist_ok=True)
-        for dirpath, _dirnames, filenames in os.walk(assets_out):
+        # reflect the *source* tree, not leftovers already sitting in public/
+        for dirpath, _dirnames, filenames in os.walk(ASSETS_DIR):
             for name in filenames:
-                full = os.path.join(dirpath, name)
-                generated.add(os.path.relpath(full, OUT_DIR).replace(os.sep, "/"))
+                relp = os.path.relpath(os.path.join(dirpath, name), ASSETS_DIR)
+                generated.add("assets/" + relp.replace(os.sep, "/"))
 
     # legacy /favicon.ico at the site root
     icon = os.path.join(ASSETS_DIR, "brand", "favicon.ico")

@@ -729,6 +729,14 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 }
 .product-split h2 { margin: .1em 0 .4em; font-size: 1.5rem; }
 .product-visual .book { max-width: 250px; margin: 0 auto; }
+.product-visual { display: grid; justify-items: center; }
+.product-visual img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .45);
+}
 .badge {
   display: inline-block;
   margin: 0 0 10px;

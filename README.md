@@ -73,6 +73,20 @@ python tools\import_logo.py
 
 แก้โลโก้: วางไฟล์ชุดใหม่ทับใน `assets\brand\` แล้วรัน `import_logo.py` อีกครั้ง
 
+## รูปสินค้า (mockup)
+
+ภาพปกคู่มือมาจากไฟล์ที่ได้มา (`content\product-upload-0.jpg`) แล้วประมวลผลด้วย
+
+```pwsh
+python tools\make_product_image.py
+```
+
+จะได้ `assets\img\product-cover-full.jpg|webp` (699px) และ `-half` (450px)
+`build.py` ใส่ `<picture>` + `srcset` + `sizes` ให้อัตโนมัติ และถ้าไม่มีไฟล์รูปจะ fallback ไปใช้ "ปกหนังสือวาดด้วย CSS"
+
+> ภาพเก็บพื้นหลังสตูดิโอไว้ แล้วแสดงในกรอบขาวมุมโค้ง — ตั้งใจให้ดูเป็น photo tile
+> เพราะการตัดพื้นหลังอัตโนมัติทำให้ขอบหนังสือขาดและเงาเพี้ยน
+
 ## Mockup / สิ่งที่ยังต้องเชื่อมจริง
 
 | ส่วน | สถานะ |
