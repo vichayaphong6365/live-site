@@ -55,7 +55,7 @@ h1, h2, h3, blockquote, .book-title, .timer-num, .price-row strong {
   font-family: var(--serif);
   font-weight: 700;
   letter-spacing: -.01em;
-  line-height: 1.25;
+  line-height: 1.34;
 }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
@@ -372,7 +372,7 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 .post-head h1 {
   margin: 0 0 .35em;
   font-size: clamp(1.75rem, 4vw, 2.7rem);
-  line-height: 1.22;
+  line-height: 1.32;
   letter-spacing: -.02em;
 }
 
@@ -418,7 +418,7 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 .prose h2 {
   margin: 2.3em 0 .55em;
   font-size: 1.42rem;
-  line-height: 1.35;
+  line-height: 1.42;
   letter-spacing: -.014em;
   scroll-margin-top: 92px;
 }
@@ -745,9 +745,9 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   margin: 0 0 .45em;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: clamp(2rem, 4.1vw, 3.05rem);
-  line-height: 1.16;
-  letter-spacing: -.025em;
+  font-size: clamp(1.95rem, 4vw, 3rem);
+  line-height: 1.38;
+  letter-spacing: -.02em;
   color: var(--text);
 }
 .hero-lede {
