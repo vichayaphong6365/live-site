@@ -1036,34 +1036,19 @@ def render_home(lang: str, posts: list, site: dict) -> str:
 </figure>""" % (esc(loc(item["text"], lang)), esc(item["name"]), esc(loc(item["role"], lang)))
         for item in home["quotes"]["testimonials"])
 
-    body = """<section class="hero-band">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="kicker"><span class="kicker-dot"></span>%(eyebrow)s</p>
-      <h1>%(h1)s</h1>
-      <p class="hero-lede">%(text)s</p>
-      <div class="hero-actions">
-        <a class="btn btn-hero" href="#tools">%(cta1)s</a>
-        <a class="btn btn-hero-ghost" href="%(products)s">%(cta2)s</a>
-      </div>
-      <ul class="hero-stats">
-        <li><strong>5</strong><span>%(stat_parts)s</span></li>
-        <li><strong>15</strong><span>%(stat_chapters)s</span></li>
-        <li><strong>฿490</strong><span>%(stat_price)s</span></li>
-      </ul>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="breath">
-        <svg class="breath-svg" viewBox="0 0 200 200">
-          <circle class="bs-bg" cx="100" cy="100" r="92"></circle>
-          <circle class="bs-fg" cx="100" cy="100" r="92"></circle>
-        </svg>
-        <span class="breath-core">10</span>
-        <span class="breath-unit">%(unit)s</span>
-      </div>
-      <p class="breath-hint">%(breath)s</p>
-    </div>
+    body = """<section class="hero-simple">
+  <p class="kicker">%(eyebrow)s</p>
+  <h1>%(h1)s</h1>
+  <p class="hero-lede">%(text)s</p>
+  <div class="hero-actions">
+    <a class="btn" href="#tools">%(cta1)s</a>
+    <a class="btn ghost" href="%(products)s">%(cta2)s</a>
   </div>
+  <ul class="hero-stats">
+    <li><strong>5</strong><span>%(stat_parts)s</span></li>
+    <li><strong>15</strong><span>%(stat_chapters)s</span></li>
+    <li><strong>฿490</strong><span>%(stat_price)s</span></li>
+  </ul>
 </section>
 
 <section class="section">
