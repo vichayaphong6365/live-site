@@ -2296,7 +2296,7 @@ def build(quiet: bool = False) -> int:
     pages["en/feed.xml"] = render_feed("en", posts, site)
     pages["robots.txt"] = render_robots(site)
     pages[".nojekyll"] = ""
-    # ignored by GitHub Pages, picked up by Cloudflare Pages / Netlify
+    # ignored by GitHub Pages, picked up by Cloudflare Workers / Pages / Netlify
     pages["_headers"] = (
         "# Cloudflare Workers / Pages / Netlify — GitHub Pages ignores this file\n"
         "# `! Header` detaches the platform default before setting a new value\n"
@@ -2322,6 +2322,8 @@ def build(quiet: bool = False) -> int:
         "  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()\n"
         "  X-Frame-Options: SAMEORIGIN\n"
     )
+    # keep build bookkeeping files off the public site (Workers reads this at upload)
+    pages[".assetsignore"] = ".build-mode\n.manifest.json\n"
 
     for relpath, content in pages.items():
         write_file(relpath, content)
