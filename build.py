@@ -89,6 +89,10 @@ UI = {
         "sound": "เสียง",
         "check_title": "เช็กลิสต์ก่อนกดออเดอร์",
         "breath_hint": "หายใจเข้า 4 · กลั้น 2 · หายใจออก 4",
+        "unit": "วินาที",
+        "stat_parts": "ภาค",
+        "stat_chapters": "บท",
+        "stat_price": "ราคาเปิดตัว",
         "instant": "ดาวน์โหลดทันที (PDF)",
         "editors_pick": "บทความเด่น",
         "read_article": "อ่านบทความ",
@@ -157,6 +161,10 @@ UI = {
         "sound": "Sound",
         "check_title": "Checklist before the click",
         "breath_hint": "Inhale 4 · hold 2 · exhale 4",
+        "unit": "seconds",
+        "stat_parts": "parts",
+        "stat_chapters": "chapters",
+        "stat_price": "intro price",
         "instant": "Instant download (PDF)",
         "editors_pick": "Editor's pick",
         "read_article": "Read the article",
@@ -1027,19 +1035,47 @@ def render_home(lang: str, posts: list, site: dict) -> str:
 </figure>""" % (esc(loc(item["text"], lang)), esc(item["name"]), esc(loc(item["role"], lang)))
         for item in home["quotes"]["testimonials"])
 
-    body = """<section class="hero hero-split">
-  <div class="hero-copy">
-    <p class="eyebrow">%(eyebrow)s</p>
-    <h1>%(h1)s</h1>
-    <p class="lede">%(text)s</p>
-    <div class="hero-actions">
-      <a class="btn" href="#tools">%(cta1)s</a>
-      <a class="btn ghost" href="%(products)s">%(cta2)s</a>
+    body = """<section class="hero-band">
+  <svg class="hero-ticks" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.5" fill="none" opacity=".9">
+      <path d="M20 120 V40 M20 40 H30 V120 H20 M55 130 V60 M55 60 H65 V130 H55" />
+      <path d="M95 118 V52 M95 52 H105 V118 H95 M130 110 V38 M130 38 H140 V110 H130" />
+      <path d="M170 96 V28 M170 28 H180 V96 H170 M215 104 V44 M215 44 H225 V104 H215" />
+      <path d="M260 88 V20 M260 20 H270 V88 H260 M305 96 V36 M305 36 H315 V96 H305" />
+      <path d="M350 78 V14 M350 14 H360 V78 H350 M395 86 V30 M395 30 H405 V86 H395" />
+      <path d="M440 70 V10 M440 10 H450 V70 H440 M485 74 V24 M485 24 H495 V74 H485" />
+      <path d="M530 58 V6 M530 6 H540 V58 H530 M575 62 V18 M575 18 H585 V62 H575" />
+      <path d="M620 44 V4 M620 4 H630 V44 H620 M665 50 V12 M665 12 H675 V50 H665" />
+      <path d="M710 30 V2 M710 2 H720 V30 H710 M755 38 V8 M755 8 H765 V38 H755" />
+      <path d="M800 18 V0 M800 0 H810 V18 H800 M845 26 V4 M845 4 H855 V26 H845" />
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-dot"></span>%(eyebrow)s</p>
+      <h1>%(h1)s</h1>
+      <p class="hero-lede">%(text)s</p>
+      <div class="hero-actions">
+        <a class="btn btn-hero" href="#tools">%(cta1)s</a>
+        <a class="btn btn-hero-ghost" href="%(products)s">%(cta2)s</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>5</strong><span>%(stat_parts)s</span></li>
+        <li><strong>15</strong><span>%(stat_chapters)s</span></li>
+        <li><strong>฿490</strong><span>%(stat_price)s</span></li>
+      </ul>
     </div>
-  </div>
-  <div class="hero-visual" aria-hidden="true">
-    <div class="breath"><span class="breath-core">10</span></div>
-    <p class="breath-hint">%(breath)s</p>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="breath">
+        <svg class="breath-svg" viewBox="0 0 200 200">
+          <circle class="bs-bg" cx="100" cy="100" r="92"></circle>
+          <circle class="bs-fg" cx="100" cy="100" r="92"></circle>
+        </svg>
+        <span class="breath-core">10</span>
+        <span class="breath-unit">%(unit)s</span>
+      </div>
+      <p class="breath-hint">%(breath)s</p>
+    </div>
   </div>
 </section>
 
@@ -1108,6 +1144,10 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "products": esc(rel(url, page_url(lang, "products"))),
         "articles": esc(rel(url, page_url(lang, "articles"))),
         "breath": esc(t["breath_hint"]),
+        "unit": esc(t["unit"]),
+        "stat_parts": esc(t["stat_parts"]),
+        "stat_chapters": esc(t["stat_chapters"]),
+        "stat_price": esc(t["stat_price"]),
         "problem_title": esc(loc(home["problem"]["title"], lang)),
         "problem_lede": esc(loc(home["problem"]["lede"], lang)),
         "problem_cards": problem_cards,
