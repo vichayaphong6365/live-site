@@ -68,7 +68,7 @@ public/                   ไฟล์เว็บที่ generate แล้�
 | Newsletter | **mockup** — ยังไม่เก็บอีเมล (ต้องต่อ Buttondown/Mailchimp) |
 | บทความ | 3 บทความตัวอย่างสั้น ๆ (ต้องเขียนเต็มตามแผน) |
 | รีวิวในหน้าแรก | ข้อความตัวอย่างจากสเปก — **ต้องเปลี่ยนเป็นรีวิวจริง** ก่อนเผยแพร่ |
-| ฟอนต์ | ใช้ Merriweather/Georgia + Sarabun ถ้ามีในเครื่อง (ยังไม่ bundle woff2) |
+| ฟอนต์ | **self-host แล้ว** — Merriweather 700 (latin) + Sarabun 400/600/700 (thai+latin) ใน `assets\fonts\` (110 KB) พร้อม OFL licence, `font-display: swap`, preload 2 ไฟล์ |
 
 ## Deploy (GitHub Pages)
 

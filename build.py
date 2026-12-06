@@ -292,23 +292,41 @@ def picture(slug: str, alt: str, sizes: str, url: str,
     )
 
 
-_CSS_CACHE: str | None = None
+_CSS_CACHE: dict[str, str] = {}
 
 
-def inlined_css() -> str:
-    """Read the stylesheet once and inline it (removes a render-blocking request)."""
-    global _CSS_CACHE
-    if _CSS_CACHE is not None:
-        return _CSS_CACHE
-    path = os.path.join(ASSETS_DIR, "style.css")
-    with open(path, encoding="utf-8") as fh:
+def inlined_css(url: str = "") -> str:
+    """Inline style.css (+ self-hosted @font-face), with page-relative font URLs."""
+    prefix = rel(url, "assets/fonts/")
+    if prefix in _CSS_CACHE:
+        return _CSS_CACHE[prefix]
+
+    with open(os.path.join(ASSETS_DIR, "style.css"), encoding="utf-8") as fh:
         css = fh.read()
+
+    fonts_path = os.path.join(ASSETS_DIR, "fonts", "fonts.css")
+    if os.path.exists(fonts_path):
+        with open(fonts_path, encoding="utf-8") as fh:
+            css = fh.read() + "\n" + css
+
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};,])\s*", r"\1", css)
     css = css.replace(";}", "}")
-    _CSS_CACHE = css.strip()
-    return _CSS_CACHE
+    css = css.replace("url(fonts/", "url(" + prefix)
+    _CSS_CACHE[prefix] = css.strip()
+    return _CSS_CACHE[prefix]
+
+
+def font_preloads(url: str) -> str:
+    """Preload the two faces used above the fold."""
+    names = ("sarabun-400-thai.woff2", "merriweather-700-latin.woff2")
+    out = ""
+    for name in names:
+        if os.path.exists(os.path.join(ASSETS_DIR, "fonts", name)):
+            out += ('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">\n'
+                    % esc(rel(url, "assets/fonts/" + name)))
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -437,7 +455,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <script>try{var t=localStorage.getItem("bl-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 %(head)s
 <style>%(css)s</style>
-<noscript><style>.burger{display:none!important}.nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;box-shadow:none!important;border:0!important}</style></noscript>
+%(fonts)s<noscript><style>.burger{display:none!important}.nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;box-shadow:none!important;border:0!important}</style></noscript>
 <script src="%(js)s" defer></script></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -473,7 +491,8 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "lang": lang_attr,
         "head": head,
         "body": body,
-        "css": inlined_css(),
+        "css": inlined_css(url),
+        "fonts": font_preloads(url),
         "js": esc(rel(url, "assets/app.js")),
         "icon_svg": esc(rel(url, "assets/favicon.svg")),
         "icon_ico": esc(rel(url, "favicon.ico")),
