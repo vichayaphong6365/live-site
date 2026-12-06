@@ -1992,9 +1992,11 @@ def render_sitemap(posts: list, site: dict) -> str:
         alt = ('<xhtml:link rel="alternate" hreflang="th" href="%s"/>' % (base + "/" + path_th)
                + '<xhtml:link rel="alternate" hreflang="en" href="%s"/>' % (base + "/" + path_en)
                + '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (base + "/" + path_th))
-        entries.append(
-            "<url><loc>%s</loc>%s<lastmod>%s</lastmod><priority>%s</priority></url>"
-            % (esc(base + "/" + path_th), alt, esc(lastmod), priority))
+        # every language gets its own <url> entry so both versions can be indexed
+        for path in (path_th, path_en):
+            entries.append(
+                "<url><loc>%s</loc>%s<lastmod>%s</lastmod><priority>%s</priority></url>"
+                % (esc(base + "/" + path), alt, esc(lastmod), priority))
 
     newest = posts[0]["date"] if posts else "2026-01-01"
 
