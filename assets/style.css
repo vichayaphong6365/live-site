@@ -798,6 +798,40 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   40%, 60% { transform: scale(1); }
 }
 
+/* ---- hero in light/day mode: warm paper instead of the dark band ---- */
+html[data-theme="light"] .hero-band {
+  background:
+    radial-gradient(55% 78% at 84% 12%, #ffe6d3 0%, rgba(255, 230, 211, 0) 62%),
+    radial-gradient(50% 70% at 4% 104%, #f8ddca 0%, rgba(248, 221, 202, 0) 66%),
+    linear-gradient(142deg, #fffaf4 0%, #fdf1e6 52%, #fbe9db 100%);
+  color: #221a15;
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme="light"] .hero-band::before { color: #8c4e29; opacity: .07; }
+html[data-theme="light"] .hero-band::after {
+  background: radial-gradient(42% 58% at 90% 8%, rgba(230, 161, 92, .38), transparent 64%);
+}
+html[data-theme="light"] .hero-ticks { color: #8c4e29; opacity: .13; }
+html[data-theme="light"] .kicker { color: #8c4e29; }
+html[data-theme="light"] .kicker-dot { background: #8c4e29; }
+html[data-theme="light"] .hero-band h1 { color: #221a15; }
+html[data-theme="light"] .hero-lede { color: rgba(34, 26, 21, .74); }
+html[data-theme="light"] .btn-hero { background: #8c4e29; border-color: #8c4e29; color: #fffaf6; }
+html[data-theme="light"] .btn-hero:hover { filter: brightness(1.06); }
+html[data-theme="light"] .btn-hero-ghost { border-color: rgba(34, 26, 21, .26); color: #221a15; }
+html[data-theme="light"] .btn-hero-ghost:hover { border-color: #8c4e29; color: #8c4e29; }
+html[data-theme="light"] .hero-stats { border-top-color: rgba(34, 26, 21, .14); }
+html[data-theme="light"] .hero-stats strong { color: #221a15; }
+html[data-theme="light"] .hero-stats span { color: rgba(34, 26, 21, .58); }
+html[data-theme="light"] .bs-bg { stroke: rgba(34, 26, 21, .14); }
+html[data-theme="light"] .bs-fg {
+  stroke: #8c4e29;
+  filter: drop-shadow(0 0 10px rgba(140, 78, 41, .28));
+}
+html[data-theme="light"] .breath-core { color: #221a15; }
+html[data-theme="light"] .breath-unit { color: rgba(34, 26, 21, .58); }
+html[data-theme="light"] .breath-hint { color: rgba(34, 26, 21, .58); }
+
 /* problem cards */
 .grid.three { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
