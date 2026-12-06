@@ -661,21 +661,30 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
     top: 100%;
     left: 0;
     right: 0;
+    justify-self: auto;
+    align-self: auto;
+    align-items: stretch;
+    width: auto;
     margin: 0;
-    padding: 8px 22px 12px;
+    padding: 6px 0 12px;
     flex-direction: column;
-    gap: 2px;
+    gap: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 20px 32px -26px rgba(0, 0, 0, .55);
+    border-radius: 0;
+    box-shadow: 0 18px 24px -22px rgba(0, 0, 0, .45);
     z-index: 30;
   }
   .nav.is-open { display: flex; }
   .nav a {
     display: block;
-    padding: .62em .85em;
-    border-radius: 8px;
+    padding: .72em 22px;
+    border-radius: 0;
     font-size: .95rem;
+  }
+  .nav a[aria-current="page"] {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
   }
 }
 
