@@ -22,7 +22,8 @@ import re
 import shutil
 import sys
 import urllib.parse
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT_DIR = os.path.join(ROOT, "content")
@@ -65,6 +66,12 @@ UI = {
         "nav_privacy": "นโยบายความเป็นส่วนตัว",
         "nav_terms": "ข้อกำหนดการใช้บริการ",
         "legal_label": "ข้อมูลทางกฎหมาย",
+        "rss": "RSS",
+        "see_toc": "ดูสารบัญ 5 ภาค 15 บท",
+        "read_sample": "ยังไม่แน่ใจ? อ่านบทที่ 1 ฟรี",
+        "sample_cta_title": "อ่านต่อให้จบทั้ง 15 บท",
+        "sample_cta_body": "บทที่ 2–15 พร้อมเช็กลิสต์ก่อนกดออเดอร์ เทมเพลตบันทึกการเทรด และแบบฝึกที่ใช้หน้ากราฟได้จริง",
+        "sample_more": "ดูรายละเอียดคู่มือ",
         "contact_lede": "มีคำถามเรื่องหนังสือ คำขอทำคอนเทนต์ หรืออยากร่วมงานกัน — ส่งข้อความมาได้เลย",
         "email": "อีเมล",
         "social": "ช่องทางอื่น",
@@ -146,6 +153,12 @@ UI = {
         "nav_privacy": "Privacy policy",
         "nav_terms": "Terms of service",
         "legal_label": "Legal",
+        "rss": "RSS",
+        "see_toc": "See the 5 parts",
+        "read_sample": "Not sure yet? Read chapter 1 free",
+        "sample_cta_title": "Keep reading — all 15 chapters",
+        "sample_cta_body": "Chapters 2–15 include the pre-click checklist, the trading journal template and drills you can run in front of a chart.",
+        "sample_more": "See the manual",
         "contact_lede": "Questions about a book, a content request, or a collaboration — send a message.",
         "email": "Email",
         "social": "Elsewhere",
@@ -241,6 +254,7 @@ PAGE_PATHS = {
     "contact": "contact/",
     "privacy": "privacy/",
     "terms": "terms/",
+    "sample": "sample/",
 }
 
 
@@ -564,6 +578,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         <li><a href="mailto:%(email)s">%(email)s</a></li>
         <li><a href="%(products_url)s">%(manual)s</a></li>
         <li><a href="%(contact_url)s">%(contact_page)s</a></li>
+        <li><a href="%(feed_url)s" type="application/rss+xml">%(rss)s</a></li>
       </ul>
     </div>
   </div>
@@ -620,6 +635,8 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "manual": esc(t["nav_cta"]),
         "year": str(date.today().year),
         "legal_label": esc(t["legal_label"]),
+        "rss": esc(t["rss"]),
+        "feed_url": esc(rel(url, "feed.xml" if lang == "th" else "en/feed.xml")),
         "privacy_url": esc(rel(url, page_url(lang, "privacy"))),
         "privacy_label": esc(t["nav_privacy"]),
         "terms_url": esc(rel(url, page_url(lang, "terms"))),
@@ -662,12 +679,15 @@ def head_block(*, lang: str, url: str, title: str, description: str,
 
     lr_meta = ('<meta name="lr-endpoint" content="%s">\n' % esc(rel(url, "__mtime"))
                if DEV_MODE else "")
+    feed_path = "feed.xml" if lang == "th" else "en/feed.xml"
+    feed_link = ('<link rel="alternate" type="application/rss+xml" title="%s" href="%s">\n'
+                 % (esc(site["name"] + " — RSS"), esc(base + "/" + feed_path)))
 
     return """<title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="%(canon)s">
-%(alt)s<meta property="og:type" content="%(ptype)s">
+%(alt)s%(feed)s<meta property="og:type" content="%(ptype)s">
 <meta property="og:site_name" content="%(site_name)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -685,6 +705,7 @@ def head_block(*, lang: str, url: str, title: str, description: str,
         "desc": esc(description),
         "canon": esc(canonical),
         "alt": alt,
+        "feed": feed_link,
         "image": image_tags,
         "card": card_type,
         "ptype": page_type,
@@ -1539,8 +1560,9 @@ def render_products(lang: str, posts: list, site: dict) -> str:
     <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
     <div class="hero-actions">
       <button class="btn" type="button" data-open="checkout">%(cta)s</button>
-      <a class="btn ghost" href="#curriculum">%(cta2)s</a>
+      <a class="btn ghost" href="%(sample)s">%(cta2)s</a>
     </div>
+    <a class="hero-sub-link" href="#curriculum">%(see_toc)s ↓</a>
   </div>
   <div class="product-visual">%(cover)s</div>
 </section>
@@ -1566,6 +1588,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   <ul class="bullets">%(includes)s</ul>
   <p class="guarantee">%(guarantee)s</p>
   <button class="btn" type="button" data-open="checkout">%(cta)s</button>
+  <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a></p>
   <div class="faq-list">%(faqs)s</div>
 </section>
 
@@ -1607,6 +1630,9 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "related_cards": related_cards,
         "articles": esc(rel(url, page_url(lang, "articles"))),
         "view_all": esc(t["view_all"]),
+        "sample": esc(rel(url, page_url(lang, "sample"))),
+        "see_toc": esc(t["see_toc"]),
+        "read_sample": esc(t["read_sample"]),
     }
 
     base = site["base_url"].rstrip("/")
@@ -1863,6 +1889,68 @@ def render_legal(lang: str, name: str, site: dict) -> str:
                       other_url=rel(url, page_url(OTHER[lang], name)), active="")
 
 
+def render_sample(lang: str, site: dict) -> str:
+    data = load_page("sample")
+    product = load_page("products")
+    t = UI[lang]
+    url = page_url(lang, "sample")
+    title = data["title"][lang]
+    body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, {})
+    toc = render_toc(heads, lang)
+    lede = data[lang].get("lede", "")
+    note = ""
+    found = re.search(r'<p class="sample-note">.*?</p>', body_html, re.S)
+    if found:
+        note = found.group(0)
+        body_html = body_html.replace(note, "", 1)
+    cta = """<aside class="sample-cta">
+  <p class="badge">%(badge)s</p>
+  <h2>%(cta_title)s</h2>
+  <p>%(cta_body)s</p>
+  <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+  <div class="hero-actions">
+    <button class="btn" type="button" data-open="checkout">%(buy)s</button>
+    <a class="btn ghost" href="%(products)s">%(more)s</a>
+  </div>
+</aside>""" % {
+        "badge": esc(t["instant"]),
+        "cta_title": esc(t["sample_cta_title"]),
+        "cta_body": esc(t["sample_cta_body"]),
+        "price": esc(money(product)),
+        "price_full": esc("฿%s" % product.get("price_full", "")),
+        "buy": esc(loc(product["cta"], lang)),
+        "products": esc(rel(url, page_url(lang, "products"))),
+        "more": esc(t["sample_more"]),
+    }
+    body = ('<header class="page-head"><h1>%s</h1>%s%s</header>'
+            '<section class="section">%s<div class="prose legal">%s</div></section>'
+            '<section class="section"><div class="sample-wrap">%s</div></section>'
+            % (esc(title),
+               '<p class="lede">%s</p>' % esc(lede) if lede else "",
+               note, toc, body_html, cta))
+    base = site["base_url"].rstrip("/")
+    head = head_block(
+        lang=lang, url=url,
+        title=data["seo"][lang]["title"],
+        description=data["seo"][lang]["description"],
+        site=site, page_type="article",
+        alternates={"th": page_url("th", "sample"), "en": page_url("en", "sample")},
+        structured=[{
+            "@type": "Article", "headline": title,
+            "description": data["seo"][lang]["description"],
+            "url": base + "/" + url,
+            "inLanguage": SCHEMA_LANG[lang],
+            "author": {"@type": "Organization", "name": site["author"]},
+            "publisher": {"@type": "Organization", "name": site["author"]},
+            "isPartOf": {"@type": "Book", "name": loc(product["title"], lang)},
+        }, breadcrumb(lang, site, "sample", title)],
+        image={"path": "assets/img/og-sample-%s.jpg" % lang,
+               "width": 1200, "height": 630, "alt": title},
+    )
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], "sample")), active="products")
+
+
 def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
     data = load_page("about")
     url = page_url(lang, "about")
@@ -1913,6 +2001,7 @@ def render_sitemap(posts: list, site: dict) -> str:
     add(url_for("th"), url_for("en"), newest, "1.0")
     for name in ("articles", "products", "about", "contact", "privacy", "terms"):
         add(page_url("th", name), page_url("en", name), newest, "0.7")
+    add(page_url("th", "sample"), page_url("en", "sample"), newest, "0.6")
     for post in posts:
         lastmod = post.get("updated") or post["date"]
         add(url_for("th", post["slug"]), url_for("en", post["slug"]), lastmod, "0.8")
@@ -1921,6 +2010,57 @@ def render_sitemap(posts: list, site: dict) -> str:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n'
             % "\n".join(entries))
+
+
+def render_feed(lang: str, posts: list, site: dict) -> str:
+    base = site["base_url"].rstrip("/")
+    s = site[lang]
+    self_path = "feed.xml" if lang == "th" else "en/feed.xml"
+    feed_url = base + "/" + self_path
+    tz = timezone(timedelta(hours=7))
+    items = []
+    for post in posts:
+        c = post[lang]
+        link = base + "/" + url_for(lang, post["slug"])
+        raw_date = post.get("updated") or post["date"]
+        try:
+            dt = datetime.fromisoformat(raw_date).replace(tzinfo=tz)
+        except ValueError:
+            dt = datetime.now(tz)
+        cats = "".join(
+            "<category>%s</category>" % esc((site.get("tags", {}).get(x) or {}).get(lang, x))
+            for x in post.get("tags") or [])
+        items.append("""<item>
+<title>%s</title>
+<link>%s</link>
+<guid isPermaLink="true">%s</guid>
+<pubDate>%s</pubDate>
+<description>%s</description>
+%s
+</item>""" % (esc(c["title"]), esc(link), esc(link), format_datetime(dt),
+             esc(c.get("excerpt", "")), cats))
+    newest = posts[0]["date"] if posts else "2026-01-01"
+    try:
+        built = format_datetime(datetime.fromisoformat(newest).replace(tzinfo=tz))
+    except ValueError:
+        built = format_datetime(datetime.now(tz))
+    title = "%s — %s" % (site["name"], UI[lang]["nav_articles"])
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>%s</title>
+<link>%s</link>
+<description>%s</description>
+<language>%s</language>
+<lastBuildDate>%s</lastBuildDate>
+<atom:link href="%s" rel="self" type="application/rss+xml"/>
+%s
+</channel>
+</rss>
+""" % (esc(title), esc(base + "/" + page_url(lang, "articles")),
+       esc(s.get("articles_seo_description") or s.get("seo_description", "")),
+       "th-TH" if lang == "th" else "en-US", built, esc(feed_url),
+       "\n".join(items))
 
 
 def render_robots(site: dict) -> str:
@@ -2029,12 +2169,16 @@ def build(quiet: bool = False) -> int:
         "en/privacy/index.html": render_legal("en", "privacy", site),
         "terms/index.html": render_legal("th", "terms", site),
         "en/terms/index.html": render_legal("en", "terms", site),
+        "sample/index.html": render_sample("th", site),
+        "en/sample/index.html": render_sample("en", site),
     }
     for post in posts:
         pages["post/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
         pages["en/post/%s/index.html" % post["slug"]] = render_post(post, "en", posts, by_slug, site)
 
     pages["sitemap.xml"] = render_sitemap(posts, site)
+    pages["feed.xml"] = render_feed("th", posts, site)
+    pages["en/feed.xml"] = render_feed("en", posts, site)
     pages["robots.txt"] = render_robots(site)
     pages[".nojekyll"] = ""
     # ignored by GitHub Pages, picked up by Cloudflare Pages / Netlify
@@ -2086,7 +2230,7 @@ def build(quiet: bool = False) -> int:
         fh.write(mode + "\n")
 
     if not quiet:
-        count = 14 + len(posts) * 2
+        count = 16 + len(posts) * 2
         print("built %d pages + sitemap/robots -> %s" % (count, OUT_DIR))
         warnings = check_seo(posts, site)
         if warnings:

@@ -1343,6 +1343,41 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* sample chapter */
+.sample-note {
+  display: inline-block;
+  margin: 0 0 26px;
+  padding: .32em .85em;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+.sample-wrap { max-width: 720px; margin: 0 auto; }
+.sample-cta {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+.sample-cta h2 { margin: 8px 0 10px; font-size: 1.35rem; }
+.sample-cta > p { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
+.sample-cta .price-row { margin: 0 0 18px; }
+.sample-cta .hero-actions { margin-top: 4px; }
+.hero-sub-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: .86rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.hero-sub-link:hover { color: var(--accent); }
+.pricing-sample { margin: 14px 0 0; font-size: .9rem; }
+.pricing-sample a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.pricing-sample a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .page-head { max-width: 780px; padding: 40px 0 26px; }
 .page-head h1 {
   margin: .1em 0 .4em;
