@@ -636,15 +636,14 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   isolation: isolate;
 }
 .hero-band::before {
-  content: "10";
+  content: "";
   position: absolute;
   right: -4%;
-  top: -26%;
-  font-family: var(--serif);
-  font-size: clamp(240px, 30vw, 480px);
-  line-height: 1;
-  color: #f7f1e8;
-  opacity: .045;
+  top: -22%;
+  width: min(46%, 520px);
+  aspect-ratio: 1.2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Ctext x='6' y='132' font-family='Georgia,serif' font-weight='700' font-size='170' fill='%23f7f1e8'%3E10%3C/text%3E%3C/svg%3E") no-repeat right top / contain;
+  opacity: .05;
   pointer-events: none;
   z-index: -1;
 }
@@ -807,7 +806,10 @@ html[data-theme="light"] .hero-band {
   color: #221a15;
   border-bottom: 1px solid var(--line);
 }
-html[data-theme="light"] .hero-band::before { color: #8c4e29; opacity: .07; }
+html[data-theme="light"] .hero-band::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Ctext x='6' y='132' font-family='Georgia,serif' font-weight='700' font-size='170' fill='%238c4e29'%3E10%3C/text%3E%3C/svg%3E");
+  opacity: .09;
+}
 html[data-theme="light"] .hero-band::after {
   background: radial-gradient(42% 58% at 90% 8%, rgba(230, 161, 92, .38), transparent 64%);
 }

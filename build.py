@@ -327,8 +327,8 @@ def inlined_css(url: str = "") -> str:
 
 
 def font_preloads(url: str) -> str:
-    """Preload the two faces used above the fold."""
-    names = ("sarabun-400-thai.woff2", "merriweather-700-latin.woff2")
+    """Preload the face used by the LCP heading (Sarabun 700: Thai + Latin digits)."""
+    names = ("sarabun-700-thai.woff2", "sarabun-700-latin.woff2")
     out = ""
     for name in names:
         if os.path.exists(os.path.join(ASSETS_DIR, "fonts", name)):
