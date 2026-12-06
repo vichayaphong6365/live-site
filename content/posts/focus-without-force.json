@@ -1,0 +1,77 @@
+{
+  "slug": "focus-without-force",
+  "date": "2026-12-03",
+  "tags": [
+    "focus",
+    "habits"
+  ],
+  "seo": {
+    "th": {
+      "title": "ฝึกสมาธิแบบไม่ต้องฝืน: ออกแบบสิ่งแวดล้อมก่อน · Between Lines",
+      "description": "สมาธิไม่ได้มาจากการบังคับตัวเอง แต่มาจากสภาพแวดล้อมที่ออกแบบไว้ล่วงหน้า สี่ชั้นของการออกแบบ กติกามือถือสามข้อ และวิธีกลับเข้าสู่สมาธิในสองนาที"
+    },
+    "en": {
+      "title": "Focus Without Force: Design Your Environment First · Between Lines",
+      "description": "Focus is not something you force; it is what a designed environment makes easy. Four layers of setup, three phone rules, and a two-minute way back into deep work."
+    }
+  },
+  "th": {
+    "title": "ฝึกสมาธิแบบไม่ต้องฝืน: ออกแบบสิ่งแวดล้อมแทนการบังคับตัวเอง",
+    "excerpt": "สมาธิที่ดีไม่ใช่ผลของความพยายาม แต่เป็นผลของสภาพแวดล้อมที่ตัดทางเลือกฟุ่มเฟือยออกไป — เริ่มจากสี่ชั้นที่ควบคุมได้จริง",
+    "faq": [
+      {
+        "q": "สมาธิสั้นเป็นเพราะเราขี้เกียจหรือเปล่า",
+        "a": "แทบไม่เคยเป็นเรื่องขี้เกียจ ปัญหาส่วนใหญ่อยู่ที่จำนวนครั้งที่ถูกขัดจังหวะและจำนวนตัวเลือกที่อยู่ใกล้มือ ซึ่งแก้ได้ด้วยการออกแบบสภาพแวดล้อม"
+      },
+      {
+        "q": "ต้องทำงานยาวสองชั่วโมงถึงจะนับว่าเข้าสมาธิไหม",
+        "a": "ไม่ต้อง เริ่มที่ยี่สิบห้านาทีที่ไม่มีสิ่งรบกวนก็เพียงพอ การทำงานยาวจะเกิดขึ้นเองเมื่อระบบไม่ถูกตัดบ่อย"
+      },
+      {
+        "q": "ฟังเพลงตอนทำงานได้ไหม",
+        "a": "ได้ถ้าเป็นเพลงที่ไม่มีเนื้อร้องและไม่เปลี่ยนจังหวะบ่อย แต่ถ้างานต้องใช้ภาษา การฟังเพลงที่มีคำมักแย่งทรัพยากรสมองเดียวกัน"
+      },
+      {
+        "q": "มือถือต้องเอาไปไว้คนละห้องจริง ๆ หรือ",
+        "a": "การวางไว้ในลิ้นชักหรืออีกห้องได้ผลกว่าการวางบนโต๊ะแบบคว่ำหน้าชัดเจน เพราะการเห็นวัตถุเพียงอย่างเดียวก็ดึงความสนใจแล้ว"
+      }
+    ]
+  },
+  "en": {
+    "title": "Focus Without Force: Designing Your Environment Instead of Your Willpower",
+    "excerpt": "Good focus is rarely the result of trying harder. It is the result of an environment that removes the extra options — starting with four layers you can control.",
+    "faq": [
+      {
+        "q": "Is a short attention span just laziness?",
+        "a": "Almost never. Most of it comes from the number of interruptions and the number of options within reach, both of which you can design around."
+      },
+      {
+        "q": "Do I need two-hour blocks to count as focused?",
+        "a": "No. Twenty-five minutes without interruption is enough to start. Longer stretches appear on their own once the system stops being cut apart."
+      },
+      {
+        "q": "Can I listen to music while working?",
+        "a": "Yes, if it has no lyrics and does not change tempo often. If the work itself uses language, lyrics tend to compete for the same resources."
+      },
+      {
+        "q": "Do I really need to put the phone in another room?",
+        "a": "A drawer or another room works noticeably better than leaving it face-down on the desk. Simply seeing the object already pulls at attention."
+      }
+    ]
+  },
+  "image": {
+    "src": "focus-without-force",
+    "alt": {
+      "th": "โต๊ะทำงานโล่งที่มีเพียงแล็ปท็อปและต้นไม้เล็ก ๆ",
+      "en": "A clear desk with a laptop and a small plant"
+    },
+    "caption": {
+      "th": "ภาพ: Stocksnap · CC0",
+      "en": "Photo: Stocksnap · CC0"
+    },
+    "license": "CC0",
+    "credit": "Kristin Hardwick",
+    "source_url": "https://stocksnap.io/photo/minimal-office-SNJ2HCU9HX",
+    "query": "clean desk laptop plant"
+  }
+}

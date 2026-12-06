@@ -1,0 +1,180 @@
+# Between Lines — เว็บ 2 ภาษา + dark mode + บทความ (SEO เต็มระบบ)
+
+Static site generator ด้วย Python stdlib ล้วน — ไม่มี npm ไม่มี build tool
+แก้บทความแล้ว **หน้าเว็บรีเฟรชเองใน ~1 วินาที** และทุกบทความมี URL จริงที่ Google index ได้
+
+## เริ่มใช้งาน
+
+```pwsh
+cd C:\Users\PC\Desktop\live-site
+python serve.py
+```
+
+เปิด `http://127.0.0.1:8080/` ทิ้งไว้ — แก้ไฟล์ใน `content\` หรือ `assets\` แล้วเว็บจะรีบิลด์ + รีเฟรชเอง
+
+```pwsh
+python build.py        # สร้าง public/ ครั้งเดียว + รายงาน SEO check
+python serve.py 3000   # เปลี่ยนพอร์ต
+```
+
+## โครงสร้าง
+
+```
+live-site\
+├─ build.py               ตัว generator (อ่าน content → เขียน public)
+├─ serve.py               dev server + auto rebuild + live reload
+├─ content\
+│  ├─ site.json           ชื่อเว็บ, โดเมน (base_url), คำแปลแท็ก, ข้อความหน้าแรก
+│  └─ posts\
+│     ├─ <slug>.json      metadata: วันที่, แท็ก, SEO title/desc, FAQ
+│     ├─ <slug>.th.html   เนื้อหาภาษาไทย
+│     └─ <slug>.en.html   เนื้อหาภาษาอังกฤษ
+├─ assets\                style.css + app.js + img\ (ถูกคัดลอกไป public\assets)
+│  └─ img\                <slug>-1600.jpg / -800.jpg / -og.jpg
+├─ content\images\        ต้นฉบับที่ดาวน์โหลดมา (ไม่ถูกเสิร์ฟ)
+├─ tools\
+│  ├─ fetch_images.py     ดึงรูป CC0 จาก Openverse
+│  ├─ preview_candidates.py  ดูตัวอย่างรูปก่อนเลือก
+│  └─ make_variants.py    สร้าง variant 5 ขนาด × AVIF/WebP/JPEG
+└─ public\                ★ ไฟล์เว็บที่ generate แล้ว (ลบทิ้งได้ สร้างใหม่ได้)
+   ├─ index.html                 หน้าแรก TH          → /
+   ├─ en\index.html              หน้าแรก EN          → /en/
+   ├─ post\<slug>\index.html     บทความ TH          → /post/<slug>/
+   ├─ en\post\<slug>\index.html  บทความ EN          → /en/post/<slug>/
+   ├─ sitemap.xml, robots.txt
+   └─ assets\...
+```
+
+## เพิ่มบทความใหม่ (3 ไฟล์)
+
+1. `content\posts\my-slug.json`
+
+```json
+{
+  "slug": "my-slug",
+  "date": "2026-12-10",
+  "updated": "2026-12-12",
+  "tags": ["reading", "focus"],
+  "seo": {
+    "th": { "title": "หัวข้อ SEO 30–68 ตัวอักษร · Between Lines", "description": "คำอธิบาย 110–170 ตัวอักษร" },
+    "en": { "title": "SEO title 30–68 chars · Between Lines", "description": "Description 110–170 chars" }
+  },
+  "th": {
+    "title": "H1 ภาษาไทย",
+    "excerpt": "คำโปรย 1–2 บรรทัด",
+    "faq": [{ "q": "คำถาม", "a": "คำตอบ" }]
+  },
+  "en": { "title": "H1", "excerpt": "Lede", "faq": [{ "q": "Q", "a": "A" }] }
+}
+```
+
+2. `content\posts\my-slug.th.html` — เนื้อหาไทย (HTML ล้วน เริ่มด้วย `<h2>`)
+3. `content\posts\my-slug.en.html` — เนื้อหาอังกฤษ
+
+### รูปแบบที่ระบบทำให้อัตโนมัติ
+
+| ทำอะไร | ได้อะไร |
+|---|---|
+| `<h2>` ตั้งแต่ 2 หัวข้อ | สารบัญ + anchor link |
+| `faq` ใน JSON | กล่อง FAQ + `FAQPage` schema (ติดดาวในผลค้นหา) |
+| `[[slug]]` ในเนื้อหา | ลิงก์Internal ไปบทความนั้น (ใช้ชื่อเรื่องตามภาษาให้เอง) |
+| `[[slug|ข้อความเอง]]` | ลิงก์Internal พร้อมข้อความกำหนดเอง |
+| ไฟล์ `.th/.en.html` | URL แยกภาษา + `hreflang` คู่กัน + canonical |
+| `date` / `updated` | `datePublished` / `dateModified` ใน Article schema |
+
+## SEO ที่ติดตั้งให้แล้ว
+
+- **URL จริงแยกภาษา**: `/post/<slug>/` และ `/en/post/<slug>/` (ไม่ใช้ `#`)
+- `<title>`, meta description, canonical, `hreflang` + `x-default`
+- OpenGraph + Twitter card + `article:published_time` / `article:tag`
+- JSON-LD: `Article`, `BreadcrumbList`, `FAQPage`, `WebSite`, `Organization`, `Blog`
+- `sitemap.xml` (มี `xhtml:link` alternate), `robots.txt`
+- TOC อัตโนมัติ, breadcrumb, related posts, prev/next, skip-link
+- `build.py` มี **SEO check**: เตือน title/description ยาวเกิน-สั้นเกิน, H2 น้อยกว่า 4, เนื้อหาสั้นกว่าเป้า, ลิงก์ภายในน้อย, FAQ น้อย
+
+## รูปภาพ (CC0 จาก Openverse)
+
+ทุกรูปเป็น **CC0 / Public Domain** → ใช้เชิงพาณิชย์ได้ ไม่ต้องแสดงเครดิต
+(แต่เว็บใส่แคปชันกำกับไว้ให้อยู่แล้ว)
+
+```pwsh
+python tools\fetch_images.py --dry-run          # ดูว่าจะใช้รูปไหน
+python tools\preview_candidates.py my-slug "query"   # ดูตัวเลือก 12 รูป
+python tools\fetch_images.py                    # ดาวน์โหลด + สร้าง variant ครบ
+python tools\make_variants.py                   # สร้าง/สร้างใหม่จากต้นฉบับที่มีอยู่
+```
+
+### Responsive / adaptive images
+
+ต่อบทความได้ **16 ไฟล์** (`assets\img\`):
+
+| ขนาด | ฟอร์แมต | ใช้ที่ไหน |
+|---|---|---|
+| 400 / 800 / 1200 / 1600 / 2400 px (16:10) | **AVIF, WebP, JPEG** | hero + การ์ด + related (เบราว์เซอร์เลือกเอง) |
+| 1200×630 | JPEG | `og:image` / Twitter / JSON-LD (โซเชียลไม่รองรับ AVIF) |
+
+HTML ที่ generate:
+```html
+<picture>
+  <source type="image/avif" srcset="…-400.avif 400w, …-2400.avif 2400w" sizes="…">
+  <source type="image/webp" srcset="…-400.webp 400w, …-2400.webp 2400w" sizes="…">
+  <img src="…-1200.jpg" srcset="…-400.jpg 400w, …-2400.jpg 2400w"
+       sizes="…" width="2400" height="1500" alt="…" loading="lazy" decoding="async">
+</picture>
+```
+
+- `sizes` ตรงกับเลย์เอาต์จริง: hero `(max-width: 764px) calc(100vw - 44px), 720px`, การ์ด `(max-width: 700px) calc(100vw - 44px), (max-width: 1000px) 50vw, 33vw`
+- hero ใช้ `loading="eager"` + `fetchpriority="high"` + `<link rel=preload type="image/avif">` (LCP)
+- การ์ด lazy ยกเว้น 3 ใบแรก
+- `width`/`height` + `aspect-ratio` กัน layout shift
+
+ผลจริงบนหน้าแรก: รูป 7 ใบรวม **~60 KB** (เดิม ~280 KB), hero บทความ **15 KB** (เดิม 109 KB)
+
+**เปลี่ยนรูปเอง:** วางไฟล์ `<slug>-1600/-800/-og.jpg` ทับใน `assets\img\` ได้เลย
+หรือแก้ `PICKS` ใน `tools\fetch_images.py` เพื่อล็อกรูปที่เลือกไว้
+
+## Deploy ขึ้น GitHub Pages (auto)
+
+มี workflow พร้อมแล้วที่ `.github\workflows\deploy.yml` — push ขึ้น branch `main` แล้วเว็บอัปเดตเอง
+
+```pwsh
+git init
+git add .
+git commit -m "Between Lines: static site"
+git branch -M main
+git remote add origin https://github.com/<user>/live-site.git
+git push -u origin main
+```
+
+จากนั้นใน repo: **Settings → Pages → Source = GitHub Actions** (ครั้งเดียว)
+ทุก push ต่อไปจะรัน `python build.py` แล้ว deploy `public/` ให้อัตโนมัติ
+
+`SITE_BASE_URL` ถูกคำนวณใน workflow ให้เอง:
+`https://<user>.github.io/live-site` (หรือ `https://<user>.github.io` ถ้า repo ชื่อ `<user>.github.io`)
+
+### ใช้ custom domain
+
+1. ใส่โดเมนใน **Settings → Pages → Custom domain**
+2. แก้ `SITE_BASE_URL` ใน workflow เป็น `https://yourdomain.com` (หรือรัน build ด้วย env นั้น)
+3. วางไฟล์ `CNAME` ที่ root ของ repo แล้วให้ build คัดลอกลง `public/` (หรือเพิ่มใน `build.py`)
+
+### หมายเหตุ
+
+- `public/` ถูก gitignore — CI สร้างใหม่ทุกครั้ง
+- รูปทั้งหมด (`assets\img`, 112 ไฟล์) commit ขึ้น repo เพราะ CI ไม่ต้องใช้ Pillow
+- ตอน dev (`serve.py`) จะมี `<meta name="lr-endpoint">` สำหรับ live reload
+  แต่ build บน CI จะไม่มี → ไม่มี request ไปหา `/__mtime` บนเว็บจริง
+
+## ก่อนเอาขึ้นโฮสต์จริง
+
+แก้ `base_url` ใน `content\site.json` เป็นโดเมนจริง เช่น `https://yourdomain.com`
+แล้วอัปโหลด **ทั้งโฟลเดอร์ `public\`** ขึ้น GitHub Pages / Netlify / Cloudflare Pages ได้เลย
+(ทุก path เป็น relative — วางใต้ subfolder ก็ได้ แต่ควรแก้ `base_url` ให้ตรง)
+
+> `base_url` มีผลกับ canonical, sitemap และ OG url เท่านั้น ไม่กระทบการเปิดดูในเครื่อง
+
+## ค่าเริ่มต้น
+
+- ธีมจำใน `localStorage` (`bl-theme`), ครั้งแรกตามระบบเครื่อง
+- ภาษาแยกด้วย URL ไม่ใช้ cookie → แคช/CDN ทำงานถูกต้อง
+- ไม่มีโฆษณา ไม่มีตัวติดตาม ไม่เรียก CDN

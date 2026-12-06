@@ -1,0 +1,11 @@
+# generated output — rebuilt by build.py / GitHub Actions
+public/
+
+# python
+__pycache__/
+*.pyc
+
+# local previews and OS noise
+preview-*.jpg
+Thumbs.db
+.DS_Store

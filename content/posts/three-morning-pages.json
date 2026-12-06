@@ -1,0 +1,78 @@
+{
+  "slug": "three-morning-pages",
+  "date": "2026-11-20",
+  "updated": "2026-12-06",
+  "tags": [
+    "habits",
+    "writing"
+  ],
+  "seo": {
+    "th": {
+      "title": "สมุดเช้าสามหน้า เขียนก่อนโลกจะเริ่มพูด · Between Lines",
+      "description": "สิบห้านาทีก่อนเปิดมือถือคือช่วงที่ความคิดยังเป็นของเราเอง วิธีเริ่มเขียนสมุดเช้าสามหน้าให้ไม่เลิกกลางทาง และสิ่งที่ได้กลับมา"
+    },
+    "en": {
+      "title": "Three Morning Pages: Write Before the World Talks · Between Lines",
+      "description": "Fifteen minutes before you open your phone. How to start three morning pages, keep the habit alive, and what actually comes back after a few weeks."
+    }
+  },
+  "th": {
+    "title": "สมุดเช้าสามหน้า: เขียนก่อนโลกจะเริ่มพูด",
+    "excerpt": "สิบห้านาทีก่อนเปิดมือถือ คือช่วงเวลาที่ความคิดยังเป็นของเราเอง — วิธีเริ่มและเหตุผลที่มันได้ผล",
+    "faq": [
+      {
+        "q": "ต้องเขียนให้ได้สามหน้าจริง ๆ ไหม",
+        "a": "ไม่ต้องครับ สามหน้าเป็นแค่กรอบเวลา ถ้าเขียนได้ครึ่งหน้าแล้วหมดเวลา ก็ถือว่าครบแล้ว สิ่งสำคัญคือการเขียนทุกวัน ไม่ใช่จำนวนหน้า"
+      },
+      {
+        "q": "เขียนด้วยคอมพิวเตอร์ได้หรือเปล่า",
+        "a": "ได้ แต่การเขียนด้วยมือมักได้ผลกว่าตอนเริ่ม เพราะช้ากว่าความคิดเล็กน้อย ซึ่งเป็นจังหวะที่ทำให้เราได้ยินตัวเอง"
+      },
+      {
+        "q": "ถ้าวันไหนเขียนไม่ออกควรทำอย่างไร",
+        "a": "เขียนว่าเขียนไม่ออกนั่นแหละครับ วันที่ไม่มีอะไรจะเขียนคือวันที่สมองกำลังคลายเรื่องค้างคา การเขียนความว่างเปล่าออกมาก็ยังนับ"
+      },
+      {
+        "q": "ต้องกลับไปอ่านสิ่งที่เขียนไหม",
+        "a": "ไม่จำเป็นในเดือนแรก การกลับไปอ่านทำให้เกิดการตัดสินตัวเอง ซึ่งจะทำให้เขียนครั้งต่อไปไม่ตรง ปล่อยให้มันเป็นพื้นที่ส่วนตัวไปก่อน"
+      }
+    ]
+  },
+  "en": {
+    "title": "Three Morning Pages: Write Before the World Starts Talking",
+    "excerpt": "Fifteen minutes before you open your phone. How to start, and why it works better than it sounds.",
+    "faq": [
+      {
+        "q": "Do I have to write three full pages?",
+        "a": "No. Three pages is a container, not a target. Half a page in fifteen minutes is a complete session. The habit matters, not the volume."
+      },
+      {
+        "q": "Can I type instead of writing by hand?",
+        "a": "You can, but handwriting usually works better at the start — it runs slightly behind thought, and that lag is what lets you hear yourself."
+      },
+      {
+        "q": "What if I have nothing to write about?",
+        "a": "Write that you have nothing to write about. Days with nothing to say are when the mind is clearing what was stuck. Writing the emptiness down still counts."
+      },
+      {
+        "q": "Should I reread what I wrote?",
+        "a": "Not in the first month. Rereading invites self-judgement, and self-judgement makes the next session less honest. Let it stay private for now."
+      }
+    ]
+  },
+  "image": {
+    "src": "three-morning-pages",
+    "alt": {
+      "th": "สมุดโน้ตเปิดพร้อมปากกาสีวางอยู่บนโต๊ะสีขาว",
+      "en": "An open notebook with coloured pens on a white table"
+    },
+    "caption": {
+      "th": "ภาพ: Rawpixel · CC0",
+      "en": "Photo: Rawpixel · CC0"
+    },
+    "license": "CC0",
+    "credit": "",
+    "source_url": "https://www.rawpixel.com/image/5914407/image-paper-book-public-domain",
+    "query": "open journal writing"
+  }
+}

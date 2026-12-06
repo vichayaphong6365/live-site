@@ -1,0 +1,78 @@
+{
+  "slug": "why-we-read-slower",
+  "date": "2026-11-28",
+  "updated": "2026-12-06",
+  "tags": [
+    "reading",
+    "focus"
+  ],
+  "seo": {
+    "th": {
+      "title": "ทำไมเราอ่านช้าลง ทั้งที่ข้อมูลเร็วขึ้น · Between Lines",
+      "description": "ความเร็วของข้อมูลไม่เคยทำให้เราเข้าใจเร็วขึ้น บันทึกว่าด้วยการอ่านช้า การจดด้วยมือ และการปล่อยให้ความคิดได้พัก พร้อมวิธีฝึกที่ทำได้จริง"
+    },
+    "en": {
+      "title": "Why We Read Slower in a Faster World · Between Lines",
+      "description": "Information got faster; understanding did not. Notes on slow reading, handwriting and letting a thought rest, plus three habits that make it stick."
+    }
+  },
+  "th": {
+    "title": "ทำไมเราถึงอ่านช้าลง ทั้งที่ข้อมูลวิ่งเร็วกว่าเดิม",
+    "excerpt": "ความเร็วของข้อมูลไม่ได้ทำให้เราเข้าใจเร็วขึ้น — บันทึกว่าด้วยการอ่านช้า การจด และการปล่อยให้ความคิดได้พัก",
+    "faq": [
+      {
+        "q": "อ่านช้าคือต้องอ่านทุกคำหรือเปล่า",
+        "a": "ไม่ใช่ครับ การอ่านช้าหมายถึงการเลือกว่าจะให้เวลากับประโยคไหนมากกว่ากัน เรายังสแกนเร็วได้เมื่อคัดกรอง แต่จะหยุดอ่านจริงจังเมื่อเจอสิ่งที่สำคัญ"
+      },
+      {
+        "q": "วันละกี่นาทีถึงจะเรียกว่าอ่านช้า",
+        "a": "ไม่มีตัวเลขตายตัว แต่เริ่มจาก 20–30 นาทีที่ไม่มีมือถืออยู่ใกล้ จะเห็นความต่างชัดกว่าการพยายามอ่านช้าทั้งวัน"
+      },
+      {
+        "q": "อ่านช้าแล้วจะอ่านหนังสือไม่ทันไหม",
+        "a": "หนังสือที่ต้องอ่านให้ทันมีน้อยกว่าที่เราคิด ส่วนใหญ่เป็นงานหรือบทเรียนที่ต้องเข้าใจจริง การอ่านเร็วใช้คัดกรอง แล้วค่อยกลับมาอ่านช้าเฉพาะส่วนที่สำคัญ"
+      },
+      {
+        "q": "ต้องจดทุกอย่างที่อ่านไหม",
+        "a": "ไม่ต้อง จดแค่หนึ่งประโยคต่อหนึ่งบทที่เราอยากจำหรืออยากเถียงด้วย การจดน้อยแต่คิดมากได้ผลกว่าการคัดลอกทั้งหน้า"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why We Read Slower in a Faster World",
+    "excerpt": "Information got faster. Understanding did not. Notes on slow reading, handwriting, and letting a thought rest.",
+    "faq": [
+      {
+        "q": "Does slow reading mean reading every word?",
+        "a": "No. It means choosing how much time each sentence deserves. You still skim to filter, then slow down only where it matters."
+      },
+      {
+        "q": "How many minutes a day count as slow reading?",
+        "a": "There is no fixed number, but twenty to thirty minutes with the phone out of reach shows a difference far more clearly than trying to read slowly all day."
+      },
+      {
+        "q": "Will reading slowly mean I fall behind?",
+        "a": "Very few books actually need to be finished on a deadline. Skim to filter, then return to the parts that matter and read those properly."
+      },
+      {
+        "q": "Should I take notes on everything?",
+        "a": "No. One sentence per chapter that you want to remember — or argue with — beats copying whole pages."
+      }
+    ]
+  },
+  "image": {
+    "src": "why-we-read-slower",
+    "alt": {
+      "th": "คนนั่งอ่านหนังสืออยู่ริมหน้าต่างที่มีแสงธรรมชาติส่องเข้ามา",
+      "en": "A person reading a book by a window in natural light"
+    },
+    "caption": {
+      "th": "ภาพ: Rawpixel · CC0",
+      "en": "Photo: Rawpixel · CC0"
+    },
+    "license": "CC0",
+    "credit": "Jakub Kapusnak",
+    "source_url": "https://www.rawpixel.com/image/448096/free-photo-image-reading-tea-book",
+    "query": "reading book cafe"
+  }
+}

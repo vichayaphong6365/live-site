@@ -1,0 +1,77 @@
+{
+  "slug": "read-news-critically",
+  "date": "2026-12-05",
+  "tags": [
+    "reading",
+    "focus"
+  ],
+  "seo": {
+    "th": {
+      "title": "อ่านข่าวอย่างไรไม่ให้ถูกหลอก: เช็ก 5 จุดก่อนแชร์ · Between Lines",
+      "description": "ข่าวที่อ่านเร็วที่สุดคือข่าวที่หลอกเราได้ง่ายที่สุด วิธีเช็กแหล่งที่มา วันที่ ตัวเลข และภาษาชี้นำ ก่อนตัดสินใจเชื่อหรือแชร์ต่อ"
+    },
+    "en": {
+      "title": "How to Read the News Without Being Fooled · Between Lines",
+      "description": "The fastest news to read is the easiest to be fooled by. Five checks — source, date, numbers, framing, and the share test — before you believe or forward anything."
+    }
+  },
+  "th": {
+    "title": "อ่านข่าวอย่างไรไม่ให้ถูกหลอก: เช็กห้าจุดก่อนแชร์",
+    "excerpt": "ข่าวที่อ่านเร็วที่สุดคือข่าวที่หลอกเราได้ง่ายที่สุด — ห้าจุดที่ควรเช็กทุกครั้ง รวมถึงคำถามสามข้อที่ควรถามก่อนกดแชร์",
+    "faq": [
+      {
+        "q": "ต้องตรวจทุกข่าวที่อ่านไหม",
+        "a": "ไม่ต้อง ใช้กับข่าวที่เราจะเล่าต่อหรือมีผลต่อการตัดสินใจก็พอ ส่วนข่าวทั่วไปที่อ่านผ่านตาก็ปล่อยผ่านได้"
+      },
+      {
+        "q": "ข่าวจากสำนักข่าวใหญ่เชื่อได้เสมอหรือเปล่า",
+        "a": "ใหญ่กว่าไม่ได้แปลว่าถูกเสมอ แต่มีกระบวนการตรวจสอบที่ตรวจได้ ข้อผิดพลาดมักถูกแก้และระบุชัด ซึ่งต่างจากแหล่งที่ไม่มีใครรับผิดชอบ"
+      },
+      {
+        "q": "แชร์พร้อมคำว่า “ยังไม่ยืนยัน” ได้ไหม",
+        "a": "ได้ แต่ควรถามก่อนว่าเราจำเป็นต้องแชร์จริง ๆ หรือไม่ เพราะข้อมูลที่ยังไม่ยืนยันมักวิ่งเร็วกว่าคำแก้ไขเสมอ"
+      },
+      {
+        "q": "ทำไมตัวเลขในข่าวถึงขัดกันเอง",
+        "a": "เพราะแต่ละแหล่งนับต่างกัน ทั้งช่วงเวลา นิยาม และกลุ่มตัวอย่าง การอ่านว่าตัวเลขนั้นนับอะไรจึงสำคัญกว่าตัวเลขเอง"
+      }
+    ]
+  },
+  "en": {
+    "title": "How to Read the News Without Being Fooled: Five Checks Before You Share",
+    "excerpt": "The fastest news to read is the easiest to be fooled by. Five checks — source, date, numbers, framing, and the share test.",
+    "faq": [
+      {
+        "q": "Do I need to verify everything I read?",
+        "a": "No. Reserve it for stories you plan to repeat or that affect a decision. Everything else can stay as background reading."
+      },
+      {
+        "q": "Can I trust big outlets by default?",
+        "a": "Bigger does not mean always right, but the process is visible and mistakes get corrected with a note. That is different from a source where nobody is accountable."
+      },
+      {
+        "q": "Is sharing with “unconfirmed” okay?",
+        "a": "You can, but first ask whether you need to share at all. Unverified claims travel faster than the correction that follows them."
+      },
+      {
+        "q": "Why do the numbers in different reports disagree?",
+        "a": "Different periods, definitions and samples. Knowing what a number counts matters more than the number itself."
+      }
+    ]
+  },
+  "image": {
+    "src": "read-news-critically",
+    "alt": {
+      "th": "หนังสือพิมพ์วางบนโต๊ะข้างแก้วกาแฟ",
+      "en": "A newspaper on a table next to a cup of coffee"
+    },
+    "caption": {
+      "th": "ภาพ: Stocksnap · CC0",
+      "en": "Photo: Stocksnap · CC0"
+    },
+    "license": "CC0",
+    "credit": "Markus Spiske",
+    "source_url": "https://stocksnap.io/photo/still-items-91SCNRRD25",
+    "query": "newspaper coffee morning"
+  }
+}

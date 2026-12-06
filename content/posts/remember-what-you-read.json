@@ -1,0 +1,85 @@
+{
+  "slug": "remember-what-you-read",
+  "date": "2026-12-02",
+  "tags": [
+    "reading",
+    "habits"
+  ],
+  "seo": {
+    "th": {
+      "title": "อ่านหนังสือให้จำได้: ระบบจดที่อยู่กับเราไปนาน · Between Lines",
+      "description": "อ่านจบแล้วจำไม่ได้เพราะขาดระบบ ไม่ใช่ขาดความจำ วิธีตั้งคำถามก่อนอ่าน จดให้ต้องคิด และทบทวนแบบเว้นช่วงที่ทำได้จริงในชีวิตประจำวัน"
+    },
+    "en": {
+      "title": "How to Remember What You Read: A System That Sticks · Between Lines",
+      "description": "Forgetting what you read is a system problem, not a memory problem. How to set one question before reading, take notes that force thinking, and review with spacing."
+    }
+  },
+  "th": {
+    "title": "อ่านหนังสือให้จำได้: ระบบจดที่อยู่กับเราไปนาน",
+    "excerpt": "อ่านจบแล้วจำไม่ได้มักไม่ใช่เพราะความจำไม่ดี แต่เพราะไม่มีระบบรับ–เก็บ–เรียกคืน ตั้งแต่คำถามก่อนอ่าน ไปจนถึงการทบทวนแบบเว้นช่วง",
+    "faq": [
+      {
+        "q": "ต้องจดทุกอย่างที่อ่านไหม",
+        "a": "ไม่ต้อง จดเฉพาะสิ่งที่ตอบคำถามที่เราตั้งไว้ก่อนอ่าน หนึ่งบทควรเหลือไม่เกินสามประโยค ถ้าจดมากกว่านั้นมักเป็นการคัดลอกมากกว่าการคิด"
+      },
+      {
+        "q": "จดในสมุดหรือในแอปดีกว่ากัน",
+        "a": "เอาที่เราเปิดกลับมาอ่านจริง แอปดีเรื่องค้นหาแต่คนมักไม่กลับไปเปิด สมุดดีเรื่องการเรียบเรียงแต่ค้นยาก สิ่งที่สำคัญคือมีรอบทบทวน ไม่ใช่วัสดุ"
+      },
+      {
+        "q": "ทบทวนบ่อยแค่ไหนถึงจะพอ",
+        "a": "เริ่มที่หนึ่งวัน หนึ่งสัปดาห์ และหนึ่งเดือนหลังอ่าน ถ้ายังจำเป็นชีวิตจริงค่อยเพิ่มรอบ ไม่ต้องทบทวนทุกวัน เพราะจะกลายเป็นภาระจนเลิก"
+      },
+      {
+        "q": "ใช้กับหนังสือเรียนหรือข้อสอบได้ไหม",
+        "a": "ได้ และได้ผลชัดกว่าหนังสือทั่วไปด้วยซ้ำ เพราะการตั้งคำถามก่อนอ่านกับการทบทวนแบบเว้นช่วงคือวิธีที่ตรงกับข้อสอบที่ต้องดึงความรู้มาใช้"
+      },
+      {
+        "q": "ต้องอ่านทั้งเล่มใหม่ก่อนทบทวนหรือเปล่า",
+        "a": "ไม่ต้อง ทบทวนจากโน้ตของเราก่อน แล้วค่อยกลับไปเปิดหนังสือเฉพาะจุดที่โน้ตยังอธิบายไม่ได้ นั่นคือจุดที่เรายังไม่เข้าใจจริง"
+      }
+    ]
+  },
+  "en": {
+    "title": "How to Remember What You Read: A Note System That Sticks",
+    "excerpt": "Forgetting is rarely a memory problem — it is a missing system. Set one question before you read, take notes that force thinking, and review with spacing.",
+    "faq": [
+      {
+        "q": "Should I take notes on everything?",
+        "a": "No. Note only what answers the question you set before reading. One chapter should leave three sentences at most; more than that is usually copying, not thinking."
+      },
+      {
+        "q": "Notebook or app?",
+        "a": "Whichever you actually reopen. Apps win at search but people rarely return; paper wins at composing but is hard to search. The review loop matters, not the medium."
+      },
+      {
+        "q": "How often should I review?",
+        "a": "Start with one day, one week and one month after reading. Add rounds only if you need it in real life — daily review turns into a chore and then stops."
+      },
+      {
+        "q": "Does this work for studying and exams?",
+        "a": "Yes, and often better than for general reading, because a pre-reading question plus spaced review is exactly what exams demand: pulling knowledge back out under pressure."
+      },
+      {
+        "q": "Do I need to reread the whole book first?",
+        "a": "No. Review from your own notes first, then open the book only where a note no longer explains itself. Those are the parts you did not really understand."
+      }
+    ]
+  },
+  "image": {
+    "src": "remember-what-you-read",
+    "alt": {
+      "th": "หนังสือเปิดพร้อมกระดาษจดบันทึกและดินสอ",
+      "en": "An open book with handwritten notes and a pencil"
+    },
+    "caption": {
+      "th": "ภาพ: Rawpixel · CC0",
+      "en": "Photo: Rawpixel · CC0"
+    },
+    "license": "CC0",
+    "credit": "",
+    "source_url": "https://www.rawpixel.com/image/11524469/photo-image-person-laptop-woman",
+    "query": "reading notes notebook"
+  }
+}

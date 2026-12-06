@@ -1,0 +1,28 @@
+{
+  "name": "Between Lines",
+  "author": "Between Lines",
+  "base_url": "http://127.0.0.1:8080",
+  "tags": {
+    "reading": { "th": "การอ่าน", "en": "Reading" },
+    "writing": { "th": "การเขียน", "en": "Writing" },
+    "focus": { "th": "สมาธิ", "en": "Focus" },
+    "habits": { "th": "นิสัย", "en": "Habits" },
+    "life": { "th": "ชีวิต", "en": "Life" }
+  },
+  "th": {
+    "tagline": "บันทึกเรื่องการอ่าน การเขียน และสมาธิ",
+    "seo_title": "Between Lines — อ่านช้า เขียนช้า และฝึกสมาธิให้อยู่กับเรา",
+    "seo_description": "บันทึกสั้น ๆ เรื่องการอ่านให้จำได้ การเขียนให้คนอื่นเข้าใจ และการฝึกสมาธิแบบไม่ต้องฝืน เนื้อหาสองภาษา ไทยและอังกฤษ",
+    "hero_title": "อ่านช้า เขียนช้า แล้วคิดให้สุดทาง",
+    "hero_text": "บันทึกเรื่องการอ่าน การเขียน และงานที่ต้องใช้สมาธิ — แต่ละบทความมีทั้งภาษาไทยและอังกฤษ พร้อมสารบัญและคำถามที่พบบ่อย",
+    "footer": "เขียนด้วยมือ · ไม่มีโฆษณา · ไม่มีตัวติดตาม"
+  },
+  "en": {
+    "tagline": "Notes on reading, writing and attention",
+    "seo_title": "Between Lines — Slow Reading, Clear Writing, Real Focus",
+    "seo_description": "Short, practical notes on reading with retention, writing that other people can follow, and building focus without forcing it. Available in Thai and English.",
+    "hero_title": "Read slowly. Write clearly. Think it through.",
+    "hero_text": "Notes on reading, writing and work that needs attention — every article is published in both Thai and English, with a table of contents and FAQ.",
+    "footer": "Hand-written · No ads · No trackers"
+  }
+}
