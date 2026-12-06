@@ -22,7 +22,7 @@ OUT = os.path.join(ROOT, "assets", "fonts")
 API = ("https://fonts.googleapis.com/css2"
        "?family=Merriweather:wght@700"
        "&family=Sarabun:wght@400;600;700"
-       "&display=swap")
+       "&display=optional")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
