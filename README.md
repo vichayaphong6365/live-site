@@ -28,7 +28,7 @@ content/
     about.json + about.th.html / about.en.html
   posts/                  บทความ (<slug>.json + .th.html + .en.html)
   products/               (ว่าง — สินค้าเดียวอยู่ใน pages/products.json)
-assets/                   style.css, app.js, favicon, img/
+assets/                   style.css, app.js, favicon, img/, fonts/, brand/
 public/                   ไฟล์เว็บที่ generate แล้ว (ไม่ commit)
 ```
 
@@ -58,6 +58,20 @@ public/                   ไฟล์เว็บที่ generate แล้�
 - sitemap.xml (พร้อม alternates) + robots.txt
 - CSS inline (ไม่มี render-blocking), รูป AVIF/WebP/JPEG 5 ขนาด, preload รูป LCP
 - dark mode + คอนทราสต์ผ่าน AA (ตรวจแล้ว 0 fail)
+
+## โลโก้และ favicon
+
+มาจากชุด `Desktop\CalmBeforeClick-Logo-Pack` — คัดลอกเข้า `assets\brand\` ด้วย
+
+```pwsh
+python tools\import_logo.py
+```
+
+- `logo-day.svg` / `logo-dark.svg` — ใช้ใน header (สลับตามธีมอัตโนมัติด้วย CSS)
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — สร้างจาก `favicon-512.png` ในชุด
+- `mark-light.svg` / `mark-dark.svg` — เก็บไว้ใช้กับ OG image หรือหน้าอื่นในอนาคต
+
+แก้โลโก้: วางไฟล์ชุดใหม่ทับใน `assets\brand\` แล้วรัน `import_logo.py` อีกครั้ง
 
 ## Mockup / สิ่งที่ยังต้องเชื่อมจริง
 

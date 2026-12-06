@@ -95,13 +95,22 @@ a { color: inherit; }
 }
 
 .brand {
-  font-size: 1.06rem;
-  font-weight: 700;
-  letter-spacing: -.01em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
 }
-.brand em { font-style: normal; color: var(--accent); }
+.brand img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+}
+.logo-dark { display: none; }
+.brand .logo-dark { display: none; }
+html[data-theme="dark"] .brand .logo-day { display: none; }
+html[data-theme="dark"] .brand .logo-dark { display: block; }
 
 .nav { margin-left: 6px; }
 .nav a {
@@ -552,11 +561,11 @@ a { color: inherit; }
   .brand {
     order: 1;
     min-width: 0;
-    font-size: 1rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .brand img { height: 26px; }
   .actions { order: 2; margin-left: auto; }
   .burger { display: flex; order: 3; }
   .nav {

@@ -438,9 +438,10 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
                other_url: str, active: str = "home") -> str:
     t = UI[lang]
     home = rel(url, url_for(lang))
-    brand = site["name"].split(" ")
-    brand_html = esc(brand[0]) if len(brand) == 1 else "%s <em>%s</em>" % (
-        esc(brand[0]), esc(" ".join(brand[1:])))
+    brand_html = ('<img class="logo logo-day" src="%s" alt="%s" width="880" height="160">'
+                  '<img class="logo logo-dark" src="%s" alt="%s" width="880" height="160">'
+                  % (esc(rel(url, "assets/brand/logo-day.svg")), esc(site["name"]),
+                     esc(rel(url, "assets/brand/logo-dark.svg")), esc(site["name"])))
     lang_attr = "th" if lang == "th" else "en"
 
     return """<!doctype html>
@@ -494,9 +495,9 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "css": inlined_css(url),
         "fonts": font_preloads(url),
         "js": esc(rel(url, "assets/app.js")),
-        "icon_svg": esc(rel(url, "assets/favicon.svg")),
+        "icon_svg": esc(rel(url, "assets/brand/favicon.svg")),
         "icon_ico": esc(rel(url, "favicon.ico")),
-        "icon_apple": esc(rel(url, "assets/apple-touch-icon.png")),
+        "icon_apple": esc(rel(url, "assets/brand/apple-touch-icon.png")),
         "skip": esc(t["skip"]),
         "home": esc(home),
         "brand": brand_html,
@@ -1753,7 +1754,7 @@ def build(quiet: bool = False) -> int:
                 generated.add(os.path.relpath(full, OUT_DIR).replace(os.sep, "/"))
 
     # legacy /favicon.ico at the site root
-    icon = os.path.join(ASSETS_DIR, "favicon.ico")
+    icon = os.path.join(ASSETS_DIR, "brand", "favicon.ico")
     if os.path.exists(icon):
         shutil.copyfile(icon, os.path.join(OUT_DIR, "favicon.ico"))
         generated.add("favicon.ico")
