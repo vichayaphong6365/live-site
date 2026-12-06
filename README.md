@@ -173,6 +173,14 @@ HTML ที่ generate:
 **เปลี่ยนรูปเอง:** วางไฟล์ `<slug>-1600/-800/-og.jpg` ทับใน `assets\img\` ได้เลย
 หรือแก้ `PICKS` ใน `tools\fetch_images.py` เพื่อล็อกรูปที่เลือกไว้
 
+## Performance
+
+- **CSS ถูก inline ลง `<head>`** ทุกหน้า (ตัด render-blocking request) — แก้ที่ `assets\style.css` แล้ว build ใหม่
+- **รูป LCP** (การ์ดใบแรก/hero) มาพร้อม `fetchpriority="high"` + `<link rel=preload type=image/avif>`
+- รูปเป็น AVIF/WebP/JPEG 5 ขนาด (ดูหัวข้อรูปภาพด้านบน)
+- ไม่มีฟอนต์ภายนอก ใช้ system font
+- `public\assets\style.css` ยังถูกคัดลอกไว้ให้ดาวน์โหลด แต่หน้าเว็บไม่ได้เรียกแล้ว
+
 ## Deploy ขึ้น GitHub Pages (auto)
 
 มี workflow พร้อมแล้วที่ `.github\workflows\deploy.yml` — push ขึ้น branch `main` แล้วเว็บอัปเดตเอง

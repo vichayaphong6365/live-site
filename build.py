@@ -228,6 +228,25 @@ def picture(slug: str, alt: str, sizes: str, url: str,
     )
 
 
+_CSS_CACHE: str | None = None
+
+
+def inlined_css() -> str:
+    """Read the stylesheet once and inline it (removes a render-blocking request)."""
+    global _CSS_CACHE
+    if _CSS_CACHE is not None:
+        return _CSS_CACHE
+    path = os.path.join(ASSETS_DIR, "style.css")
+    with open(path, encoding="utf-8") as fh:
+        css = fh.read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,])\s*", r"\1", css)
+    css = css.replace(";}", "}")
+    _CSS_CACHE = css.strip()
+    return _CSS_CACHE
+
+
 # --------------------------------------------------------------------------
 # loading
 # --------------------------------------------------------------------------
@@ -352,9 +371,8 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <link rel="apple-touch-icon" href="%(icon_apple)s">
 <script>try{var t=localStorage.getItem("bl-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 %(head)s
-<link rel="stylesheet" href="%(css)s">
-<script src="%(js)s" defer></script>
-</head>
+<style>%(css)s</style>
+<script src="%(js)s" defer></script></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">%(skip)s</a>
@@ -381,7 +399,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "lang": lang_attr,
         "head": head,
         "body": body,
-        "css": esc(rel(url, "assets/style.css")),
+        "css": inlined_css(),
         "js": esc(rel(url, "assets/app.js")),
         "icon_svg": esc(rel(url, "assets/favicon.svg")),
         "icon_ico": esc(rel(url, "favicon.ico")),
@@ -478,7 +496,8 @@ def tag_chip(post: dict, lang: str, site: dict) -> str:
     return "".join(out)
 
 
-def post_card(post: dict, lang: str, url: str, site: dict, eager: bool = False) -> str:
+def post_card(post: dict, lang: str, url: str, site: dict, eager: bool = False,
+              priority: bool = False) -> str:
     t = UI[lang]
     slug = post["slug"]
     href = esc(rel(url, url_for(lang, slug)))
@@ -487,7 +506,8 @@ def post_card(post: dict, lang: str, url: str, site: dict, eager: bool = False) 
     media = ""
     if img:
         media = '<div class="card-media">%s</div>' % picture(
-            slug, (img.get("alt") or {}).get(lang, ""), CARD_SIZES, url, eager=eager)
+            slug, (img.get("alt") or {}).get(lang, ""), CARD_SIZES, url,
+            eager=eager, priority=priority)
     return """<a class="card" href="%(href)s" data-tags="%(tags)s">
 %(media)s
 <div class="card-body">
@@ -697,16 +717,23 @@ def render_home(lang: str, posts: list, site: dict, products: list | None = None
     products = products or []
 
     latest = posts[:3]
-    cards = "".join(post_card(p, lang, url, site, eager=True) for p in latest)
+    cards = "".join(
+        post_card(p, lang, url, site, eager=True, priority=(i == 0))
+        for i, p in enumerate(latest)
+    )
 
     product_cards = "".join(product_card(p, lang, url, site, i)
                             for i, p in enumerate(products[:3]))
 
     lead = next((p for p in posts if p.get("image")), None)
     home_image = None
+    home_preload = ""
     if lead:
         home_image = {"path": "assets/img/%s-og.jpg" % lead["slug"],
                       "width": 1200, "height": 630, "alt": s["tagline"]}
+        home_preload = ('<link rel="preload" as="image" type="image/avif" '
+                        'imagesrcset="%s" imagesizes="%s">\n'
+                        % (esc(srcset(lead["slug"], url, "avif")), esc(CARD_SIZES)))
 
     structured = [
         {"@type": "WebSite", "name": site["name"], "url": "%s/%s" % (base, url),
@@ -730,6 +757,7 @@ def render_home(lang: str, posts: list, site: dict, products: list | None = None
         alternates={"th": url_for("th"), "en": url_for("en")},
         structured=structured,
         image=home_image,
+        preload=home_preload,
     )
 
     body = """<section class="hero">
@@ -904,7 +932,16 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
     t = UI[lang]
     s = site[lang]
     url = page_url(lang, "articles")
-    cards = "".join(post_card(p, lang, url, site, eager=i < 3) for i, p in enumerate(posts))
+    cards = "".join(
+        post_card(p, lang, url, site, eager=i < 3, priority=(i == 0))
+        for i, p in enumerate(posts)
+    )
+    first = next((p for p in posts if p.get("image")), None)
+    preload = ""
+    if first:
+        preload = ('<link rel="preload" as="image" type="image/avif" '
+                   'imagesrcset="%s" imagesizes="%s">\n'
+                   % (esc(srcset(first["slug"], url, "avif")), esc(CARD_SIZES)))
     body = chips_html(lang, posts, site) + '<section class="grid" data-grid>%s</section>' % cards
     items = [{"@type": "ListItem", "position": i + 1, "url": site["base_url"].rstrip("/") + "/"
               + url_for(lang, p["slug"]), "name": p[lang]["title"]} for i, p in enumerate(posts)]
@@ -912,6 +949,7 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
         lang=lang, name="articles", site=site, title=t["nav_articles"],
         lede=s.get("articles_lede", ""), body_html=body, schema_type="CollectionPage",
         extra_structured=[{"@type": "ItemList", "itemListElement": items}],
+        preload=preload,
     )
 
 
