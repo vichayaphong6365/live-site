@@ -38,6 +38,34 @@
     paintTheme();
   }
 
+  /* ---------------- mobile menu ---------------- */
+  var burger = document.querySelector(".burger");
+  var nav = document.getElementById("site-nav");
+
+  if (burger && nav) {
+    var setMenu = function (open) {
+      nav.classList.toggle("is-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    burger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setMenu(!nav.classList.contains("is-open"));
+    });
+
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".topbar")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
+
   /* ---------------- reading progress ---------------- */
   var bar = document.getElementById("progress");
   var isArticle = !!document.querySelector(".post");

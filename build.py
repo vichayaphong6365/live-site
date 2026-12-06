@@ -52,6 +52,7 @@ UI = {
         "nav_products": "สินค้า",
         "nav_about": "เกี่ยวกับเรา",
         "nav_contact": "ติดต่อเรา",
+        "menu": "เมนู",
         "latest": "บทความล่าสุด",
         "view_all": "ดูทั้งหมด",
         "products_title": "หนังสือและคู่มือ",
@@ -88,6 +89,7 @@ UI = {
         "nav_products": "Products",
         "nav_about": "About",
         "nav_contact": "Contact",
+        "menu": "Menu",
         "latest": "Latest articles",
         "view_all": "View all",
         "products_title": "Books & guides",
@@ -348,7 +350,7 @@ def nav_html(lang: str, url: str, active: str) -> str:
         current = ' aria-current="page"' if name == active else ""
         links.append('<a href="%s"%s>%s</a>' % (esc(rel(url, target)), current,
                                                 esc(UI[lang][key])))
-    return '<nav class="nav">%s</nav>' % "".join(links)
+    return '<nav class="nav" id="site-nav">%s</nav>' % "".join(links)
 
 
 def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
@@ -372,6 +374,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <script>try{var t=localStorage.getItem("bl-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 %(head)s
 <style>%(css)s</style>
+<noscript><style>.burger{display:none!important}.nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;box-shadow:none!important;border:0!important}</style></noscript>
 <script src="%(js)s" defer></script></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -385,6 +388,9 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
       <button id="themeBtn" class="pill icon" type="button"
               data-label-dark="%(ld)s" data-label-light="%(ll)s" aria-label="%(ld)s">☾</button>
     </div>
+    <button class="burger" type="button" aria-label="%(menu)s" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -414,6 +420,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "lang_label": esc(t["lang_label"]),
         "ld": esc(t["theme_dark"]),
         "ll": esc(t["theme_light"]),
+        "menu": esc(t["menu"]),
         "footer": esc(site[lang]["footer"]),
     }
 
