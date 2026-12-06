@@ -107,7 +107,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     checker = "--checker" in sys.argv
 
-    src = args[0] if args else os.path.join(ROOT, "content", "product-transparent-0.jpg")
+    src = args[0] if args else os.path.join(ROOT, "content", "product-upload-0.jpg")
     if not os.path.isabs(src):
         src = os.path.join(ROOT, src)
     if not os.path.exists(src):
@@ -129,8 +129,8 @@ def main():
 
         art = trim(art)
 
-    if art.width > 900:
-        art = art.resize((900, round(art.height * 900 / art.width)), Image.LANCZOS)
+    if art.width > 600:
+        art = art.resize((600, round(art.height * 600 / art.width)), Image.LANCZOS)
 
     transparent = art.mode == "RGBA"
     ext = ("png", "webp") if transparent else ("jpg", "webp")

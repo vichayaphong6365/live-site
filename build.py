@@ -903,7 +903,7 @@ def product_visual(lang: str, url: str, product: dict) -> str:
 
     width, height = jpeg_size(big)
     small_w, _small_h = jpeg_size(small)
-    sizes = "(max-width: 900px) 64vw, 320px"
+    sizes = "(max-width: 900px) 62vw, 300px"
 
     def srcset(ext):
         return "%s %dw, %s %dw" % (
@@ -1826,6 +1826,14 @@ def build(quiet: bool = False) -> int:
     pages["sitemap.xml"] = render_sitemap(posts, site)
     pages["robots.txt"] = render_robots(site)
     pages[".nojekyll"] = ""
+    # ignored by GitHub Pages, picked up by Cloudflare Pages / Netlify
+    pages["_headers"] = (
+        "/assets/*\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n"
+        "\n"
+        "/*.html\n"
+        "  Cache-Control: public, max-age=0, must-revalidate\n"
+    )
 
     for relpath, content in pages.items():
         write_file(relpath, content)
