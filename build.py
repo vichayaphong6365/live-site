@@ -22,6 +22,7 @@ import re
 import shutil
 import sys
 import urllib.parse
+from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT_DIR = os.path.join(ROOT, "content")
@@ -53,6 +54,7 @@ UI = {
         "nav_about": "เกี่ยวกับเรา",
         "nav_contact": "ติดต่อเรา",
         "menu": "เมนู",
+        "reach": "ช่องทาง",
         "latest": "บทความล่าสุด",
         "view_all": "ดูทั้งหมด",
         "products_title": "หนังสือและคู่มือ",
@@ -125,6 +127,7 @@ UI = {
         "nav_about": "About",
         "nav_contact": "Contact",
         "menu": "Menu",
+        "reach": "Reach us",
         "latest": "Latest articles",
         "view_all": "View all",
         "products_title": "Books & guides",
@@ -445,6 +448,14 @@ def nav_html(lang: str, url: str, active: str) -> str:
                  % (esc(rel(url, page_url(lang, "products"))), esc(UI[lang]["nav_cta"])))
     return '<nav class="nav" id="site-nav">%s</nav>' % "".join(links)
 
+def footer_nav(lang: str, url: str) -> str:
+    items = [("home", "nav_home"), ("articles", "nav_articles"), ("products", "nav_products"),
+             ("about", "nav_about"), ("contact", "nav_contact")]
+    return "".join('<li><a href="%s">%s</a></li>'
+                   % (esc(rel(url, page_url(lang, name))), esc(UI[lang][key]))
+                   for name, key in items)
+
+
 def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
                other_url: str, active: str = "home") -> str:
     t = UI[lang]
@@ -491,9 +502,26 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 </main>
 %(modals)s
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <p>%(footer)s</p>
-    <nav class="footer-nav" aria-label="%(nav_label)s">%(fnav)s</nav>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="%(home)s" aria-label="%(brand_name)s">%(brand_logo)s</a>
+      <p class="footer-tagline">%(tagline)s</p>
+    </div>
+    <nav class="footer-col" aria-label="%(menu_label)s">
+      <h2>%(menu_label)s</h2>
+      <ul>%(footer_nav)s</ul>
+    </nav>
+    <div class="footer-col">
+      <h2>%(reach_label)s</h2>
+      <ul>
+        <li><a href="mailto:%(email)s">%(email)s</a></li>
+        <li><a href="%(products_url)s">%(manual)s</a></li>
+        <li><a href="%(contact_url)s">%(contact_page)s</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© %(year)s %(brand_name)s</p>
     <p class="disclaimer">%(disclaimer)s</p>
   </div>
 </footer>
@@ -522,7 +550,18 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "menu": esc(t["menu"]),
         "modals": modals_html(lang),
         "nav_label": esc(t["menu"]),
-        "fnav": nav_html(lang, url, "").replace('<nav class="nav" id="site-nav">', '<span class="footer-links">').replace("</nav>", "</span>"),
+        "menu_label": esc(t["menu"]),
+        "reach_label": esc(t["reach"]),
+        "footer_nav": footer_nav(lang, url),
+        "brand_logo": brand_html,
+        "brand_name": esc(site["name"]),
+        "tagline": esc(site[lang]["tagline"]),
+        "email": esc((site.get("contact") or {}).get("email", "")),
+        "contact_url": esc(rel(url, page_url(lang, "contact"))),
+        "contact_page": esc(t["contact_title"]),
+        "products_url": esc(rel(url, page_url(lang, "products"))),
+        "manual": esc(t["nav_cta"]),
+        "year": str(date.today().year),
         "disclaimer": esc(site[lang].get("disclaimer", "")),
         "footer": esc(site[lang]["footer"]),
     }
