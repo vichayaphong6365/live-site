@@ -1,4 +1,8 @@
-name: Deploy to GitHub Pages
+# DISABLED 2026-12-06 — production moved to Cloudflare Workers:
+#   https://calmbeforeclick.vichayaphong6365.workers.dev
+# GitHub only runs *.yml / *.yaml, so this file is inert.
+# To re-enable: rename back to deploy.yml (and expect two domains serving the same content).
+name: Deploy to GitHub Pages (disabled)
 
 on:
   push:

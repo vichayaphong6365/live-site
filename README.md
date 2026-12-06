@@ -116,10 +116,13 @@ python tools\make_product_image.py
 `base_url` ฝังอยู่ใน `content/site.json` แล้ว → ไม่ต้องตั้ง env ใน dashboard
 (ถ้าตั้ง `SITE_BASE_URL` ใน dashboard ด้วย ค่านั้นจะ override)
 
-### GitHub Pages (เดิม — ยังเปิดอยู่เป็น backup)
+### GitHub Pages (เดิม — **ปิดแล้ว** 2026-12-06)
 
-`.github/workflows/deploy.yml` ยัง build + deploy ไปที่ `vichayaphong6365.github.io/live-site/`
-ทุกครั้งที่ push ถ้าไม่ต้องการให้มีสองโดเมน serving เนื้อหาเดียวกัน ให้ลบ/ปิด workflow นี้
+`.github/workflows/deploy.yml` ถูกเปลี่ยนชื่อเป็น `deploy.yml.disabled` → GitHub ไม่รันอีก
+(ยังเก็บไว้ดูย้อนหลัง; ถ้าอยากเปิดคืนให้เปลี่ยนชื่อกลับเป็น `.yml`)
+
+หน้าเว็บเดิม `vichayaphong6365.github.io/live-site/` ยัง **เปิดให้เข้าถึงได้** จนกว่าจะปิดใน
+repo → Settings → Pages → Source = **None** (ทำในเบราว์เซอร์เท่านั้น)
 
 ## Cloudflare Workers (static assets) — ทางที่ dashboard เสนอตอนนี้
 
