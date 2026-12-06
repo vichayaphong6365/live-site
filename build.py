@@ -2298,11 +2298,24 @@ def build(quiet: bool = False) -> int:
     pages[".nojekyll"] = ""
     # ignored by GitHub Pages, picked up by Cloudflare Pages / Netlify
     pages["_headers"] = (
+        "# Cloudflare Pages / Netlify only — GitHub Pages ignores this file\n"
         "/assets/*\n"
         "  Cache-Control: public, max-age=31536000, immutable\n"
         "\n"
-        "/*.html\n"
+        "/feed.xml\n"
+        "  Cache-Control: public, max-age=3600\n"
+        "  Content-Type: application/rss+xml; charset=utf-8\n"
+        "\n"
+        "/en/feed.xml\n"
+        "  Cache-Control: public, max-age=3600\n"
+        "  Content-Type: application/rss+xml; charset=utf-8\n"
+        "\n"
+        "/*\n"
         "  Cache-Control: public, max-age=0, must-revalidate\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()\n"
+        "  X-Frame-Options: SAMEORIGIN\n"
     )
 
     for relpath, content in pages.items():

@@ -112,6 +112,36 @@ python tools\make_product_image.py
 เหมือนเดิม — push `main` แล้ว `.github/workflows/deploy.yml` build + deploy เอง
 ก่อนขึ้นจริงควรอัปเดต `base_url` ผ่าน `SITE_BASE_URL` ใน workflow ให้ตรงโดเมน
 
+## ย้ายไป Cloudflare Pages (ฟรี — auto deploy + cache immutable)
+
+Cloudflare Pages ต่อ repo แล้ว build/deploy เองทุกครั้งที่ push `main` (เหมือน GitHub Actions)
+แต่ได้ `Cache-Control: immutable` จาก `_headers`, bandwidth ไม่จำกัด และ preview URL ต่อ PR
+
+### ค่าที่ต้องกรอกตอน Connect to Git
+
+| ช่อง | ค่า |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `python build.py` |
+| Build output directory | `public` |
+| Environment variable | `SITE_BASE_URL` = `https://<ชื่อโปรเจกต์>.pages.dev` |
+
+> Build image v3 มี Python 3.13 มาให้แล้ว (สคริปต์ใช้ stdlib ล้วน ไม่ต้องมี `requirements.txt`)
+> ห้ามตั้ง `LIVE_SITE_DEV` ใน production — ตัวแปรนี้เปิดโหมด dev (live reload + meta `lr-endpoint`)
+
+### หลัง deploy ครั้งแรก
+
+1. เปิด `https://<project>.pages.dev` ตรวจหน้าแรก + `/en/` + 404
+2. ตรวจว่า canonical/sitemap ชี้โดเมนใหม่ (build อ่านจาก `SITE_BASE_URL`)
+3. ยืนยัน `Cache-Control: public, max-age=31536000, immutable` ที่ `/assets/*`
+4. อัปเดต sitemap ใน Google Search Console เป็นโดเมนใหม่
+5. ปิด workflow GitHub Pages (ถ้าไม่ต้องการ deploy สองที่) — เนื้อหาจะซ้ำกันคนละโดเมน
+
+### ย้อนกลับ
+
+Dashboard → Deployments → เลือก deployment เก่า → **Rollback** (ทันที ไม่ต้อง build)
+
 ## Performance (สรุป)
 
 - CSS inline ลง `<head>` ทุกหน้า — ไม่มี render-blocking stylesheet
