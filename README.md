@@ -24,11 +24,10 @@ live-site\
 ├─ build.py               ตัว generator (อ่าน content → เขียน public)
 ├─ serve.py               dev server + auto rebuild + live reload
 ├─ content\
-│  ├─ site.json           ชื่อเว็บ, โดเมน (base_url), คำแปลแท็ก, ข้อความหน้าแรก
-│  └─ posts\
-│     ├─ <slug>.json      metadata: วันที่, แท็ก, SEO title/desc, FAQ
-│     ├─ <slug>.th.html   เนื้อหาภาษาไทย
-│     └─ <slug>.en.html   เนื้อหาภาษาอังกฤษ
+│  ├─ site.json           ชื่อเว็บ, โดเมน, ข้อมูลติดต่อ, SEO ของแต่ละหน้า
+│  ├─ posts\              บทความ (<slug>.json + .th.html + .en.html)
+│  ├─ products\           สินค้า (<slug>.json)
+│  └─ pages\              หน้าคงที่ (about.json + about.th.html + about.en.html)
 ├─ assets\                style.css + app.js + img\ (ถูกคัดลอกไป public\assets)
 │  └─ img\                <slug>-1600.jpg / -800.jpg / -og.jpg
 ├─ content\images\        ต้นฉบับที่ดาวน์โหลดมา (ไม่ถูกเสิร์ฟ)
@@ -39,11 +38,51 @@ live-site\
 │  └─ make_favicon.py     สร้าง favicon (svg / ico / apple-touch-icon)
 └─ public\                ★ ไฟล์เว็บที่ generate แล้ว (ลบทิ้งได้ สร้างใหม่ได้)
    ├─ index.html                 หน้าแรก TH          → /
-   ├─ en\index.html              หน้าแรก EN          → /en/
+   ├─ articles\index.html        บทความ              → /articles/
+   ├─ products\index.html        สินค้า              → /products/
+   ├─ about\index.html           เกี่ยวกับเรา         → /about/
+   ├─ contact\index.html         ติดต่อเรา           → /contact/
+   ├─ en\...                     ทุกหน้าซ้ำภาษาอังกฤษ → /en/...
    ├─ post\<slug>\index.html     บทความ TH          → /post/<slug>/
-   ├─ en\post\<slug>\index.html  บทความ EN          → /en/post/<slug>/
    ├─ sitemap.xml, robots.txt
    └─ assets\...
+```
+
+## หน้าเว็บ (5 หน้า × 2 ภาษา)
+
+| หน้า | แก้ที่ |
+|---|---|
+| หน้าแรก | `content\site.json` (`hero_title`, `hero_text`) — เนื้อหาอื่นดึงอัตโนมัติ |
+| บทความ | อัตโนมัติจาก `content\posts\` |
+| สินค้า | `content\products\<slug>.json` |
+| เกี่ยวกับเรา | `content\pages\about.json` + `about.th.html` / `about.en.html` |
+| ติดต่อเรา | `content\site.json` → `contact` (`email`, `social[]`, `note`) |
+
+### เพิ่มสินค้า
+
+```json
+{
+  "order": 4,
+  "slug": "my-book",
+  "price": 249,
+  "currency": "THB",
+  "format": { "th": "e-book (PDF)", "en": "e-book (PDF)" },
+  "title": { "th": "ชื่อหนังสือ", "en": "Book title" },
+  "subtitle": { "th": "คำอธิบายสั้น", "en": "Short description" },
+  "href": ""
+}
+```
+
+- `href` ว่าง → ปุ่มจะกลายเป็น `mailto:` ถึงอีเมลใน `site.json` พร้อมหัวข้อเป็นชื่อหนังสือ
+- ใส่ `href` เป็นลิงก์ร้านค้า (เช่น Gumroad) เมื่อพร้อมขายจริง
+- ปกหนังสือวาดด้วย CSS (ไม่มีไฟล์ภาพ) — ไล่สี 3 โทนอัตโนมัติตามลำดับ
+
+### เปิดโซเชียลในหน้าติดต่อ
+
+ใน `content\site.json` → `contact.social` ใส่ `url` แล้วมันจะขึ้นเป็นการ์ดอัตโนมัติ:
+
+```json
+{ "label": "Facebook", "handle": "@yourpage", "url": "https://facebook.com/yourpage" }
 ```
 
 ## เพิ่มบทความใหม่ (3 ไฟล์)

@@ -1,0 +1,22 @@
+{
+  "title": {
+    "th": "เกี่ยวกับ Between Lines",
+    "en": "About Between Lines"
+  },
+  "seo": {
+    "th": {
+      "title": "เกี่ยวกับเรา — เหตุผลที่เว็บนี้มีอยู่ · Between Lines",
+      "description": "Between Lines คือบันทึกเรื่องการอ่าน การเขียน และสมาธิ เราเชื่อว่าการอ่านช้าคือทักษะ และการเขียนที่ดีคือการลดงานของคนอ่าน"
+    },
+    "en": {
+      "title": "About — why this site exists · Between Lines",
+      "description": "Between Lines is a notebook about reading, writing and attention. We believe slow reading is a skill and clear writing removes work from the reader."
+    }
+  },
+  "th": {
+    "lede": "บันทึกเรื่องการอ่าน การเขียน และสมาธิ ที่เขียนด้วยมือ ไม่มีโฆษณา และไม่มีตัวติดตาม"
+  },
+  "en": {
+    "lede": "A notebook about reading, writing and attention — hand-written, with no ads and no trackers."
+  }
+}

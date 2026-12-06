@@ -21,10 +21,13 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT_DIR = os.path.join(ROOT, "content")
 POSTS_DIR = os.path.join(CONTENT_DIR, "posts")
+PAGES_DIR = os.path.join(CONTENT_DIR, "pages")
+PRODUCTS_DIR = os.path.join(CONTENT_DIR, "products")
 ASSETS_DIR = os.path.join(ROOT, "assets")
 OUT_DIR = os.path.join(ROOT, "public")
 
@@ -45,6 +48,22 @@ EN_MONTHS = ["January", "February", "March", "April", "May", "June",
 UI = {
     "th": {
         "nav_home": "หน้าแรก",
+        "nav_articles": "บทความ",
+        "nav_products": "สินค้า",
+        "nav_about": "เกี่ยวกับเรา",
+        "nav_contact": "ติดต่อเรา",
+        "latest": "บทความล่าสุด",
+        "view_all": "ดูทั้งหมด",
+        "products_title": "หนังสือและคู่มือ",
+        "products_lede": "หนังสือ อีบุ๊ก และคู่มือที่เขียนและออกแบบเอง — ซื้อผ่านอีเมลได้เลย",
+        "about_title": "เกี่ยวกับ Between Lines",
+        "contact_title": "ติดต่อเรา",
+        "contact_lede": "มีคำถามเรื่องหนังสือ คำขอทำคอนเทนต์ หรืออยากร่วมงานกัน — ส่งข้อความมาได้เลย",
+        "email": "อีเมล",
+        "social": "ช่องทางอื่น",
+        "buy": "สอบถาม / สั่งซื้อ",
+        "buy_subject": "สอบถามเรื่องหนังสือ",
+        "cta_line": "สนใจหนังสือ หรืออยากคุยเรื่องการอ่าน?",
         "all": "ทั้งหมด",
         "toc": "สารบัญ",
         "faq": "คำถามที่พบบ่อย",
@@ -65,6 +84,22 @@ UI = {
     },
     "en": {
         "nav_home": "Home",
+        "nav_articles": "Articles",
+        "nav_products": "Products",
+        "nav_about": "About",
+        "nav_contact": "Contact",
+        "latest": "Latest articles",
+        "view_all": "View all",
+        "products_title": "Books & guides",
+        "products_lede": "Books, e-books and guides we write and design ourselves — order by email.",
+        "about_title": "About Between Lines",
+        "contact_title": "Contact",
+        "contact_lede": "Questions about a book, a content request, or a collaboration — send a message.",
+        "email": "Email",
+        "social": "Elsewhere",
+        "buy": "Ask / Order",
+        "buy_subject": "Book enquiry",
+        "cta_line": "Interested in a book, or just want to talk about reading?",
         "all": "All",
         "toc": "Contents",
         "faq": "Frequently asked questions",
@@ -105,6 +140,20 @@ def url_for(lang: str, slug: str | None = None) -> str:
     if slug is None:
         return "" if lang == "th" else "en/"
     return "post/%s/" % slug if lang == "th" else "en/post/%s/" % slug
+
+
+PAGE_PATHS = {
+    "home": "",
+    "articles": "articles/",
+    "products": "products/",
+    "about": "about/",
+    "contact": "contact/",
+}
+
+
+def page_url(lang: str, name: str) -> str:
+    path = PAGE_PATHS[name]
+    return ("en/" + path) if lang == "en" else path
 
 
 def rel(url: str, target: str) -> str:
@@ -218,11 +267,15 @@ def prepare_body(body: str, lang: str, url: str, by_slug: dict) -> tuple[str, li
     def link(match):
         slug, label = match.group(1), match.group(2)
         target = by_slug.get(slug)
-        if not target:
-            return match.group(0)
-        text = label or (target[lang].get("title") or slug)
-        return '<a href="%s">%s</a>' % (
-            esc(rel(url, url_for(lang, slug))), esc(text))
+        if target:
+            text = label or (target[lang].get("title") or slug)
+            return '<a href="%s">%s</a>' % (
+                esc(rel(url, url_for(lang, slug))), esc(text))
+        if slug in PAGE_PATHS:
+            text = label or UI[lang]["nav_" + slug]
+            return '<a href="%s">%s</a>' % (
+                esc(rel(url, page_url(lang, slug))), esc(text))
+        return match.group(0)
 
     body = re.sub(r"\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]", link, body or "")
 
@@ -267,8 +320,20 @@ def render_faq(faq: list, lang: str) -> str:
 # page shell
 # --------------------------------------------------------------------------
 
+def nav_html(lang: str, url: str, active: str) -> str:
+    items = [("home", "nav_home"), ("articles", "nav_articles"), ("products", "nav_products"),
+             ("about", "nav_about"), ("contact", "nav_contact")]
+    links = []
+    for name, key in items:
+        target = page_url(lang, name)
+        current = ' aria-current="page"' if name == active else ""
+        links.append('<a href="%s"%s>%s</a>' % (esc(rel(url, target)), current,
+                                                esc(UI[lang][key])))
+    return '<nav class="nav">%s</nav>' % "".join(links)
+
+
 def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
-               other_url: str, nav_label: str) -> str:
+               other_url: str, active: str = "home") -> str:
     t = UI[lang]
     home = rel(url, url_for(lang))
     brand = site["name"].split(" ")
@@ -296,7 +361,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="%(home)s">%(brand)s</a>
-    <nav class="nav"><a href="%(home)s">%(nav)s</a></nav>
+    %(nav)s
     <div class="actions">
       <a class="pill" href="%(other)s" hreflang="%(other_lang)s" lang="%(other_lang)s" title="%(lang_full)s">%(lang_label)s</a>
       <button id="themeBtn" class="pill icon" type="button"
@@ -324,7 +389,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "skip": esc(t["skip"]),
         "home": esc(home),
         "brand": brand_html,
-        "nav": esc(t["nav_home"]),
+        "nav": nav_html(lang, url, active),
         "other": esc(other_url),
         "other_lang": OTHER[lang],
         "lang_full": esc(UI[OTHER[lang]]["lang_label_full"]),
@@ -621,34 +686,21 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
     }
 
     return page_shell(lang=lang, url=url, head=head, body=body, site=site,
-                      other_url=rel(url, alt_other), nav_label=t["nav_home"])
+                      other_url=rel(url, alt_other), active="articles")
 
 
-def render_home(lang: str, posts: list, site: dict) -> str:
+def render_home(lang: str, posts: list, site: dict, products: list | None = None) -> str:
     t = UI[lang]
     url = url_for(lang)
     s = site[lang]
     base = site["base_url"].rstrip("/")
+    products = products or []
 
-    tags = []
-    for post in posts:
-        for tag in post.get("tags") or []:
-            if tag not in tags:
-                tags.append(tag)
+    latest = posts[:3]
+    cards = "".join(post_card(p, lang, url, site, eager=True) for p in latest)
 
-    chips = ""
-    if tags:
-        chips = '<div class="chips" data-chips><button type="button" class="chip active" data-filter="">%s</button>' % esc(t["all"])
-        for tag in tags:
-            label = (site.get("tags", {}).get(tag) or {}).get(lang, tag)
-            chips += ('<button type="button" class="chip" data-filter="%s">%s</button>'
-                      % (esc(tag), esc(label)))
-        chips += "</div>"
-
-    cards = "".join(
-        post_card(p, lang, url, site, eager=index < 3)
-        for index, p in enumerate(posts)
-    )
+    product_cards = "".join(product_card(p, lang, url, site, i)
+                            for i, p in enumerate(products[:3]))
 
     lead = next((p for p in posts if p.get("image")), None)
     home_image = None
@@ -685,20 +737,248 @@ def render_home(lang: str, posts: list, site: dict) -> str:
 <h1>%(h1)s</h1>
 <p class="lede">%(text)s</p>
 </section>
-%(chips)s
-<section class="grid" data-grid>
-%(cards)s
+<section class="section">
+<div class="section-head"><h2>%(latest)s</h2><a class="more" href="%(articles)s">%(all)s →</a></div>
+<div class="grid">%(cards)s</div>
+</section>
+%(product_section)s
+<section class="cta">
+<p>%(cta)s</p>
+<a class="btn" href="%(contact)s">%(contact_label)s</a>
 </section>""" % {
         "tagline": esc(s["tagline"]),
         "h1": esc(s["hero_title"]),
         "text": esc(s["hero_text"]),
-        "chips": chips,
+        "latest": esc(t["latest"]),
+        "all": esc(t["view_all"]),
+        "articles": esc(rel(url, page_url(lang, "articles"))),
         "cards": cards,
+        "product_section": ("" if not product_cards else
+                            '<section class="section"><div class="section-head"><h2>%s</h2>'
+                            '<a class="more" href="%s">%s →</a></div>'
+                            '<div class="grid products">%s</div></section>'
+                            % (esc(t["products_title"]),
+                               esc(rel(url, page_url(lang, "products"))),
+                               esc(t["view_all"]), product_cards)),
+        "cta": esc(t["cta_line"]),
+        "contact": esc(rel(url, page_url(lang, "contact"))),
+        "contact_label": esc(t["nav_contact"]),
     }
 
     return page_shell(lang=lang, url=url, head=head, body=body, site=site,
-                      other_url=rel(url, url_for(OTHER[lang])),
-                      nav_label=t["nav_home"])
+                      other_url=rel(url, url_for(OTHER[lang])), active="home")
+
+
+# --------------------------------------------------------------------------
+# products / static pages
+# --------------------------------------------------------------------------
+
+def load_page(name: str) -> dict:
+    with open(os.path.join(PAGES_DIR, name + ".json"), encoding="utf-8") as fh:
+        data = json.load(fh)
+    for lang in LANGS:
+        data.setdefault(lang, {})
+        body_path = os.path.join(PAGES_DIR, "%s.%s.html" % (name, lang))
+        if os.path.exists(body_path):
+            with open(body_path, encoding="utf-8") as fh:
+                data[lang]["body"] = fh.read()
+    return data
+
+
+def load_products() -> list[dict]:
+    items = []
+    if not os.path.isdir(PRODUCTS_DIR):
+        return items
+    for name in sorted(os.listdir(PRODUCTS_DIR)):
+        if name.endswith(".json"):
+            with open(os.path.join(PRODUCTS_DIR, name), encoding="utf-8") as fh:
+                items.append(json.load(fh))
+    items.sort(key=lambda p: p.get("order", 99))
+    return items
+
+
+def chips_html(lang: str, posts: list, site: dict) -> str:
+    tags = []
+    for post in posts:
+        for tag in post.get("tags") or []:
+            if tag not in tags:
+                tags.append(tag)
+    if not tags:
+        return ""
+    out = ('<div class="chips" data-chips><button type="button" class="chip active" '
+           'data-filter="">%s</button>' % esc(UI[lang]["all"]))
+    for tag in tags:
+        label = (site.get("tags", {}).get(tag) or {}).get(lang, tag)
+        out += ('<button type="button" class="chip" data-filter="%s">%s</button>'
+                % (esc(tag), esc(label)))
+    return out + "</div>"
+
+
+def price_text(product: dict) -> str:
+    price = product.get("price")
+    if price in (None, "", 0):
+        return ""
+    currency = product.get("currency", "THB")
+    return ("฿%s" % price) if currency == "THB" else ("%s %s" % (price, currency))
+
+
+def product_card(product: dict, lang: str, url: str, site: dict, index: int = 0) -> str:
+    title = (product.get("title") or {}).get(lang, "")
+    subtitle = (product.get("subtitle") or {}).get(lang, "")
+    fmt = (product.get("format") or {}).get(lang, "")
+    price = price_text(product)
+    email = (site.get("contact") or {}).get("email", "")
+    href = product.get("href")
+    if href:
+        link, attrs = href, ' rel="noopener"'
+    elif email:
+        link = "mailto:%s?subject=%s" % (email, urllib.parse.quote(title))
+        attrs = ""
+    else:
+        link, attrs = rel(url, page_url(lang, "contact")), ""
+
+    meta = []
+    if price:
+        meta.append('<span class="price">%s</span>' % esc(price))
+    if fmt:
+        meta.append('<span class="fmt">%s</span>' % esc(fmt))
+
+    return """<article class="product">
+<div class="book t%(tone)d" aria-hidden="true">
+  <span class="book-title">%(title)s</span>
+  <span class="book-brand">Between Lines</span>
+</div>
+<div class="product-body">
+  <h2>%(title)s</h2>
+  <p>%(subtitle)s</p>
+  <div class="product-meta">%(meta)s</div>
+  <a class="btn" href="%(link)s"%(attrs)s>%(buy)s</a>
+</div>
+</article>""" % {
+        "tone": (index % 3) + 1,
+        "title": esc(title),
+        "subtitle": esc(subtitle),
+        "meta": "".join(meta),
+        "link": esc(link),
+        "attrs": attrs,
+        "buy": esc(UI[lang]["buy"]),
+    }
+
+
+def page_shell_simple(*, lang: str, name: str, site: dict, title: str, lede: str,
+                      body_html: str, schema_type: str = "WebPage",
+                      extra_structured: list | None = None,
+                      preload: str = "", image: dict | None = None) -> str:
+    url = page_url(lang, name)
+    base = site["base_url"].rstrip("/")
+    t = UI[lang]
+    s = site[lang]
+    structured = [{
+        "@type": schema_type,
+        "name": title,
+        "url": base + "/" + url,
+        "inLanguage": SCHEMA_LANG[lang],
+        "description": s.get("%s_seo_description" % name, ""),
+        "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
+    }]
+    if extra_structured:
+        structured.extend(extra_structured)
+
+    head = head_block(
+        lang=lang, url=url,
+        title=s.get("%s_seo_title" % name) or "%s · %s" % (title, site["name"]),
+        description=s.get("%s_seo_description" % name, ""),
+        site=site, page_type="website",
+        alternates={"th": page_url("th", name), "en": page_url("en", name)},
+        structured=structured, image=image, preload=preload,
+    )
+
+    body = '<header class="page-head"><h1>%s</h1>%s</header>%s' % (
+        esc(title), '<p class="lede">%s</p>' % esc(lede) if lede else "", body_html)
+
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], name)), active=name)
+
+
+def render_articles(lang: str, posts: list, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    url = page_url(lang, "articles")
+    cards = "".join(post_card(p, lang, url, site, eager=i < 3) for i, p in enumerate(posts))
+    body = chips_html(lang, posts, site) + '<section class="grid" data-grid>%s</section>' % cards
+    items = [{"@type": "ListItem", "position": i + 1, "url": site["base_url"].rstrip("/") + "/"
+              + url_for(lang, p["slug"]), "name": p[lang]["title"]} for i, p in enumerate(posts)]
+    return page_shell_simple(
+        lang=lang, name="articles", site=site, title=t["nav_articles"],
+        lede=s.get("articles_lede", ""), body_html=body, schema_type="CollectionPage",
+        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
+    )
+
+
+def render_products(lang: str, products: list, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    cards = "".join(product_card(p, lang, page_url(lang, "products"), site, i)
+                    for i, p in enumerate(products))
+    body = '<section class="grid products">%s</section>' % cards
+    items = [{"@type": "ListItem", "position": i + 1, "name": p["title"][lang]} for i, p in enumerate(products)]
+    return page_shell_simple(
+        lang=lang, name="products", site=site, title=t["products_title"],
+        lede=t["products_lede"], body_html=body, schema_type="CollectionPage",
+        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
+    )
+
+
+def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
+    data = load_page("about")
+    url = page_url(lang, "about")
+    title = data["title"][lang]
+    body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, by_slug)
+    toc = render_toc(heads, lang)
+    t = UI[lang]
+    body = ('<header class="page-head"><h1>%s</h1>%s</header>%s<div class="prose">%s</div>'
+            % (esc(title), '<p class="lede">%s</p>' % esc(data[lang].get("lede", ""))
+               if data[lang].get("lede") else "", toc, body_html))
+    base = site["base_url"].rstrip("/")
+    head = head_block(
+        lang=lang, url=url,
+        title=data["seo"][lang]["title"],
+        description=data["seo"][lang]["description"],
+        site=site, page_type="website",
+        alternates={"th": page_url("th", "about"), "en": page_url("en", "about")},
+        structured=[{
+            "@type": "AboutPage", "name": title, "url": base + "/" + url,
+            "inLanguage": SCHEMA_LANG[lang],
+            "description": data["seo"][lang]["description"],
+            "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
+        }],
+    )
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], "about")), active="about")
+
+
+def render_contact(lang: str, site: dict) -> str:
+    t = UI[lang]
+    contact = site.get("contact") or {}
+    email = contact.get("email", "")
+    cards = ['<div class="contact-grid">']
+    if email:
+        cards.append('<a class="contact-card" href="mailto:%s"><span class="cc-label">%s</span>'
+                     '<strong>%s</strong></a>' % (esc(email), esc(t["email"]), esc(email)))
+    for item in contact.get("social") or []:
+        if not item.get("url"):
+            continue
+        cards.append('<a class="contact-card" href="%s" rel="noopener">'
+                     '<span class="cc-label">%s</span><strong>%s</strong></a>'
+                     % (esc(item["url"]), esc(item.get("label", "")),
+                        esc(item.get("handle") or item.get("label", ""))))
+    cards.append("</div>")
+    note = contact.get("note", {}).get(lang, "")
+    body = "".join(cards) + ('<p class="contact-note">%s</p>' % esc(note) if note else "")
+    return page_shell_simple(
+        lang=lang, name="contact", site=site, title=t["contact_title"],
+        lede=t["contact_lede"], body_html=body, schema_type="ContactPage",
+    )
 
 
 # --------------------------------------------------------------------------
@@ -709,26 +989,22 @@ def render_sitemap(posts: list, site: dict) -> str:
     base = site["base_url"].rstrip("/")
     entries = []
 
-    def entry(lang, slug, lastmod, priority):
-        loc = base + "/" + url_for(lang, slug if slug else None)
-        alt = "".join(
-            '<xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
-            % (code, base + "/" + url_for(code, slug if slug else None))
-            for code in LANGS
-        )
-        alt += ('<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>'
-                % (base + "/" + url_for("th", slug if slug else None)))
+    def add(path_th, path_en, lastmod, priority):
+        alt = ('<xhtml:link rel="alternate" hreflang="th" href="%s"/>' % (base + "/" + path_th)
+               + '<xhtml:link rel="alternate" hreflang="en" href="%s"/>' % (base + "/" + path_en)
+               + '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (base + "/" + path_th))
         entries.append(
             "<url><loc>%s</loc>%s<lastmod>%s</lastmod><priority>%s</priority></url>"
-            % (esc(loc), alt, esc(lastmod), priority))
+            % (esc(base + "/" + path_th), alt, esc(lastmod), priority))
 
     newest = posts[0]["date"] if posts else "2026-01-01"
-    entry("th", None, newest, "1.0")
-    entry("en", None, newest, "0.9")
+
+    add(url_for("th"), url_for("en"), newest, "1.0")
+    for name in ("articles", "products", "about", "contact"):
+        add(page_url("th", name), page_url("en", name), newest, "0.7")
     for post in posts:
         lastmod = post.get("updated") or post["date"]
-        entry("th", post["slug"], lastmod, "0.8")
-        entry("en", post["slug"], lastmod, "0.7")
+        add(url_for("th", post["slug"]), url_for("en", post["slug"]), lastmod, "0.8")
 
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -827,9 +1103,19 @@ def build(quiet: bool = False) -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     previous = load_manifest()
 
+    products = load_products()
+
     pages = {
-        "index.html": render_home("th", posts, site),
-        "en/index.html": render_home("en", posts, site),
+        "index.html": render_home("th", posts, site, products),
+        "en/index.html": render_home("en", posts, site, products),
+        "articles/index.html": render_articles("th", posts, site),
+        "en/articles/index.html": render_articles("en", posts, site),
+        "products/index.html": render_products("th", products, site),
+        "en/products/index.html": render_products("en", products, site),
+        "about/index.html": render_about("th", posts, by_slug, site),
+        "en/about/index.html": render_about("en", posts, by_slug, site),
+        "contact/index.html": render_contact("th", site),
+        "en/contact/index.html": render_contact("en", site),
     }
     for post in posts:
         pages["post/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
@@ -878,7 +1164,7 @@ def build(quiet: bool = False) -> int:
         fh.write(mode + "\n")
 
     if not quiet:
-        count = 2 + len(posts) * 2
+        count = 10 + len(posts) * 2
         print("built %d pages + sitemap/robots -> %s" % (count, OUT_DIR))
         warnings = check_seo(posts, site)
         if warnings:
