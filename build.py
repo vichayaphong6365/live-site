@@ -2323,7 +2323,19 @@ def build(quiet: bool = False) -> int:
         "  X-Frame-Options: SAMEORIGIN\n"
     )
     # keep build bookkeeping files off the public site (Workers reads this at upload)
-    pages[".assetsignore"] = ".build-mode\n.manifest.json\n"
+    pages[".assetsignore"] = ".build-mode\n.manifest.json\n.nojekyll\n"
+
+    # 301s so /articles and /articles/ are one URL (Workers/Netlify honour this file)
+    redirects = ["/en /en/ 301"]
+    for lang in LANGS:
+        for name in ("articles", "products", "about", "contact", "privacy", "terms", "sample"):
+            path = page_url(lang, name).rstrip("/")
+            redirects.append("/%s /%s/ 301" % (path, path))
+    for post in posts:
+        for lang in LANGS:
+            path = url_for(lang, post["slug"]).rstrip("/")
+            redirects.append("/%s /%s/ 301" % (path, path))
+    pages["_redirects"] = "\n".join(sorted(set(redirects))) + "\n"
 
     for relpath, content in pages.items():
         write_file(relpath, content)
