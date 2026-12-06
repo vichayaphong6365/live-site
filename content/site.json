@@ -1,7 +1,7 @@
 {
   "name": "CalmBeforeClick",
   "author": "CalmBeforeClick",
-  "base_url": "http://127.0.0.1:8080",
+  "base_url": "https://calmbeforeclick.vichayaphong6365.workers.dev",
   "contact": {
     "email": "vichayaphong6365@gmail.com",
     "note": {
@@ -9,20 +9,59 @@
       "en": "Every message is answered within 24 working hours."
     },
     "social": [
-      { "label": "YouTube", "handle": "@calmbeforeclick", "url": "https://www.youtube.com/@calmbeforeclick" },
-      { "label": "X", "handle": "@calmbeforeclick", "url": "https://x.com/calmbeforeclick" },
-      { "label": "Instagram", "handle": "@calmbeforeclick", "url": "https://www.instagram.com/calmbeforeclick" },
-      { "label": "TikTok", "handle": "@calmbeforeclick", "url": "https://www.tiktok.com/@calmbeforeclick" },
-      { "label": "Facebook", "handle": "@calmbeforeclick", "url": "https://www.facebook.com/calmbeforeclick" },
-      { "label": "Threads", "handle": "@calmbeforeclick", "url": "https://www.threads.net/@calmbeforeclick" }
+      {
+        "label": "YouTube",
+        "handle": "@calmbeforeclick",
+        "url": "https://www.youtube.com/@calmbeforeclick"
+      },
+      {
+        "label": "X",
+        "handle": "@calmbeforeclick",
+        "url": "https://x.com/calmbeforeclick"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@calmbeforeclick",
+        "url": "https://www.instagram.com/calmbeforeclick"
+      },
+      {
+        "label": "TikTok",
+        "handle": "@calmbeforeclick",
+        "url": "https://www.tiktok.com/@calmbeforeclick"
+      },
+      {
+        "label": "Facebook",
+        "handle": "@calmbeforeclick",
+        "url": "https://www.facebook.com/calmbeforeclick"
+      },
+      {
+        "label": "Threads",
+        "handle": "@calmbeforeclick",
+        "url": "https://www.threads.net/@calmbeforeclick"
+      }
     ]
   },
   "tags": {
-    "psychology": { "th": "จิตวิทยาการเทรด", "en": "Trading Psychology" },
-    "risk": { "th": "บริหารความเสี่ยง", "en": "Risk & Sizing" },
-    "stoic": { "th": "ปรัชญา Stoic", "en": "Stoic Mindset" },
-    "cases": { "th": "บทเรียนจากความผิดพลาด", "en": "Lessons from Failure" },
-    "journaling": { "th": "บันทึกการเทรด", "en": "Trade Journaling" }
+    "psychology": {
+      "th": "จิตวิทยาการเทรด",
+      "en": "Trading Psychology"
+    },
+    "risk": {
+      "th": "บริหารความเสี่ยง",
+      "en": "Risk & Sizing"
+    },
+    "stoic": {
+      "th": "ปรัชญา Stoic",
+      "en": "Stoic Mindset"
+    },
+    "cases": {
+      "th": "บทเรียนจากความผิดพลาด",
+      "en": "Lessons from Failure"
+    },
+    "journaling": {
+      "th": "บันทึกการเทรด",
+      "en": "Trade Journaling"
+    }
   },
   "th": {
     "tagline": "จิตวิทยาการเทรดและวินัยแบบ Stoic",
