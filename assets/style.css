@@ -11,6 +11,7 @@
   --muted: #6f675b;
   --line: #e7e0d4;
   --accent: #b4532a;
+  --accent-ink: #8c3a1a;
   --accent-soft: #f6e9e1;
   --on-accent: #fffaf6;
   --shadow: 0 1px 2px rgba(31, 26, 18, .05), 0 14px 34px -20px rgba(31, 26, 18, .30);
@@ -27,6 +28,7 @@ html[data-theme="dark"] {
   --muted: #a79e90;
   --line: #332e26;
   --accent: #e59462;
+  --accent-ink: #f0a475;
   --accent-soft: #2b231b;
   --on-accent: #1a1611;
   --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 18px 40px -22px rgba(0, 0, 0, .85);
@@ -276,7 +278,7 @@ a { color: inherit; }
   font-size: .76rem;
   font-weight: 600;
   letter-spacing: .01em;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-soft);
   border-radius: 6px;
   padding: .18em .55em;
