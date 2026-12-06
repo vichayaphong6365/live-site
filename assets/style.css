@@ -632,7 +632,9 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   margin-left: calc(50% - 50vw);
   overflow: hidden;
   color: #f7f1e8;
-  background: #171210;
+  background:
+    url("brand/ticks.svg") no-repeat center bottom / 100% 38%,
+    #171210;
   isolation: isolate;
 }
 .hero-band::before {
@@ -654,18 +656,6 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
   background:
     radial-gradient(55% 75% at 80% 22%, rgba(230, 161, 92, .30), transparent 62%),
     radial-gradient(45% 60% at 6% 96%, rgba(140, 78, 41, .40), transparent 68%);
-  pointer-events: none;
-  z-index: -1;
-}
-.hero-ticks {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8px;
-  width: 100%;
-  height: 48%;
-  color: #f7f1e8;
-  opacity: .07;
   pointer-events: none;
   z-index: -1;
 }
@@ -802,6 +792,7 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 /* ---- hero in light/day mode: warm paper instead of the dark band ---- */
 html[data-theme="light"] .hero-band {
   background:
+    url("brand/ticks.svg") no-repeat center bottom / 100% 38%,
     radial-gradient(55% 78% at 84% 12%, #ffe6d3 0%, rgba(255, 230, 211, 0) 62%),
     radial-gradient(50% 70% at 4% 104%, #f8ddca 0%, rgba(248, 221, 202, 0) 66%),
     linear-gradient(142deg, #fffaf4 0%, #fdf1e6 52%, #fbe9db 100%);
@@ -815,7 +806,6 @@ html[data-theme="light"] .hero-band::before {
 html[data-theme="light"] .hero-band::after {
   background: radial-gradient(42% 58% at 90% 8%, rgba(230, 161, 92, .38), transparent 64%);
 }
-html[data-theme="light"] .hero-ticks { color: #8c4e29; opacity: .13; }
 html[data-theme="light"] .kicker { color: #8c4e29; }
 html[data-theme="light"] .kicker-dot { background: #8c4e29; }
 html[data-theme="light"] .hero-band h1 { color: #221a15; }
@@ -917,6 +907,7 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
   width: 100%;
   max-width: 320px;
   height: auto;
+  aspect-ratio: 600 / 650;
   border-radius: 14px;
   box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .45);
 }
