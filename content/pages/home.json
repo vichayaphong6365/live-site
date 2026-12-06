@@ -1,0 +1,160 @@
+{
+  "hero": {
+    "eyebrow": {
+      "th": "ฝึกสติก่อนกดออเดอร์",
+      "en": "Practise the pause before the click"
+    },
+    "cta1": { "th": "ทดลองหยุด 10 วินาที", "en": "Try the 10-second pause" },
+    "cta2": { "th": "อ่านคู่มือปฏิบัติการ ฿490", "en": "See the field manual" }
+  },
+  "problem": {
+    "title": { "th": "ทำไมคนเทรดเก่ง เทคนิคแน่น ถึงยังไม่รอดในระยะยาว", "en": "Why good traders with solid setups still lose" },
+    "lede": {
+      "th": "ปัญหาไม่เคยอยู่ที่ระบบเทรด แต่อยู่ที่เคมีในสมอง 10 วินาทีก่อนกดคลิก",
+      "en": "The problem is rarely the system. It is the chemistry of the ten seconds before the click."
+    },
+    "cards": [
+      {
+        "title": { "th": "Overtrading เพราะความเบื่อ", "en": "Overtrading out of boredom" },
+        "body": {
+          "th": "ทนนั่งดูเฉย ๆ ไม่ได้เมื่อตลาดไม่มีสัญญาณตามแผน จึงกดไม้เล็ก ๆ ที่ไม่มีอยู่ในแผน",
+          "en": "Sitting still feels impossible when there is no setup, so you take trades that were never in the plan."
+        }
+      },
+      {
+        "title": { "th": "Revenge Trading เพราะความแค้น", "en": "Revenge trading out of anger" },
+        "body": {
+          "th": "พอแพ้ไม้หนึ่ง สมองสั่งให้เอาคืนทันที ด้วยขนาดไม้ที่ใหญ่ขึ้นโดยไม่รู้ตัว",
+          "en": "One loss triggers the urge to win it back immediately, with a size that grew without a decision."
+        }
+      },
+      {
+        "title": { "th": "FOMO เพราะกลัวตกรถ", "en": "FOMO and the fear of missing out" },
+        "body": {
+          "th": "กระโดดไล่ราคาที่เลยจุดเข้าไปแล้ว เพราะกลัวว่าคนอื่นจะรวยก่อนเรา",
+          "en": "Chasing a move that already left the entry, because someone else might be getting rich first."
+        }
+      }
+    ]
+  },
+  "tools": {
+    "title": { "th": "ห้องฝึกสติ 10 วินาที", "en": "The ten-second practice room" },
+    "lede": {
+      "th": "หยุดสักนิด สูดหายใจลึก ๆ แล้วถามตัวเองสามข้อก่อนกด Enter",
+      "en": "Stop for a moment, breathe, and ask yourself three questions before you press enter."
+    },
+    "start": { "th": "เริ่มนับถอยหลัง 10 วินาที", "en": "Start the 10-second countdown" },
+    "questions": [
+      {
+        "th": "ไม้นี้วาง Stop Loss ไว้ในจุดที่ยอมรับการขาดทุนได้จริงหรือยัง",
+        "en": "Is the stop placed where you can genuinely accept the loss?"
+      },
+      {
+        "th": "สัญญาณนี้เกิดจากแท่งเทียนเข้าเงื่อนไข หรือเกิดจากความอยากเทรดของคุณเอง",
+        "en": "Did the signal meet your rules, or did the urge to trade meet them for you?"
+      },
+      {
+        "th": "หากไม้นี้แพ้ คุณจะยังคงความสงบและไม่หัวร้อนได้หรือไม่",
+        "en": "If this trade loses, can you stay calm and not chase it back?"
+      }
+    ],
+    "mindset": { "th": "ทำแบบประเมินสภาวะอารมณ์ฉบับเต็ม", "en": "Run the full mindset check" }
+  },
+  "pillars": {
+    "title": { "th": "กรอบแนวคิด Calm Before Click: 5 เสาหลักแห่งความนิ่ง", "en": "The Calm Before Click framework: five pillars" },
+    "lede": {
+      "th": "เปลี่ยนความวู่วามให้เป็นกระบวนการถาวร ทีละเสา",
+      "en": "Turning impulse into a repeatable process, one pillar at a time."
+    },
+    "items": [
+      {
+        "num": "I",
+        "title": { "th": "กายวิภาคของแรงกระตุ้น", "en": "The anatomy of impulse" },
+        "body": {
+          "th": "ชำแหละโดพามีนและฮอร์โมนความกลัวที่เกิดขึ้นหน้ากราฟ",
+          "en": "What dopamine and fear hormones actually do to you in front of a chart."
+        }
+      },
+      {
+        "num": "II",
+        "title": { "th": "กำแพง 10 วินาที", "en": "The 10-second barrier" },
+        "body": {
+          "th": "สร้างจังหวะหยุดก่อนกด Order ด้วยการหายใจและคำถามสามข้อ",
+          "en": "A deliberate pause before the click, built from breathing and three questions."
+        }
+      },
+      {
+        "num": "III",
+        "title": { "th": "ขนาดไม้และการยอมรับแบบ Stoic", "en": "Sizing and Stoic acceptance" },
+        "body": {
+          "th": "ยอมรับความไม่แน่นอนผ่าน Position Sizing ที่ทำให้หลับสบาย",
+          "en": "Accepting uncertainty through position sizing you can actually sleep on."
+        }
+      },
+      {
+        "num": "IV",
+        "title": { "th": "พิธีการดับไฟแค้น", "en": "The anti-revenge protocol" },
+        "body": {
+          "th": "กลยุทธ์เมื่อโดนลากชน Stop Loss และอยากเอาคืนทันที",
+          "en": "What to do in the minutes after a stop-out, when the urge to strike back arrives."
+        }
+      },
+      {
+        "num": "V",
+        "title": { "th": "การบันทึกจิตใจ", "en": "The journaling of mind" },
+        "body": {
+          "th": "บันทึกอารมณ์ควบคู่กับ P&L เพื่อสร้างความนิ่งที่ยั่งยืน",
+          "en": "Recording emotion next to P&L until calm becomes the default."
+        }
+      }
+    ]
+  },
+  "insights": {
+    "title": { "th": "บทความกระตุกสติ", "en": "Reading that interrupts the impulse" },
+    "lede": {
+      "th": "บทวิเคราะห์จิตวิทยาการเงิน เรียนรู้จากความผิดพลาดของผู้อื่นก่อนจ่ายด้วยเงินของตัวเอง",
+      "en": "Learn from other people's mistakes before paying for them with your own account."
+    }
+  },
+  "quotes": {
+    "quote": {
+      "th": "คุณมีอำนาจเหนือจิตใจของตัวเอง ไม่ใช่อำนาจเหนือเหตุการณ์ภายนอก จงตระหนักในสิ่งนี้ แล้วคุณจะพบพลังที่แท้จริง",
+      "en": "You have power over your mind — not outside events. Realise this, and you will find strength."
+    },
+    "author": "Marcus Aurelius",
+    "testimonials": [
+      {
+        "text": {
+          "th": "หลังจากเอาเช็กลิสต์ 10 วินาทีไปแปะข้างจอ จำนวนไม้ต่อวันลดจาก 12 เหลือ 2 ไม้ แต่กำไรสุทธิสิ้นเดือนดีขึ้น เพราะไม่เสียค่าคอมมิชชันกับไม้ที่ไม่มีในแผนอีก",
+          "en": "After taping the 10-second checklist beside my monitor, trades per day dropped from twelve to two — and the month ended better, because I stopped paying commission on trades that were never in the plan."
+        },
+        "name": "กิตติศักดิ์",
+        "role": { "th": "เทรดเดอร์เต็มเวลา", "en": "Full-time trader" }
+      },
+      {
+        "text": {
+          "th": "สิ่งที่แพงที่สุดในตลาดไม่ใช่ค่าคอร์ส แต่คือเงินที่เสียไปเพราะความหัวร้อน คู่มือเล่มนี้ช่วยให้ผมเห็นจังหวะที่ตัวเองกำลังจะกดพลาด",
+          "en": "The most expensive thing in trading is not a course fee — it is the money lost to anger. This manual helped me see the moment I was about to click wrong."
+        },
+        "name": "ณัฐชา",
+        "role": { "th": "Swing Trader", "en": "Swing trader" }
+      }
+    ]
+  },
+  "final": {
+    "title": {
+      "th": "อย่าปล่อยให้อารมณ์ของตลาดขโมยอิสรภาพทางการเงินของคุณไปอีก",
+      "en": "Do not let the market's mood keep paying itself out of your account."
+    },
+    "body": {
+      "th": "สมัครรับจดหมายข่าว The Mindful Trader ฟรีทุกเช้าวันจันทร์ — บทเรียนจิตวิทยาการเทรดหนึ่งเรื่อง พร้อมแบบฝึกหัดสติที่นำไปใช้หน้ากราฟได้ทันที",
+      "en": "Join The Mindful Trader, free every Monday morning: one short lesson in trading psychology plus an exercise you can use in front of the chart."
+    },
+    "email_label": { "th": "อีเมลของคุณ", "en": "Your email" },
+    "submit": { "th": "สมัครฟรี", "en": "Subscribe" },
+    "note": {
+      "th": "ไม่มีสแปม ยกเลิกได้ทุกเมื่อ",
+      "en": "No spam. Unsubscribe any time."
+    }
+  }
+}

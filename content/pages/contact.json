@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "title": { "th": "เรายินดีรับฟังทุกเสียงสะท้อนจากเส้นทางการเทรดของคุณ", "en": "We would like to hear from your side of the chart" },
+    "lede": {
+      "th": "คำถามเรื่องคู่มือ ข้อเสนอแนะหัวข้อบทความ งานบรรยาย หรือแค่อยากแลกเปลี่ยนมุมมองเรื่องจิตวิทยาการเทรด — เราพร้อมฟัง",
+      "en": "A question about the manual, a topic you want covered, a talk invitation, or just a conversation about trading psychology — we are here."
+    }
+  },
+  "form": {
+    "title": { "th": "ส่งข้อความถึงทีมงาน", "en": "Send a message" },
+    "name": { "th": "ชื่อของคุณ", "en": "Your name" },
+    "email": { "th": "อีเมลติดต่อกลับ", "en": "Email address" },
+    "topic": { "th": "หัวข้อที่ต้องการติดต่อ", "en": "What is this about?" },
+    "topics": [
+      { "th": "ปัญหาการสั่งซื้อ / ดาวน์โหลดคู่มือ", "en": "Order or download issue" },
+      { "th": "เสนอหัวข้อบทความ", "en": "Suggest an article topic" },
+      { "th": "ติดต่องานบรรยาย / สัมภาษณ์", "en": "Talk or interview request" },
+      { "th": "ข้อเสนอแนะทั่วไป", "en": "General feedback" }
+    ],
+    "message": { "th": "ข้อความของคุณ", "en": "Your message" },
+    "submit": { "th": "ส่งข้อความ", "en": "Send message" },
+    "mock_note": {
+      "th": "ฟอร์มนี้เป็นตัวอย่าง (mockup) — ยังไม่ได้เชื่อมระบบรับอีเมล",
+      "en": "This form is a mockup — no mail backend is connected yet."
+    },
+    "success": {
+      "th": "ได้รับข้อความแล้ว (ตัวอย่าง) — เราจะตอบกลับภายใน 24 ชั่วโมงทำการ",
+      "en": "Message received (demo) — we will reply within 24 working hours."
+    }
+  },
+  "social_title": { "th": "ติดตามได้ทุกช่องทาง", "en": "Follow along" },
+  "faq_title": { "th": "คำถามที่พบบ่อยเรื่องบริการ", "en": "Service FAQ" },
+  "faqs": [
+    {
+      "q": { "th": "ชำระเงินแล้วแต่ยังไม่ได้รับอีเมลไฟล์ ต้องทำอย่างไร", "en": "I paid but the email has not arrived" },
+      "a": {
+        "th": "ระบบส่งอัตโนมัติภายใน 2–5 นาที กรุณาตรวจโฟลเดอร์ Junk/Spam หรือส่งข้อความผ่านฟอร์มพร้อมแนบสลิป",
+        "en": "Delivery is automatic within two to five minutes. Check Junk/Spam, or send the form with your receipt attached."
+      }
+    },
+    {
+      "q": { "th": "ขอใบเสร็จหรือเอกสารหัก ณ ที่จ่ายได้ไหม", "en": "Can I get an invoice?" },
+      "a": {
+        "th": "ได้ ระบุชื่อ ที่อยู่ และเลขประจำตัวผู้เสียภาษีในฟอร์ม แล้วเราจะออกเอกสารให้",
+        "en": "Yes — include your name, address and tax ID in the form and we will issue one."
+      }
+    },
+    {
+      "q": { "th": "มีกลุ่มซิกแนลหรือชวนลงทุนไหม", "en": "Do you offer signals or managed accounts?" },
+      "a": {
+        "th": "ไม่มีเด็ดขาด เราให้ความรู้ด้านจิตวิทยาและวินัยส่วนบุคคลเท่านั้น",
+        "en": "Never. We teach psychology and personal discipline, nothing else."
+      }
+    },
+    {
+      "q": { "th": "ต้องการเชิญเป็นวิทยากรบรรยาย ติดต่ออย่างไร", "en": "How do I invite you to speak?" },
+      "a": {
+        "th": "เลือกหัวข้อ 'ติดต่องานบรรยาย / สัมภาษณ์' ในฟอร์ม พร้อมระบุองค์กรและวันที่จัดงาน",
+        "en": "Choose “talk or interview request” in the form, with the organisation and dates."
+      }
+    }
+  ],
+  "hours_title": { "th": "เวลาทำการและคำมั่นเรื่องการตอบกลับ", "en": "Hours and response promise" },
+  "hours": [
+    { "th": "จันทร์ – ศุกร์: 09:00 – 18:00 น. (เวลาไทย UTC+7)", "en": "Monday – Friday, 09:00 – 18:00 (ICT, UTC+7)" },
+    { "th": "เสาร์ – อาทิตย์ และวันหยุดนักขัตฤกษ์: ปิดทำการ", "en": "Weekends and public holidays: closed" }
+  ],
+  "hours_note": {
+    "th": "ทุกข้อความได้รับการตอบกลับอย่างตั้งใจภายใน 24 ชั่วโมงทำการ",
+    "en": "Every message is answered thoughtfully within 24 working hours."
+  },
+  "quote": {
+    "th": "การมีสติไม่ได้เกิดขึ้นแค่หน้าจอเทรด แต่คือการเคารพเวลาและพื้นที่ชีวิตในทุกมิติ",
+    "en": "Calm is not only a trading screen practice — it is respect for time and space in every part of life."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "art-of-sitting-on-hands",
+  "date": "2026-12-03",
+  "tags": [
+    "stoic",
+    "psychology"
+  ],
+  "seo": {
+    "th": {
+      "title": "ศิลปะแห่งการนั่งทับมือ · CalmBeforeClick",
+      "description": "การไม่เทรดคือการเทรดที่ดีที่สุดในหลายวัน บทความนี้ว่าด้วยความเบื่อ ความอยากมีส่วนร่วม และวิธีฝึกนั่งเฉยอย่างมีระบบแบบ Stoic"
+    },
+    "en": {
+      "title": "The Art of Sitting on Your Hands · CalmBeforeClick",
+      "description": "Not trading is often the best trade available. On boredom, the urge to participate, and practising stillness as a system rather than a mood."
+    }
+  },
+  "th": {
+    "title": "ศิลปะแห่งการนั่งทับมือ: ทำไมการไม่เทรดจึงเป็นการเทรดที่ดีที่สุด",
+    "excerpt": "ความเบื่อคือศัตรูที่มองไม่เห็นของเทรดเดอร์ การนั่งเฉยจึงเป็นทักษะที่ต้องฝึก ไม่ใช่การรอเฉย ๆ",
+    "faq": [
+      {
+        "q": "นั่งเฉยทั้งวันแล้วรู้สึกเสียโอกาส ต้องทำอย่างไร",
+        "a": "ให้วัดผลที่จำนวนไม้ที่ทำตามแผน ไม่ใช่จำนวนไม้ทั้งหมด วันที่ไม่มีไม้ตามแผนคือวันที่ระบบทำงานถูกต้อง"
+      },
+      {
+        "q": "Stoic เกี่ยวข้องอะไรกับการเทรด",
+        "a": "Stoic แยกสิ่งที่ควบคุมได้ออกจากสิ่งที่ควบคุมไม่ได้ ราคาคือสิ่งที่ควบคุมไม่ได้ แผนและขนาดไม้คือสิ่งที่ควบคุมได้"
+      },
+      {
+        "q": "ฝึกนั่งเฉยได้อย่างไร",
+        "a": "ตั้งกติกาวันละหนึ่งรอบดูกราฟ เมื่อครบให้ปิดจอ แล้วบันทึกว่ามีไม้ใดเข้าเงื่อนไขจริงหรือไม่"
+      }
+    ]
+  },
+  "en": {
+    "title": "The Art of Sitting on Your Hands",
+    "excerpt": "Boredom is the quietest enemy a trader has. Doing nothing is a skill you practise, not a gap you wait out.",
+    "faq": [
+      {
+        "q": "I feel I am missing out when I sit still",
+        "a": "Measure the number of trades that followed the plan, not the total number of trades. A day with no valid setup is a day the system worked."
+      },
+      {
+        "q": "What does Stoicism have to do with trading?",
+        "a": "It separates what you control from what you do not. Price is outside your control; plan and size are inside it."
+      },
+      {
+        "q": "How do I practise doing nothing?",
+        "a": "Set one fixed chart window a day. When it ends, close the screen and note whether any trade actually met the rules."
+      }
+    ]
+  },
+  "image": {
+    "src": "art-of-sitting-on-hands",
+    "alt": {
+      "th": "คนนั่งมองออกไปนอกหน้าต่างในแสงธรรมชาติ",
+      "en": "A person sitting and looking out of a window in daylight"
+    },
+    "caption": {
+      "th": "ภาพ: Stocksnap · CC0",
+      "en": "Photo: Stocksnap · CC0"
+    },
+    "license": "CC0",
+    "credit": "LinkedIn Sales Navigator",
+    "source_url": "https://stocksnap.io/photo/thinking-man-0XI3PE0LIO",
+    "query": "man thinking window"
+  }
+}

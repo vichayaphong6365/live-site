@@ -32,24 +32,16 @@ API = "https://api.openverse.org/v1/images/"
 UA = "BetweenLinesSiteBuilder/1.0 (local static site)"
 
 QUERIES = {
-    "why-we-read-slower": ["person reading book window light", "reading book cafe"],
-    "three-morning-pages": ["open journal writing", "notebook pen morning desk",
-                            "open notebook handwriting", "open notebook desk",
-                            "journal pen paper", "notebook pencil desk"],
-    "notification-diet": ["browsing smartphone", "smartphone on table coffee",
-                          "phone screen off desk"],
-    "remember-what-you-read": ["notes book pencil study", "reading notes notebook"],
-    "focus-without-force": ["minimal desk workspace window", "clean desk laptop plant"],
-    "writing-that-others-can-follow": ["writing laptop desk", "typewriter paper desk"],
-    "read-news-critically": ["newspaper coffee morning", "newspaper reading table"],
+    "why-fast-money-blows-accounts": ["stock market", "finance chart laptop",
+                                      "business chart screen", "stock trading desk"],
+    "art-of-sitting-on-hands": ["man thinking window", "person looking out window"],
+    "reset-after-a-big-loss": ["notebook pen desk calm", "writing journal desk"],
 }
 
 BAD_WORDS = ("logo", "diagram", "chart", "icon", "map", "screenshot", "poster", "sign")
 
 # Pinned choices (chosen after visual review) — matched by foreign_landing_url.
-PICKS = {
-    "notification-diet": "https://stocksnap.io/photo/browsing-smartphone-QBV7MANABA",
-}
+PICKS = {}
 
 
 def search(query, limit=20):
@@ -192,33 +184,17 @@ def main():
 
 
 ALT = {
-    "why-we-read-slower": (
-        "คนนั่งอ่านหนังสืออยู่ริมหน้าต่างที่มีแสงธรรมชาติส่องเข้ามา",
-        "A person reading a book by a window in natural light",
+    "why-fast-money-blows-accounts": (
+        "หน้าจอกราฟราคาในตลาดการเงินบนจอคอมพิวเตอร์",
+        "A market price chart on a computer screen",
     ),
-    "three-morning-pages": (
-        "สมุดโน้ตเปิดพร้อมปากกาสีวางอยู่บนโต๊ะสีขาว",
-        "An open notebook with coloured pens on a white table",
+    "art-of-sitting-on-hands": (
+        "คนนั่งมองออกไปนอกหน้าต่างในแสงธรรมชาติ",
+        "A person sitting and looking out of a window in daylight",
     ),
-    "notification-diet": (
-        "มือถือเครื่องหนึ่งถูกถือไว้ข้างแก้วกาแฟ",
-        "Hands holding a phone next to a cup of coffee",
-    ),
-    "remember-what-you-read": (
-        "หนังสือเปิดพร้อมกระดาษจดบันทึกและดินสอ",
-        "An open book with handwritten notes and a pencil",
-    ),
-    "focus-without-force": (
-        "โต๊ะทำงานโล่งที่มีเพียงแล็ปท็อปและต้นไม้เล็ก ๆ",
-        "A clear desk with a laptop and a small plant",
-    ),
-    "writing-that-others-can-follow": (
-        "แล็ปท็อปและสมุดจดบนโต๊ะสำหรับงานเขียน",
-        "A laptop and a notebook on a writing desk",
-    ),
-    "read-news-critically": (
-        "หนังสือพิมพ์วางบนโต๊ะข้างแก้วกาแฟ",
-        "A newspaper on a table next to a cup of coffee",
+    "reset-after-a-big-loss": (
+        "สมุดบันทึกและปากกาวางอยู่บนโต๊ะ",
+        "A notebook and a pen on a desk",
     ),
 }
 

@@ -1,59 +1,65 @@
 {
-  "name": "Between Lines",
-  "author": "Between Lines",
+  "name": "CalmBeforeClick",
+  "author": "CalmBeforeClick",
   "base_url": "http://127.0.0.1:8080",
   "contact": {
     "email": "vichayaphong6365@gmail.com",
     "note": {
-      "th": "ปกติเราตอบอีเมลภายใน 1–2 วันทำการ",
-      "en": "We usually reply within one or two working days."
+      "th": "เราตอบกลับทุกข้อความภายใน 24 ชั่วโมงทำการ",
+      "en": "Every message is answered within 24 working hours."
     },
     "social": [
-      { "label": "Facebook", "handle": "", "url": "" },
-      { "label": "X", "handle": "", "url": "" }
+      { "label": "YouTube", "handle": "@calmbeforeclick", "url": "" },
+      { "label": "X", "handle": "@calmbeforeclick", "url": "" },
+      { "label": "Instagram", "handle": "@calmbeforeclick", "url": "" },
+      { "label": "TikTok", "handle": "@calmbeforeclick", "url": "" },
+      { "label": "Facebook", "handle": "@calmbeforeclick", "url": "" },
+      { "label": "Threads", "handle": "@calmbeforeclick", "url": "" }
     ]
   },
   "tags": {
-    "reading": { "th": "การอ่าน", "en": "Reading" },
-    "writing": { "th": "การเขียน", "en": "Writing" },
-    "focus": { "th": "สมาธิ", "en": "Focus" },
-    "habits": { "th": "นิสัย", "en": "Habits" },
-    "life": { "th": "ชีวิต", "en": "Life" }
+    "psychology": { "th": "จิตวิทยาการเทรด", "en": "Trading Psychology" },
+    "risk": { "th": "บริหารความเสี่ยง", "en": "Risk & Sizing" },
+    "stoic": { "th": "ปรัชญา Stoic", "en": "Stoic Mindset" },
+    "cases": { "th": "บทเรียนจากความผิดพลาด", "en": "Lessons from Failure" },
+    "journaling": { "th": "บันทึกการเทรด", "en": "Trade Journaling" }
   },
   "th": {
-    "tagline": "บันทึกเรื่องการอ่าน การเขียน และสมาธิ",
-    "seo_title": "Between Lines — อ่านช้า เขียนช้า และฝึกสมาธิให้อยู่กับเรา",
-    "seo_description": "บันทึกสั้น ๆ เรื่องการอ่านให้จำได้ การเขียนให้คนอื่นเข้าใจ และการฝึกสมาธิแบบไม่ต้องฝืน เนื้อหาสองภาษา ไทยและอังกฤษ",
-    "hero_title": "อ่านช้า เขียนช้า แล้วคิดให้สุดทาง",
-    "hero_text": "บันทึกเรื่องการอ่าน การเขียน และงานที่ต้องใช้สมาธิ — แต่ละบทความมีทั้งภาษาไทยและอังกฤษ พร้อมสารบัญและคำถามที่พบบ่อย",
-    "footer": "เขียนด้วยมือ · ไม่มีโฆษณา · ไม่มีตัวติดตาม",
-    "articles_lede": "รวมทุกบทความไว้ที่เดียว — กรองตามแท็กได้",
-    "articles_seo_title": "บทความทั้งหมด — อ่าน เขียน และสมาธิ · Between Lines",
-    "articles_seo_description": "รวมบทความเรื่องการอ่านให้จำได้ การเขียนให้คนอื่นเข้าใจ และการฝึกสมาธิแบบไม่ต้องฝืน เขียนทั้งภาษาไทยและอังกฤษ",
-    "products_lede": "หนังสือ อีบุ๊ก และคู่มือที่เราเขียนและออกแบบเอง — สั่งซื้อได้ทางอีเมล",
-    "products_seo_title": "หนังสือและคู่มือ — ฉบับที่เราทำเอง · Between Lines",
-    "products_seo_description": "อีบุ๊กและคู่มือเรื่องการอ่าน การจดบันทึก และการฝึกสมาธิ ที่เขียนและออกแบบเอง สั่งซื้อได้ทางอีเมล",
-    "about_seo_title": "เกี่ยวกับเรา — เหตุผลที่เว็บนี้มีอยู่ · Between Lines",
-    "about_seo_description": "Between Lines คือบันทึกเรื่องการอ่าน การเขียน และสมาธิ เราเชื่อว่าการอ่านช้าคือทักษะ และการเขียนที่ดีคือการลดงานของคนอ่าน",
-    "contact_seo_title": "ติดต่อเรา — สอบถามหนังสือหรือร่วมงาน · Between Lines",
-    "contact_seo_description": "สอบถามเรื่องหนังสือ ขอคำแนะนำเรื่องการอ่าน หรือชวนร่วมงาน — ส่งอีเมลมาได้เลย เราตอบภายใน 1–2 วันทำการ"
+    "tagline": "จิตวิทยาการเทรดและวินัยแบบ Stoic",
+    "seo_title": "CalmBeforeClick — หยุด 10 วินาทีก่อนคลิก ฝึกสติก่อนกดออเดอร์",
+    "seo_description": "เว็บฝึกจิตวิทยาการเทรดและวินัยแบบ Stoic — เครื่องมือนับถอยหลัง 10 วินาที แบบประเมินสภาวะจิตใจ และคู่มือปฏิบัติการสำหรับเทรดเดอร์ที่อยากหยุดเทรดตามอารมณ์",
+    "hero_title": "10 วินาทีแห่งความเงียบ ก่อนที่ทุกการคลิกจะเปลี่ยนผลลัพธ์พอร์ตของคุณ",
+    "hero_text": "ตลาดไม่ได้ลงโทษคนที่วิเคราะห์กราฟไม่เป็น แต่ลงโทษคนที่กดออเดอร์ด้วยความกลัว ความโลภ และความรีบร้อน",
+    "footer": "CalmBeforeClick · จิตวิทยาการเทรดและวินัยแบบ Stoic",
+    "disclaimer": "การเทรดมีความเสี่ยงสูง เนื้อหาทั้งหมดบนเว็บนี้มีไว้เพื่อการศึกษาด้านจิตวิทยาและพฤติกรรมศาสตร์ ไม่ใช่คำแนะนำทางการเงินหรือการชวนลงทุน",
+    "articles_lede": "บทวิเคราะห์จิตวิทยาการเทรด กรณีศึกษาความผิดพลาด และปรัชญา Stoic ที่นำไปใช้หน้ากราฟได้จริง",
+    "articles_seo_title": "คลังบทความจิตวิทยาการเทรด — CalmBeforeClick",
+    "articles_seo_description": "รวมบทความจิตวิทยาการเทรด การบริหารความเสี่ยง ปรัชญา Stoic และบทเรียนจากความผิดพลาด พร้อมแบบฝึกหัดสติที่ใช้ได้ทันทีหน้ากราฟ",
+    "products_lede": "คู่มือปฏิบัติการ 5 ภาค 15 บท ที่เปลี่ยนความเข้าใจเรื่องจิตวิทยาให้เป็นขั้นตอนก่อนกดออเดอร์",
+    "products_seo_title": "คู่มือปฏิบัติการ: หยุด 10 วินาทีก่อนคลิก — CalmBeforeClick",
+    "products_seo_description": "คู่มือปฏิบัติการภาคสนาม 5 ภาค 15 บท พร้อมเช็กลิสต์ก่อนกดออเดอร์และเทมเพลตบันทึกการเทรด เหมาะกับเทรดเดอร์ที่อยากหยุดเทรดตามอารมณ์",
+    "about_seo_title": "เกี่ยวกับเรา — CalmBeforeClick",
+    "about_seo_description": "CalmBeforeClick คือพื้นที่ฝึกจิตวิทยาการเทรดและวินัยแบบ Stoic เราเชื่อว่าการหยุด 10 วินาทีก่อนคลิกเปลี่ยนผลลัพธ์ได้มากกว่าการหาอินดิเคเตอร์ใหม่",
+    "contact_seo_title": "ติดต่อเรา — CalmBeforeClick",
+    "contact_seo_description": "สอบถามเรื่องคู่มือปฏิบัติการ เสนอหัวข้อบทความ หรือชวนร่วมงาน — ส่งข้อความถึงทีม CalmBeforeClick ได้เลย เราตอบกลับภายใน 24 ชั่วโมงทำการ"
   },
   "en": {
-    "tagline": "Notes on reading, writing and attention",
-    "seo_title": "Between Lines — Slow Reading, Clear Writing, Real Focus",
-    "seo_description": "Short, practical notes on reading with retention, writing that other people can follow, and building focus without forcing it. Available in Thai and English.",
-    "hero_title": "Read slowly. Write clearly. Think it through.",
-    "hero_text": "Notes on reading, writing and work that needs attention — every article is published in both Thai and English, with a table of contents and FAQ.",
-    "footer": "Hand-written · No ads · No trackers",
-    "articles_lede": "Every article in one place — filter by tag.",
-    "articles_seo_title": "All articles — reading, writing, focus · Between Lines",
-    "articles_seo_description": "Reading with retention, writing that others can follow, and building focus without force. Every article in Thai and English.",
-    "products_lede": "Books, e-books and guides we write and design ourselves — order by email.",
-    "products_seo_title": "Books & guides — made by Between Lines",
-    "products_seo_description": "E-books and guides on reading, note-taking and focus, written and designed in-house. Order by email.",
-    "about_seo_title": "About — why this site exists · Between Lines",
-    "about_seo_description": "Between Lines is a notebook about reading, writing and attention. We believe slow reading is a skill and clear writing removes work from the reader.",
-    "contact_seo_title": "Contact — book orders and collaborations · Between Lines",
-    "contact_seo_description": "Questions about a book, reading advice, or a collaboration? Send an email — we usually reply within one or two working days."
+    "tagline": "Trading psychology and Stoic discipline",
+    "seo_title": "CalmBeforeClick — Ten Seconds Before You Click",
+    "seo_description": "A practice space for trading psychology and Stoic discipline — a 10-second pause timer, a pre-trade mindset check, and a field manual for traders who keep trading their emotions.",
+    "hero_title": "Ten seconds of quiet before every click that changes your account",
+    "hero_text": "Markets rarely punish people who cannot read charts. They punish people who press the button in fear, greed and haste.",
+    "footer": "CalmBeforeClick · Trading psychology and Stoic discipline",
+    "disclaimer": "Trading carries a high level of risk. Everything here is educational material on psychology and behaviour, not financial advice or a solicitation to invest.",
+    "articles_lede": "Trading psychology, case studies of real mistakes, and Stoic ideas you can use in front of a chart.",
+    "articles_seo_title": "Trading psychology library — CalmBeforeClick",
+    "articles_seo_description": "Articles on trading psychology, risk management, Stoic discipline and lessons learned from losses, with exercises you can use before your next trade.",
+    "products_lede": "A five-part, fifteen-chapter field manual that turns trading psychology into a checklist before the click.",
+    "products_seo_title": "The Field Manual: Ten Seconds Before You Click — CalmBeforeClick",
+    "products_seo_description": "A five-part, fifteen-chapter field manual with a pre-click checklist and a trading journal template, for traders who want to stop trading on emotion.",
+    "about_seo_title": "About — CalmBeforeClick",
+    "about_seo_description": "CalmBeforeClick is a practice space for trading psychology and Stoic discipline. Ten seconds before the click changes more than a new indicator ever will.",
+    "contact_seo_title": "Contact — CalmBeforeClick",
+    "contact_seo_description": "Questions about the field manual, a topic you want covered, or a collaboration — send a message and we reply within 24 working hours."
   }
 }

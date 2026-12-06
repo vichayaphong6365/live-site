@@ -1,0 +1,69 @@
+{
+  "slug": "reset-after-a-big-loss",
+  "date": "2026-12-01",
+  "tags": [
+    "cases",
+    "psychology"
+  ],
+  "seo": {
+    "th": {
+      "title": "รีเซ็ตจิตใจหลังขาดทุนหนัก · CalmBeforeClick",
+      "description": "หลังขาดทุนหนัก สิ่งที่อันตรายไม่ใช่ตัวเลขในพอร์ต แต่คือแรง impulses ที่จะพาให้กดสวนทันที บทความนี้คือขั้นตอนรีเซ็ต 24 ชั่วโมงแรก"
+    },
+    "en": {
+      "title": "Resetting After a Heavy Loss · CalmBeforeClick",
+      "description": "After a heavy loss the danger is not the number — it is the impulse to win it back immediately. Here is the first 24 hours, in order."
+    }
+  },
+  "th": {
+    "title": "รีเซ็ตคลื่นสมองหลังขาดทุนหนัก",
+    "excerpt": "หลังขาดทุนหนัก สิ่งที่อันตรายที่สุดไม่ใช่ตัวเลขในพอร์ต แต่คือแรงผลักให้กดสวนทันทีในอีกห้านาทีถัดมา",
+    "faq": [
+      {
+        "q": "ขาดทุนหนักแล้วควรหยุดเทรดนานแค่ไหน",
+        "a": "เริ่มจาก 24 ชั่วโมงแบบไม่มีข้อยกเว้น เพราะวันที่แย่ที่สุดมักตามมาด้วยการตัดสินใจที่แย่ที่สุด"
+      },
+      {
+        "q": "ปิดจอแล้วต้องทำอะไรต่อ",
+        "a": "แยกสองส่วนให้ชัด: สิ่งที่ระบบทำผิด และสิ่งที่อารมณ์ทำผิด เขียนแยกกันคนละหน้า"
+      },
+      {
+        "q": "กลับมาเทรดควรเริ่มอย่างไร",
+        "a": "กลับมาด้วยขนาดไม้ที่เล็กกว่าปกติครึ่งหนึ่ง และใช้เช็กลิสต์ก่อนคลิกทุกครั้งในสัปดาห์แรก"
+      }
+    ]
+  },
+  "en": {
+    "title": "Resetting After a Heavy Loss",
+    "excerpt": "After a heavy loss the most dangerous thing is not the number in the account. It is the urge to take it back five minutes later.",
+    "faq": [
+      {
+        "q": "How long should I stop after a heavy loss?",
+        "a": "Start with 24 hours without exceptions — the worst day is usually followed by the worst decisions."
+      },
+      {
+        "q": "What do I do after closing the screen?",
+        "a": "Separate two things on paper: what the system did wrong, and what emotion did wrong."
+      },
+      {
+        "q": "How do I come back?",
+        "a": "Return at half your usual size, with the pre-click checklist for the whole first week."
+      }
+    ]
+  },
+  "image": {
+    "src": "reset-after-a-big-loss",
+    "alt": {
+      "th": "สมุดบันทึกและปากกาวางอยู่บนโต๊ะ",
+      "en": "A notebook and a pen on a desk"
+    },
+    "caption": {
+      "th": "ภาพ: Stocksnap · CC0",
+      "en": "Photo: Stocksnap · CC0"
+    },
+    "license": "CC0",
+    "credit": "Cathryn Lavery",
+    "source_url": "https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3",
+    "query": "writing journal desk"
+  }
+}

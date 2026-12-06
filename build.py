@@ -82,6 +82,37 @@ UI = {
         "min_read": "อ่าน {n} นาที",
         "skip": "ข้ามไปเนื้อหา",
         "crumb": "เส้นทาง",
+        "nav_cta": "รับคู่มือ ฿490",
+        "timer_start": "เริ่มนับถอยหลัง 10 วินาที",
+        "timer_title": "หยุด 10 วินาที",
+        "timer_hint": "หายใจเข้า 4 วินาที · กลั้น 2 วินาที · หายใจออก 4 วินาที แล้วค่อยกด",
+        "sound": "เสียง",
+        "check_title": "เช็กลิสต์ก่อนกดออเดอร์",
+        "breath_hint": "หายใจเข้า 4 · กลั้น 2 · หายใจออก 4",
+        "instant": "ดาวน์โหลดทันที (PDF)",
+        "editors_pick": "บทความเด่น",
+        "read_article": "อ่านบทความ",
+        "latest_articles": "บทความล่าสุด",
+        "no_results": "ไม่พบบทความที่ค้นหา",
+        "search": "ค้นหาบทความ",
+        "what_you_get": "หลังอ่านจบ:",
+        "free_bonus": "ของแถม",
+        "value": "มูลค่า %s",
+        "email_label": "อีเมลของคุณ",
+        "subscribe": "สมัครฟรี",
+        "no_spam": "ไม่มีสแปม ยกเลิกได้ทุกเมื่อ",
+        "subscribed": "สมัครเรียบร้อย (ตัวอย่าง)",
+        "close": "ปิด",
+        "ms_title": "แบบประเมินสภาวะจิตใจก่อนเทรด",
+        "ms_lede": "ให้คะแนน 1 (น้อย) ถึง 5 (มาก) ตามความรู้สึกตอนนี้",
+        "ms_run": "ดูผลประเมิน",
+        "ms_score": "คะแนนความพร้อม",
+        "ms_ready": "จิตใจพร้อมตามแผน",
+        "ms_caution": "ควรลดขนาดไม้ลง",
+        "ms_stop": "หยุดพักหน้าจอก่อน",
+        "mindset_items": ["ความสงบ", "ความโลภ", "อยากเอาคืน", "ความล้า", "แผนชัดเจน"],
+        "checkout_title": "ชำระเงิน (ตัวอย่าง)",
+        "checkout_note": "ส่วนนี้เป็น mockup — ยังไม่ได้เชื่อมระบบชำระเงินจริง เมื่อเชื่อม Gumroad หรือ Stripe แล้วปุ่มนี้จะพาไปหน้าจ่ายเงิน",
     },
     "en": {
         "nav_home": "Home",
@@ -119,6 +150,37 @@ UI = {
         "min_read": "{n} min read",
         "skip": "Skip to content",
         "crumb": "Breadcrumb",
+        "nav_cta": "Get the manual",
+        "timer_start": "Start the 10-second countdown",
+        "timer_title": "Ten seconds",
+        "timer_hint": "Inhale 4s · hold 2s · exhale 4s, then click",
+        "sound": "Sound",
+        "check_title": "Checklist before the click",
+        "breath_hint": "Inhale 4 · hold 2 · exhale 4",
+        "instant": "Instant download (PDF)",
+        "editors_pick": "Editor's pick",
+        "read_article": "Read the article",
+        "latest_articles": "Latest articles",
+        "no_results": "No matching articles",
+        "search": "Search articles",
+        "what_you_get": "After this part:",
+        "free_bonus": "Free bonus",
+        "value": "worth %s",
+        "email_label": "Your email",
+        "subscribe": "Subscribe",
+        "no_spam": "No spam. Unsubscribe any time.",
+        "subscribed": "Subscribed (demo)",
+        "close": "Close",
+        "ms_title": "Pre-trade mindset check",
+        "ms_lede": "Rate 1 (low) to 5 (high) as you feel right now",
+        "ms_run": "See the result",
+        "ms_score": "Readiness score",
+        "ms_ready": "Ready to trade the plan",
+        "ms_caution": "Reduce position size",
+        "ms_stop": "Step away from the screen",
+        "mindset_items": ["Calm", "Greed", "Revenge", "Fatigue", "Plan clarity"],
+        "checkout_title": "Checkout (demo)",
+        "checkout_note": "This is a mockup — no payment provider is connected yet. Once Gumroad or Stripe is wired up, this button opens the real checkout.",
     },
 }
 
@@ -350,8 +412,9 @@ def nav_html(lang: str, url: str, active: str) -> str:
         current = ' aria-current="page"' if name == active else ""
         links.append('<a href="%s"%s>%s</a>' % (esc(rel(url, target)), current,
                                                 esc(UI[lang][key])))
+    links.append('<a class="nav-cta" href="%s">%s</a>'
+                 % (esc(rel(url, page_url(lang, "products"))), esc(UI[lang]["nav_cta"])))
     return '<nav class="nav" id="site-nav">%s</nav>' % "".join(links)
-
 
 def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
                other_url: str, active: str = "home") -> str:
@@ -396,8 +459,13 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
 <main id="main" class="wrap">
 %(body)s
 </main>
+%(modals)s
 <footer class="footer">
-  <div class="wrap"><p>%(footer)s</p></div>
+  <div class="wrap footer-inner">
+    <p>%(footer)s</p>
+    <nav class="footer-nav" aria-label="%(nav_label)s">%(fnav)s</nav>
+    <p class="disclaimer">%(disclaimer)s</p>
+  </div>
 </footer>
 </body>
 </html>
@@ -421,6 +489,10 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "ld": esc(t["theme_dark"]),
         "ll": esc(t["theme_light"]),
         "menu": esc(t["menu"]),
+        "modals": modals_html(lang),
+        "nav_label": esc(t["menu"]),
+        "fnav": nav_html(lang, url, "").replace('<nav class="nav" id="site-nav">', '<span class="footer-links">').replace("</nav>", "</span>"),
+        "disclaimer": esc(site[lang].get("disclaimer", "")),
         "footer": esc(site[lang]["footer"]),
     }
 
@@ -716,97 +788,14 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
                       other_url=rel(url, alt_other), active="articles")
 
 
-def render_home(lang: str, posts: list, site: dict, products: list | None = None) -> str:
-    t = UI[lang]
-    url = url_for(lang)
-    s = site[lang]
-    base = site["base_url"].rstrip("/")
-    products = products or []
-
-    latest = posts[:3]
-    cards = "".join(
-        post_card(p, lang, url, site, eager=True, priority=(i == 0))
-        for i, p in enumerate(latest)
-    )
-
-    product_cards = "".join(product_card(p, lang, url, site, i)
-                            for i, p in enumerate(products[:3]))
-
-    lead = next((p for p in posts if p.get("image")), None)
-    home_image = None
-    home_preload = ""
-    if lead:
-        home_image = {"path": "assets/img/%s-og.jpg" % lead["slug"],
-                      "width": 1200, "height": 630, "alt": s["tagline"]}
-        home_preload = ('<link rel="preload" as="image" type="image/avif" '
-                        'imagesrcset="%s" imagesizes="%s">\n'
-                        % (esc(srcset(lead["slug"], url, "avif")), esc(CARD_SIZES)))
-
-    structured = [
-        {"@type": "WebSite", "name": site["name"], "url": "%s/%s" % (base, url),
-         "inLanguage": SCHEMA_LANG[lang],
-         "description": s["tagline"]},
-        {"@type": "Organization", "name": site["author"], "url": base + "/"},
-        {"@type": "Blog", "name": site["name"], "url": "%s/%s" % (base, url),
-         "inLanguage": SCHEMA_LANG[lang],
-         "blogPost": [
-             {"@type": "BlogPosting", "headline": p[lang]["title"],
-              "description": p[lang].get("excerpt", ""),
-              "datePublished": p["date"],
-              "url": base + "/" + url_for(lang, p["slug"])}
-             for p in posts
-         ]},
-    ]
-
-    head = head_block(
-        lang=lang, url=url, title=s["seo_title"], description=s["seo_description"],
-        site=site, page_type="website",
-        alternates={"th": url_for("th"), "en": url_for("en")},
-        structured=structured,
-        image=home_image,
-        preload=home_preload,
-    )
-
-    body = """<section class="hero">
-<p class="eyebrow">%(tagline)s</p>
-<h1>%(h1)s</h1>
-<p class="lede">%(text)s</p>
-</section>
-<section class="section">
-<div class="section-head"><h2>%(latest)s</h2><a class="more" href="%(articles)s">%(all)s →</a></div>
-<div class="grid">%(cards)s</div>
-</section>
-%(product_section)s
-<section class="cta">
-<p>%(cta)s</p>
-<a class="btn" href="%(contact)s">%(contact_label)s</a>
-</section>""" % {
-        "tagline": esc(s["tagline"]),
-        "h1": esc(s["hero_title"]),
-        "text": esc(s["hero_text"]),
-        "latest": esc(t["latest"]),
-        "all": esc(t["view_all"]),
-        "articles": esc(rel(url, page_url(lang, "articles"))),
-        "cards": cards,
-        "product_section": ("" if not product_cards else
-                            '<section class="section"><div class="section-head"><h2>%s</h2>'
-                            '<a class="more" href="%s">%s →</a></div>'
-                            '<div class="grid products">%s</div></section>'
-                            % (esc(t["products_title"]),
-                               esc(rel(url, page_url(lang, "products"))),
-                               esc(t["view_all"]), product_cards)),
-        "cta": esc(t["cta_line"]),
-        "contact": esc(rel(url, page_url(lang, "contact"))),
-        "contact_label": esc(t["nav_contact"]),
-    }
-
-    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
-                      other_url=rel(url, url_for(OTHER[lang])), active="home")
-
-
 # --------------------------------------------------------------------------
-# products / static pages
+# shared page data + components
 # --------------------------------------------------------------------------
+
+def loc(value, lang: str) -> str:
+    """Pick the language string out of a {th, en} object."""
+    return (value or {}).get(lang, "")
+
 
 def load_page(name: str) -> dict:
     with open(os.path.join(PAGES_DIR, name + ".json"), encoding="utf-8") as fh:
@@ -818,18 +807,6 @@ def load_page(name: str) -> dict:
             with open(body_path, encoding="utf-8") as fh:
                 data[lang]["body"] = fh.read()
     return data
-
-
-def load_products() -> list[dict]:
-    items = []
-    if not os.path.isdir(PRODUCTS_DIR):
-        return items
-    for name in sorted(os.listdir(PRODUCTS_DIR)):
-        if name.endswith(".json"):
-            with open(os.path.join(PRODUCTS_DIR, name), encoding="utf-8") as fh:
-                items.append(json.load(fh))
-    items.sort(key=lambda p: p.get("order", 99))
-    return items
 
 
 def chips_html(lang: str, posts: list, site: dict) -> str:
@@ -849,7 +826,17 @@ def chips_html(lang: str, posts: list, site: dict) -> str:
     return out + "</div>"
 
 
-def price_text(product: dict) -> str:
+def search_text(post: dict) -> str:
+    """Everything the client-side search should look at."""
+    parts = [post["slug"]]
+    for lang in LANGS:
+        c = post.get(lang) or {}
+        parts.append(c.get("title", ""))
+        parts.append(c.get("excerpt", ""))
+    return esc(" ".join(parts).lower())
+
+
+def money(product: dict) -> str:
     price = product.get("price")
     if price in (None, "", 0):
         return ""
@@ -857,56 +844,625 @@ def price_text(product: dict) -> str:
     return ("฿%s" % price) if currency == "THB" else ("%s %s" % (price, currency))
 
 
-def product_card(product: dict, lang: str, url: str, site: dict, index: int = 0) -> str:
-    title = (product.get("title") or {}).get(lang, "")
-    subtitle = (product.get("subtitle") or {}).get(lang, "")
-    fmt = (product.get("format") or {}).get(lang, "")
-    price = price_text(product)
-    email = (site.get("contact") or {}).get("email", "")
-    href = product.get("href")
-    if href:
-        link, attrs = href, ' rel="noopener"'
-    elif email:
-        link = "mailto:%s?subject=%s" % (email, urllib.parse.quote(title))
-        attrs = ""
-    else:
-        link, attrs = rel(url, page_url(lang, "contact")), ""
+def book_cover(product: dict, lang: str, tone: int = 1) -> str:
+    return ('<div class="book t%d" aria-hidden="true"><span class="book-title">%s</span>'
+            '<span class="book-brand">CalmBeforeClick</span></div>'
+            % (tone, esc(loc(product.get("title"), lang))))
 
-    meta = []
-    if price:
-        meta.append('<span class="price">%s</span>' % esc(price))
-    if fmt:
-        meta.append('<span class="fmt">%s</span>' % esc(fmt))
 
-    return """<article class="product">
-<div class="book t%(tone)d" aria-hidden="true">
-  <span class="book-title">%(title)s</span>
-  <span class="book-brand">Between Lines</span>
-</div>
-<div class="product-body">
-  <h2>%(title)s</h2>
-  <p>%(subtitle)s</p>
-  <div class="product-meta">%(meta)s</div>
-  <a class="btn" href="%(link)s"%(attrs)s>%(buy)s</a>
-</div>
-</article>""" % {
-        "tone": (index % 3) + 1,
+def timer_widget(lang: str) -> str:
+    t = UI[lang]
+    return """<div class="tool-card">
+  <div class="timer" data-timer>
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+      <circle class="ring-fg" cx="60" cy="60" r="54"></circle>
+    </svg>
+    <span class="timer-num" data-timer-num>10</span>
+  </div>
+  <div class="tool-actions">
+    <button class="btn" type="button" data-timer-start>%(start)s</button>
+    <label class="switch"><input type="checkbox" data-chime checked> %(sound)s</label>
+  </div>
+</div>""" % {"start": esc(t["timer_start"]), "sound": esc(t["sound"])}
+
+
+def newsletter_block(lang: str, title: str, body: str, compact: bool = False) -> str:
+    t = UI[lang]
+    return """<section class="newsletter%(compact)s">
+  <div class="newsletter-copy">
+    <h2>%(title)s</h2>
+    <p>%(body)s</p>
+  </div>
+  <form class="newsletter-form" data-newsletter novalidate>
+    <label class="sr-only" for="nl-email">%(label)s</label>
+    <input id="nl-email" type="email" name="email" placeholder="%(label)s" required>
+    <button class="btn" type="submit">%(submit)s</button>
+    <p class="form-note">%(note)s</p>
+    <p class="form-success" hidden>%(ok)s</p>
+  </form>
+</section>""" % {
+        "compact": " compact" if compact else "",
         "title": esc(title),
-        "subtitle": esc(subtitle),
-        "meta": "".join(meta),
-        "link": esc(link),
-        "attrs": attrs,
-        "buy": esc(UI[lang]["buy"]),
+        "body": esc(body),
+        "label": esc(t["email_label"]),
+        "submit": esc(t["subscribe"]),
+        "note": esc(t["no_spam"]),
+        "ok": esc(t["subscribed"]),
     }
 
 
-def page_shell_simple(*, lang: str, name: str, site: dict, title: str, lede: str,
+# --------------------------------------------------------------------------
+# home
+# --------------------------------------------------------------------------
+
+def render_home(lang: str, posts: list, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    url = url_for(lang)
+    home = load_page("home")
+    prod = load_page("products")
+    base = site["base_url"].rstrip("/")
+
+    lead = next((p for p in posts if p.get("image")), None)
+    home_image = None
+    home_preload = ""
+    if lead:
+        home_image = {"path": "assets/img/%s-og.jpg" % lead["slug"],
+                      "width": 1200, "height": 630, "alt": s["tagline"]}
+        home_preload = ('<link rel="preload" as="image" type="image/avif" '
+                        'imagesrcset="%s" imagesizes="%s">\n'
+                        % (esc(srcset(lead["slug"], url, "avif")), esc(CARD_SIZES)))
+
+    structured = [
+        {"@type": "WebSite", "name": site["name"], "url": base + "/",
+         "inLanguage": SCHEMA_LANG[lang], "description": s["tagline"]},
+        {"@type": "Organization", "name": site["author"], "url": base + "/"},
+        {"@type": "Product", "name": loc(prod["title"], lang),
+         "description": loc(prod["subtitle"], lang),
+         "brand": {"@type": "Brand", "name": site["name"]},
+         "offers": {"@type": "Offer", "price": str(prod.get("price")),
+                    "priceCurrency": prod.get("currency", "THB"),
+                    "availability": "https://schema.org/InStock",
+                    "url": base + "/" + page_url(lang, "products")}},
+    ]
+
+    head = head_block(
+        lang=lang, url=url, title=s["seo_title"], description=s["seo_description"],
+        site=site, page_type="website",
+        alternates={"th": url_for("th"), "en": url_for("en")},
+        structured=structured, image=home_image, preload=home_preload,
+    )
+
+    problem_cards = "".join("""<article class="problem-card">
+  <span class="problem-num">%02d</span>
+  <h3>%s</h3>
+  <p>%s</p>
+</article>""" % (i + 1, esc(loc(c["title"], lang)), esc(loc(c["body"], lang)))
+        for i, c in enumerate(home["problem"]["cards"]))
+
+    questions = "".join("<li>%s</li>" % esc(loc(q, lang)) for q in home["tools"]["questions"])
+
+    pillars = "".join("""<li class="pillar">
+  <span class="pillar-num">%s</span>
+  <h3>%s</h3>
+  <p>%s</p>
+</li>""" % (esc(p["num"]), esc(loc(p["title"], lang)), esc(loc(p["body"], lang)))
+        for p in home["pillars"]["items"])
+
+    cards = "".join(post_card(p, lang, url, site, eager=i < 3, priority=(i == 0))
+                    for i, p in enumerate(posts[:3]))
+
+    testimonials = "".join("""<figure class="testimonial">
+  <blockquote>%s</blockquote>
+  <figcaption><strong>%s</strong><span>%s</span></figcaption>
+</figure>""" % (esc(loc(item["text"], lang)), esc(item["name"]), esc(loc(item["role"], lang)))
+        for item in home["quotes"]["testimonials"])
+
+    body = """<section class="hero hero-split">
+  <div class="hero-copy">
+    <p class="eyebrow">%(eyebrow)s</p>
+    <h1>%(h1)s</h1>
+    <p class="lede">%(text)s</p>
+    <div class="hero-actions">
+      <a class="btn" href="#tools">%(cta1)s</a>
+      <a class="btn ghost" href="%(products)s">%(cta2)s</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="breath"><span class="breath-core">10</span></div>
+    <p class="breath-hint">%(breath)s</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(problem_title)s</h2></div>
+  <p class="section-lede">%(problem_lede)s</p>
+  <div class="grid three">%(problem_cards)s</div>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-head"><h2>%(tools_title)s</h2></div>
+  <p class="section-lede">%(tools_lede)s</p>
+  <div class="tools">
+    %(timer)s
+    <div class="checklist">
+      <h3>%(check_title)s</h3>
+      <ul>%(questions)s</ul>
+      <button class="btn ghost" type="button" data-open="mindset">%(mindset)s</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(pillars_title)s</h2></div>
+  <p class="section-lede">%(pillars_lede)s</p>
+  <ol class="pillars">%(pillars)s</ol>
+</section>
+
+<section class="section">
+  <div class="product-split">
+    <div class="product-visual">%(cover)s</div>
+    <div class="product-copy">
+      <p class="badge">%(badge)s</p>
+      <h2>%(book_title)s</h2>
+      <p class="section-lede">%(book_sub)s</p>
+      <ul class="bullets">%(bullets)s</ul>
+      <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+      <a class="btn" href="%(products)s">%(buy)s</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(insights_title)s</h2><a class="more" href="%(articles)s">%(view_all)s →</a></div>
+  <p class="section-lede">%(insights_lede)s</p>
+  <div class="grid">%(cards)s</div>
+</section>
+
+<section class="section">
+  <div class="quote-grid">
+    <figure class="stoic-quote">
+      <blockquote>%(quote)s</blockquote>
+      <figcaption>— %(quote_author)s</figcaption>
+    </figure>
+    <div class="testimonials">%(testimonials)s</div>
+  </div>
+</section>
+
+%(newsletter)s
+""" % {
+        "eyebrow": esc(loc(home["hero"]["eyebrow"], lang)),
+        "h1": esc(s["hero_title"]),
+        "text": esc(s["hero_text"]),
+        "cta1": esc(loc(home["hero"]["cta1"], lang)),
+        "cta2": esc(loc(home["hero"]["cta2"], lang)),
+        "products": esc(rel(url, page_url(lang, "products"))),
+        "articles": esc(rel(url, page_url(lang, "articles"))),
+        "breath": esc(t["breath_hint"]),
+        "problem_title": esc(loc(home["problem"]["title"], lang)),
+        "problem_lede": esc(loc(home["problem"]["lede"], lang)),
+        "problem_cards": problem_cards,
+        "tools_title": esc(loc(home["tools"]["title"], lang)),
+        "tools_lede": esc(loc(home["tools"]["lede"], lang)),
+        "timer": timer_widget(lang),
+        "check_title": esc(t["check_title"]),
+        "questions": questions,
+        "mindset": esc(loc(home["tools"]["mindset"], lang)),
+        "pillars_title": esc(loc(home["pillars"]["title"], lang)),
+        "pillars_lede": esc(loc(home["pillars"]["lede"], lang)),
+        "pillars": pillars,
+        "cover": book_cover(prod, lang, 1),
+        "badge": esc(t["instant"]),
+        "book_title": esc(loc(prod["title"], lang)),
+        "book_sub": esc(loc(prod["subtitle"], lang)),
+        "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in prod["bullets"]),
+        "price": esc(money(prod)),
+        "price_full": esc("฿%s" % prod.get("price_full", "")),
+        "buy": esc(loc(prod["cta"], lang)),
+        "insights_title": esc(loc(home["insights"]["title"], lang)),
+        "insights_lede": esc(loc(home["insights"]["lede"], lang)),
+        "view_all": esc(t["view_all"]),
+        "cards": cards,
+        "quote": esc(loc(home["quotes"]["quote"], lang)),
+        "quote_author": esc(home["quotes"]["author"]),
+        "testimonials": testimonials,
+        "newsletter": newsletter_block(lang, loc(home["final"]["title"], lang),
+                                       loc(home["final"]["body"], lang)),
+    }
+
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, url_for(OTHER[lang])), active="home")
+
+
+# --------------------------------------------------------------------------
+# articles
+# --------------------------------------------------------------------------
+
+def render_articles(lang: str, posts: list, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    data = load_page("articles")
+    url = page_url(lang, "articles")
+
+    featured = posts[0] if posts else None
+    rest = posts[1:]
+
+    featured_html = ""
+    if featured:
+        c = featured[lang]
+        featured_html = """<article class="featured">
+  <a class="featured-media" href="%(link)s">%(media)s</a>
+  <div class="featured-copy">
+    <p class="badge">%(pick)s</p>
+    <h2><a href="%(link)s">%(title)s</a></h2>
+    <p>%(excerpt)s</p>
+    <p class="meta-line">%(date)s · %(read)s</p>
+    <a class="btn" href="%(link)s">%(read_more)s</a>
+  </div>
+</article>""" % {
+            "link": esc(rel(url, url_for(lang, featured["slug"]))),
+            "media": (picture(featured["slug"], loc(featured.get("image", {}).get("alt"), lang),
+                              CARD_SIZES, url, eager=True, priority=True)
+                      if featured.get("image") else ""),
+            "pick": esc(t["editors_pick"]),
+            "title": esc(c["title"]),
+            "excerpt": esc(c.get("excerpt", "")),
+            "date": esc(fmt_date(featured["date"], lang)),
+            "read": esc(UI[lang]["min_read"].format(n=reading_time(featured, lang))),
+            "read_more": esc(t["read_article"]),
+        }
+
+    cards = "".join(post_card(p, lang, url, site, eager=i < 2, priority=(i == 0))
+                    for i, p in enumerate(rest))
+
+    tracks = "".join("""<article class="track">
+  <h3>%s</h3>
+  <p class="track-meta">%s</p>
+  <p>%s</p>
+</article>""" % (esc(loc(item["title"], lang)), esc(loc(item["meta"], lang)),
+                  esc(loc(item["body"], lang))) for item in data["tracks"])
+
+    items = [{"@type": "ListItem", "position": i + 1,
+              "url": site["base_url"].rstrip("/") + "/" + url_for(lang, p["slug"]),
+              "name": p[lang]["title"]} for i, p in enumerate(posts)]
+
+    first = next((p for p in posts if p.get("image")), None)
+    preload = ""
+    if first:
+        preload = ('<link rel="preload" as="image" type="image/avif" '
+                   'imagesrcset="%s" imagesizes="%s">\n'
+                   % (esc(srcset(first["slug"], url, "avif")), esc(CARD_SIZES)))
+
+    body = """<section class="page-head article-head">
+  <h1>%(title)s</h1>
+  <p class="lede">%(lede)s</p>
+  <div class="search">
+    <label class="sr-only" for="article-search">%(search_label)s</label>
+    <input id="article-search" type="search" data-search placeholder="%(search)s">
+    <p class="search-count" data-search-count></p>
+  </div>
+  <p class="popular">%(popular)s %(tags)s</p>
+</section>
+%(chips)s
+%(featured)s
+<section class="section">
+  <div class="section-head"><h2>%(latest)s</h2></div>
+  <div class="grid" data-grid>%(cards)s</div>
+  <p class="empty" data-empty hidden>%(empty)s</p>
+</section>
+<section class="section">
+  <div class="section-head"><h2>%(tracks_title)s</h2></div>
+  <div class="grid three">%(tracks)s</div>
+</section>
+<section class="breather">
+  <div>
+    <h2>%(breather_title)s</h2>
+    <p>%(breather_body)s</p>
+  </div>
+  <button class="btn" type="button" data-open="timer">%(breather_cta)s</button>
+</section>
+%(newsletter)s
+""" % {
+        "title": esc(loc(data["hero"]["title"], lang)),
+        "lede": esc(loc(data["hero"]["lede"], lang)),
+        "search_label": esc(t["search"]),
+        "search": esc(loc(data["hero"]["search"], lang)),
+        "popular": esc(loc(data["hero"]["popular"], lang)),
+        "tags": "".join('<span class="tag">%s</span>' % esc(x) for x in data["hero"]["tags"]),
+        "chips": chips_html(lang, posts, site),
+        "featured": featured_html,
+        "latest": esc(t["latest_articles"]),
+        "cards": cards,
+        "empty": esc(t["no_results"]),
+        "tracks_title": esc(loc(data["tracks_title"], lang)),
+        "tracks": tracks,
+        "breather_title": esc(loc(data["breather"]["title"], lang)),
+        "breather_body": esc(loc(data["breather"]["body"], lang)),
+        "breather_cta": esc(loc(data["breather"]["cta"], lang)),
+        "newsletter": newsletter_block(lang, loc(data["newsletter"]["title"], lang),
+                                       loc(data["newsletter"]["body"], lang), compact=True),
+    }
+
+    return page_shell_simple(
+        lang=lang, name="articles", site=site, title=t["nav_articles"],
+        body_html=body, schema_type="CollectionPage",
+        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
+        preload=preload,
+    )
+
+
+# --------------------------------------------------------------------------
+# products page
+# --------------------------------------------------------------------------
+
+def render_products(lang: str, posts: list, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    p = load_page("products")
+    url = page_url(lang, "products")
+
+    problem_cards = "".join("""<article class="problem-card">
+  <h3>%s</h3>
+  <p>%s</p>
+</article>""" % (esc(loc(c["title"], lang)), esc(loc(c["body"], lang)))
+        for c in p["problem_cards"])
+
+    parts = "".join("""<details class="part"%(open)s>
+  <summary><span class="part-num">%(num)s</span><span class="part-title">%(title)s</span><span class="part-ch">%(chapters)s</span></summary>
+  <div class="part-body">
+    <p>%(body)s</p>
+    <p class="outcome"><strong>%(outcome_label)s</strong> %(outcome)s</p>
+  </div>
+</details>""" % {
+        "open": " open" if i == 0 else "",
+        "num": esc(part["num"]),
+        "title": esc(loc(part["title"], lang)),
+        "chapters": esc(loc(part["chapters"], lang)),
+        "body": esc(loc(part["body"], lang)),
+        "outcome_label": esc(t["what_you_get"]),
+        "outcome": esc(loc(part["outcome"], lang)),
+    } for i, part in enumerate(p["parts"]))
+
+    bonuses = "".join("""<article class="bonus">
+  <p class="badge">%(free)s</p>
+  <h3>%(title)s</h3>
+  <p class="value">%(value)s</p>
+  <p>%(body)s</p>
+</article>""" % {
+        "free": esc(t["free_bonus"]),
+        "title": esc(loc(item["title"], lang)),
+        "value": esc(t["value"] % item["value"]),
+        "body": esc(loc(item["body"], lang)),
+    } for item in p["bonuses"])
+
+    faqs = "".join("""<details class="faq-item">
+  <summary>%s</summary>
+  <div class="faq-a"><p>%s</p></div>
+</details>""" % (esc(loc(f["q"], lang)), esc(loc(f["a"], lang))) for f in p["faqs"])
+
+    compare = "".join("""<div class="compare-col %(cls)s">
+  <h3>%(title)s</h3>
+  <ul>%(items)s</ul>
+</div>""" % {
+        "cls": cls,
+        "title": esc(loc(side["title"], lang)),
+        "items": "".join("<li>%s</li>" % esc(loc(i, lang)) for i in side["items"]),
+    } for cls, side in (("bad", p["compare"]["a"]), ("good", p["compare"]["b"])))
+
+    structured = [{
+        "@type": "Product",
+        "name": loc(p["title"], lang),
+        "description": loc(p["subtitle"], lang),
+        "brand": {"@type": "Brand", "name": site["name"]},
+        "offers": {"@type": "Offer", "price": str(p["price"]),
+                   "priceCurrency": p.get("currency", "THB"),
+                   "availability": "https://schema.org/InStock",
+                   "url": site["base_url"].rstrip("/") + "/" + url},
+    }, {
+        "@type": "FAQPage",
+        "inLanguage": SCHEMA_LANG[lang],
+        "mainEntity": [{"@type": "Question", "name": loc(f["q"], lang),
+                        "acceptedAnswer": {"@type": "Answer", "text": loc(f["a"], lang)}}
+                       for f in p["faqs"]],
+    }]
+
+    body = """<section class="product-hero">
+  <div class="product-copy">
+    <p class="badge">%(badge)s</p>
+    <h1>%(h1)s</h1>
+    <p class="lede">%(sub)s</p>
+    <ul class="bullets">%(bullets)s</ul>
+    <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+    <div class="hero-actions">
+      <button class="btn" type="button" data-open="checkout">%(cta)s</button>
+      <a class="btn ghost" href="#curriculum">%(cta2)s</a>
+    </div>
+  </div>
+  <div class="product-visual">%(cover)s</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(problem_title)s</h2></div>
+  <div class="grid two">%(problem_cards)s</div>
+</section>
+
+<section class="section" id="curriculum">
+  <div class="section-head"><h2>%(curriculum_title)s</h2></div>
+  <div class="parts">%(parts)s</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(bonus_title)s</h2></div>
+  <div class="grid three">%(bonuses)s</div>
+</section>
+
+<section class="section pricing-box">
+  <h2>%(pricing_title)s</h2>
+  <div class="price-row big"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+  <ul class="bullets">%(includes)s</ul>
+  <p class="guarantee">%(guarantee)s</p>
+  <button class="btn" type="button" data-open="checkout">%(cta)s</button>
+  <div class="faq-list">%(faqs)s</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(compare_title)s</h2></div>
+  <div class="compare">%(compare)s</div>
+  <div class="center"><button class="btn" type="button" data-open="checkout">%(cta)s</button></div>
+</section>
+""" % {
+        "badge": esc(t["instant"]),
+        "h1": esc(loc(p["title"], lang)),
+        "sub": esc(loc(p["subtitle"], lang)),
+        "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in p["bullets"]),
+        "price": esc(money(p)),
+        "price_full": esc("฿%s" % p.get("price_full", "")),
+        "cta": esc(loc(p["cta"], lang)),
+        "cta2": esc(loc(p["cta2"], lang)),
+        "cover": book_cover(p, lang, 1),
+        "problem_title": esc(loc(p["problem_title"], lang)),
+        "problem_cards": problem_cards,
+        "curriculum_title": esc(loc(p["curriculum_title"], lang)),
+        "parts": parts,
+        "bonus_title": esc(loc(p["bonus_title"], lang)),
+        "bonuses": bonuses,
+        "pricing_title": esc(loc(p["pricing_title"], lang)),
+        "includes": "".join("<li>%s</li>" % esc(loc(i, lang)) for i in p["includes"]),
+        "guarantee": esc(loc(p["guarantee"], lang)),
+        "faqs": faqs,
+        "compare_title": esc(loc(p["compare_title"], lang)),
+        "compare": compare,
+    }
+
+    base = site["base_url"].rstrip("/")
+    head = head_block(
+        lang=lang, url=url, title=s["products_seo_title"],
+        description=s["products_seo_description"], site=site, page_type="product",
+        alternates={"th": page_url("th", "products"), "en": page_url("en", "products")},
+        structured=structured,
+    )
+    shell = page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                       other_url=rel(url, page_url(OTHER[lang], "products")), active="products")
+    return shell
+
+
+# --------------------------------------------------------------------------
+# contact
+# --------------------------------------------------------------------------
+
+def render_contact(lang: str, site: dict) -> str:
+    t = UI[lang]
+    s = site[lang]
+    data = load_page("contact")
+    contact = site.get("contact") or {}
+    email = contact.get("email", "")
+    f = data["form"]
+
+    topics = "".join('<option value="%d">%s</option>' % (i + 1, esc(loc(x, lang)))
+                     for i, x in enumerate(f["topics"]))
+
+    socials = ""
+    for item in contact.get("social") or []:
+        inner = ('<span class="social-name">%s</span><span class="social-handle">%s</span>'
+                 % (esc(item.get("label", "")), esc(item.get("handle") or "")))
+        if item.get("url"):
+            socials += ('<a class="social-card" href="%s" rel="noopener" target="_blank">%s</a>'
+                        % (esc(item["url"]), inner))
+        else:
+            socials += '<div class="social-card is-static">%s</div>' % inner
+
+    faqs = "".join("""<details class="faq-item">
+  <summary>%s</summary>
+  <div class="faq-a"><p>%s</p></div>
+</details>""" % (esc(loc(item["q"], lang)), esc(loc(item["a"], lang)))
+        for item in data["faqs"])
+
+    body = """<section class="page-head narrow">
+  <h1>%(title)s</h1>
+  <p class="lede">%(lede)s</p>
+</section>
+
+<section class="section contact-layout">
+  <form class="contact-form" data-contact novalidate>
+    <h2>%(form_title)s</h2>
+    <div class="field">
+      <label for="cf-name">%(name)s</label>
+      <input id="cf-name" name="name" type="text" required>
+    </div>
+    <div class="field">
+      <label for="cf-email">%(email_label)s</label>
+      <input id="cf-email" name="email" type="email" required>
+    </div>
+    <div class="field">
+      <label for="cf-topic">%(topic)s</label>
+      <select id="cf-topic" name="topic">%(topics)s</select>
+    </div>
+    <div class="field">
+      <label for="cf-message">%(message)s</label>
+      <textarea id="cf-message" name="message" rows="5" required></textarea>
+    </div>
+    <button class="btn" type="submit">%(submit)s</button>
+    <p class="form-note">%(mock_note)s</p>
+    <p class="form-success" hidden>%(success)s</p>
+  </form>
+
+  <aside class="contact-side">
+    <h2>%(social_title)s</h2>
+    <div class="social-grid">%(socials)s</div>
+    <p class="contact-note"><a href="mailto:%(mail)s">%(mail)s</a></p>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(faq_title)s</h2></div>
+  <div class="faq-list">%(faqs)s</div>
+</section>
+
+<section class="section letter-box">
+  <h2>%(hours_title)s</h2>
+  <ul>%(hours)s</ul>
+  <p>%(hours_note)s</p>
+  <blockquote>%(quote)s</blockquote>
+</section>
+""" % {
+        "title": esc(loc(data["hero"]["title"], lang)),
+        "lede": esc(loc(data["hero"]["lede"], lang)),
+        "form_title": esc(loc(f["title"], lang)),
+        "name": esc(loc(f["name"], lang)),
+        "email_label": esc(loc(f["email"], lang)),
+        "topic": esc(loc(f["topic"], lang)),
+        "topics": topics,
+        "message": esc(loc(f["message"], lang)),
+        "submit": esc(loc(f["submit"], lang)),
+        "mock_note": esc(loc(f["mock_note"], lang)),
+        "success": esc(loc(f["success"], lang)),
+        "social_title": esc(loc(data["social_title"], lang)),
+        "socials": socials,
+        "mail": esc(email),
+        "faq_title": esc(loc(data["faq_title"], lang)),
+        "faqs": faqs,
+        "hours_title": esc(loc(data["hours_title"], lang)),
+        "hours": "".join("<li>%s</li>" % esc(loc(x, lang)) for x in data["hours"]),
+        "hours_note": esc(loc(data["hours_note"], lang)),
+        "quote": esc(loc(data["quote"], lang)),
+    }
+
+    return page_shell_simple(
+        lang=lang, name="contact", site=site, title=t["contact_title"],
+        body_html=body, schema_type="ContactPage",
+    )
+
+# --------------------------------------------------------------------------
+# shared shell for simple pages + global modals
+# --------------------------------------------------------------------------
+
+def page_shell_simple(*, lang: str, name: str, site: dict, title: str,
                       body_html: str, schema_type: str = "WebPage",
                       extra_structured: list | None = None,
                       preload: str = "", image: dict | None = None) -> str:
     url = page_url(lang, name)
     base = site["base_url"].rstrip("/")
-    t = UI[lang]
     s = site[lang]
     structured = [{
         "@type": schema_type,
@@ -928,50 +1484,72 @@ def page_shell_simple(*, lang: str, name: str, site: dict, title: str, lede: str
         structured=structured, image=image, preload=preload,
     )
 
-    body = '<header class="page-head"><h1>%s</h1>%s</header>%s' % (
-        esc(title), '<p class="lede">%s</p>' % esc(lede) if lede else "", body_html)
-
-    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+    return page_shell(lang=lang, url=url, head=head, body=body_html, site=site,
                       other_url=rel(url, page_url(OTHER[lang], name)), active=name)
 
 
-def render_articles(lang: str, posts: list, site: dict) -> str:
+def modals_html(lang: str) -> str:
     t = UI[lang]
-    s = site[lang]
-    url = page_url(lang, "articles")
-    cards = "".join(
-        post_card(p, lang, url, site, eager=i < 3, priority=(i == 0))
-        for i, p in enumerate(posts)
+    rows = "".join(
+        '<label class="ms-row"><span>%s</span>'
+        '<input type="range" min="1" max="5" value="3" data-ms></label>' % esc(x)
+        for x in t["mindset_items"]
     )
-    first = next((p for p in posts if p.get("image")), None)
-    preload = ""
-    if first:
-        preload = ('<link rel="preload" as="image" type="image/avif" '
-                   'imagesrcset="%s" imagesizes="%s">\n'
-                   % (esc(srcset(first["slug"], url, "avif")), esc(CARD_SIZES)))
-    body = chips_html(lang, posts, site) + '<section class="grid" data-grid>%s</section>' % cards
-    items = [{"@type": "ListItem", "position": i + 1, "url": site["base_url"].rstrip("/") + "/"
-              + url_for(lang, p["slug"]), "name": p[lang]["title"]} for i, p in enumerate(posts)]
-    return page_shell_simple(
-        lang=lang, name="articles", site=site, title=t["nav_articles"],
-        lede=s.get("articles_lede", ""), body_html=body, schema_type="CollectionPage",
-        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
-        preload=preload,
-    )
+    return """<dialog class="modal" id="timerModal">
+  <form method="dialog" class="modal-inner">
+    <button class="modal-close" value="close" aria-label="%(close)s">×</button>
+    <h2>%(timer_title)s</h2>
+    <div class="timer big" data-timer>
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="ring-fg" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span class="timer-num" data-timer-num>10</span>
+    </div>
+    <p class="modal-lede">%(timer_hint)s</p>
+    <button class="btn" type="button" data-timer-start>%(timer_start)s</button>
+  </form>
+</dialog>
 
+<dialog class="modal" id="mindsetModal">
+  <form method="dialog" class="modal-inner">
+    <button class="modal-close" value="close" aria-label="%(close)s">×</button>
+    <h2>%(ms_title)s</h2>
+    <p class="modal-lede">%(ms_lede)s</p>
+    <div class="ms-rows">%(rows)s</div>
+    <button class="btn" type="button" data-ms-run>%(ms_run)s</button>
+    <div class="ms-result" data-ms-result hidden>
+      <p class="ms-score" data-ms-score></p>
+      <p class="ms-advice" data-ms-advice></p>
+    </div>
+  </form>
+</dialog>
 
-def render_products(lang: str, products: list, site: dict) -> str:
-    t = UI[lang]
-    s = site[lang]
-    cards = "".join(product_card(p, lang, page_url(lang, "products"), site, i)
-                    for i, p in enumerate(products))
-    body = '<section class="grid products">%s</section>' % cards
-    items = [{"@type": "ListItem", "position": i + 1, "name": p["title"][lang]} for i, p in enumerate(products)]
-    return page_shell_simple(
-        lang=lang, name="products", site=site, title=t["products_title"],
-        lede=t["products_lede"], body_html=body, schema_type="CollectionPage",
-        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
-    )
+<dialog class="modal" id="checkoutModal">
+  <form method="dialog" class="modal-inner">
+    <button class="modal-close" value="close" aria-label="%(close)s">×</button>
+    <h2>%(checkout_title)s</h2>
+    <p class="modal-lede">%(checkout_note)s</p>
+    <div class="checkout-options">
+      <span class="pay-chip">PromptPay QR</span>
+      <span class="pay-chip">Visa</span>
+      <span class="pay-chip">Mastercard</span>
+      <span class="pay-chip">Stripe</span>
+    </div>
+    <button class="btn" value="close">%(close)s</button>
+  </form>
+</dialog>""" % {
+        "close": esc(t["close"]),
+        "timer_title": esc(t["timer_title"]),
+        "timer_hint": esc(t["timer_hint"]),
+        "timer_start": esc(t["timer_start"]),
+        "ms_title": esc(t["ms_title"]),
+        "ms_lede": esc(t["ms_lede"]),
+        "rows": rows,
+        "ms_run": esc(t["ms_run"]),
+        "checkout_title": esc(t["checkout_title"]),
+        "checkout_note": esc(t["checkout_note"]),
+    }
 
 
 def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
@@ -980,7 +1558,6 @@ def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
     title = data["title"][lang]
     body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, by_slug)
     toc = render_toc(heads, lang)
-    t = UI[lang]
     body = ('<header class="page-head"><h1>%s</h1>%s</header>%s<div class="prose">%s</div>'
             % (esc(title), '<p class="lede">%s</p>' % esc(data[lang].get("lede", ""))
                if data[lang].get("lede") else "", toc, body_html))
@@ -1000,30 +1577,6 @@ def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
     )
     return page_shell(lang=lang, url=url, head=head, body=body, site=site,
                       other_url=rel(url, page_url(OTHER[lang], "about")), active="about")
-
-
-def render_contact(lang: str, site: dict) -> str:
-    t = UI[lang]
-    contact = site.get("contact") or {}
-    email = contact.get("email", "")
-    cards = ['<div class="contact-grid">']
-    if email:
-        cards.append('<a class="contact-card" href="mailto:%s"><span class="cc-label">%s</span>'
-                     '<strong>%s</strong></a>' % (esc(email), esc(t["email"]), esc(email)))
-    for item in contact.get("social") or []:
-        if not item.get("url"):
-            continue
-        cards.append('<a class="contact-card" href="%s" rel="noopener">'
-                     '<span class="cc-label">%s</span><strong>%s</strong></a>'
-                     % (esc(item["url"]), esc(item.get("label", "")),
-                        esc(item.get("handle") or item.get("label", ""))))
-    cards.append("</div>")
-    note = contact.get("note", {}).get(lang, "")
-    body = "".join(cards) + ('<p class="contact-note">%s</p>' % esc(note) if note else "")
-    return page_shell_simple(
-        lang=lang, name="contact", site=site, title=t["contact_title"],
-        lede=t["contact_lede"], body_html=body, schema_type="ContactPage",
-    )
 
 
 # --------------------------------------------------------------------------
@@ -1148,15 +1701,13 @@ def build(quiet: bool = False) -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     previous = load_manifest()
 
-    products = load_products()
-
     pages = {
-        "index.html": render_home("th", posts, site, products),
-        "en/index.html": render_home("en", posts, site, products),
+        "index.html": render_home("th", posts, site),
+        "en/index.html": render_home("en", posts, site),
         "articles/index.html": render_articles("th", posts, site),
         "en/articles/index.html": render_articles("en", posts, site),
-        "products/index.html": render_products("th", products, site),
-        "en/products/index.html": render_products("en", products, site),
+        "products/index.html": render_products("th", posts, site),
+        "en/products/index.html": render_products("en", posts, site),
         "about/index.html": render_about("th", posts, by_slug, site),
         "en/about/index.html": render_about("en", posts, by_slug, site),
         "contact/index.html": render_contact("th", site),

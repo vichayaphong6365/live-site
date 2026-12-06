@@ -1,0 +1,69 @@
+{
+  "slug": "why-fast-money-blows-accounts",
+  "date": "2026-12-05",
+  "updated": "2026-12-06",
+  "tags": [
+    "psychology"
+  ],
+  "seo": {
+    "th": {
+      "title": "ทำไมอยากรวยเร็วถึงล้างพอร์ตไว · CalmBeforeClick",
+      "description": "ความโลภไม่ได้ทำให้เราตัดสินใจผิดเพราะขาดข้อมูล แต่เพราะสมองให้น้ำหนักกับรางวัลมากเกินไป บทความนี้พาไปดูกลไกนั้นและวิธีตั้งกำแพง 10 วินาที"
+    },
+    "en": {
+      "title": "Why Wanting Money Fast Blows Up Accounts · CalmBeforeClick",
+      "description": "Greed does not make you trade badly because you lack information — it rewires how much weight the brain gives a reward. Here is the mechanism, and the ten-second barrier."
+    }
+  },
+  "th": {
+    "title": "ทำไมยิ่งอยากรวยเร็ว ยิ่งล้างพอร์ตไว",
+    "excerpt": "ความโลภไม่ได้ทำให้เราขาดข้อมูล แต่ทำให้สมองให้น้ำหนักกับรางวัลมากเกินไป จนมองไม่เห็นความเสี่ยงที่อยู่ตรงหน้า",
+    "faq": [
+      {
+        "q": "ความโลภทำให้ตัดสินใจผิดได้อย่างไร",
+        "a": "เมื่อคาดหวังผลตอบแทนสูง สมองจะให้น้ำหนักกับรางวัลมากกว่าความน่าจะเป็นของความเสียหาย เราจึงประเมินความเสี่ยงต่ำกว่าจริงโดยไม่รู้ตัว"
+      },
+      {
+        "q": "แล้วจะรู้ได้อย่างไรว่ากำลังโลภ",
+        "a": "สัญญาณที่ชัดที่สุดคือการเพิ่มขนาดไม้หลังจากเพิ่งชนะ หรือการเลื่อน Stop Loss ออกเพื่อให้ไม้ที่แพ้อยู่มีโอกาสกลับมา"
+      },
+      {
+        "q": "กำแพง 10 วินาทีช่วยได้จริงหรือ",
+        "a": "ช่วยในแง่ที่มันยื้อเวลาระหว่างแรงกระตุ้นกับการกระทำ ซึ่งพอเพียงให้สมองส่วนคิดได้กลับมาทำงานก่อนกดปุ่ม"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why Wanting Money Fast Blows Up Accounts",
+    "excerpt": "Greed does not remove information. It changes how much weight the brain gives a reward, until the risk right in front of you stops registering.",
+    "faq": [
+      {
+        "q": "How does greed actually cause bad trades?",
+        "a": "When the expected payoff is high, the brain weights the reward more heavily than the probability of loss, so risk is underestimated without any conscious decision."
+      },
+      {
+        "q": "How do I notice that I am being greedy?",
+        "a": "The clearest signs are increasing size right after a win, and moving a stop further away so a losing trade can come back."
+      },
+      {
+        "q": "Does a ten-second pause really help?",
+        "a": "It inserts time between the urge and the action — enough for the deliberative part of the brain to re-engage before the click."
+      }
+    ]
+  },
+  "image": {
+    "src": "why-fast-money-blows-accounts",
+    "alt": {
+      "th": "หน้าจอกราฟราคาในตลาดการเงินบนจอคอมพิวเตอร์",
+      "en": "A market price chart on a computer screen"
+    },
+    "caption": {
+      "th": "ภาพ: Stocksnap · CC0",
+      "en": "Photo: Stocksnap · CC0"
+    },
+    "license": "CC0",
+    "credit": "Altered Reality",
+    "source_url": "https://stocksnap.io/photo/stock-market-BI0OXVDDLY",
+    "query": "stock market"
+  }
+}
