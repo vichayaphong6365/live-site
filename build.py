@@ -100,6 +100,10 @@ UI = {
         "editors_pick": "บทความเด่น",
         "read_article": "อ่านบทความ",
         "latest_articles": "บทความล่าสุด",
+        "articles_n": "{n} บทความ",
+        "track_cta": "เริ่มอ่านเส้นทาง",
+        "related_title": "อ่านต่อก่อนตัดสินใจ",
+        "related_lede": "บทความฟรีที่อธิบายแนวคิดเบื้องหลังคู่มือ — อ่านก่อนซื้อได้เลย",
         "no_results": "ไม่พบบทความที่ค้นหา",
         "search": "ค้นหาบทความ",
         "what_you_get": "หลังอ่านจบ:",
@@ -174,6 +178,10 @@ UI = {
         "editors_pick": "Editor's pick",
         "read_article": "Read the article",
         "latest_articles": "Latest articles",
+        "articles_n": "{n} articles",
+        "track_cta": "Start the path",
+        "related_title": "Read before you decide",
+        "related_lede": "Free articles behind the ideas in the manual — read them before you buy",
         "no_results": "No matching articles",
         "search": "Search articles",
         "what_you_get": "After this part:",
@@ -456,6 +464,16 @@ def footer_nav(lang: str, url: str) -> str:
     return "".join('<li><a href="%s">%s</a></li>'
                    % (esc(rel(url, page_url(lang, name))), esc(UI[lang][key]))
                    for name, key in items)
+
+
+def breadcrumb(lang: str, site: dict, name: str, label: str) -> dict:
+    base = site["base_url"].rstrip("/")
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": UI[lang]["nav_home"],
+         "item": base + "/" + url_for(lang)},
+        {"@type": "ListItem", "position": 2, "name": label,
+         "item": base + "/" + page_url(lang, name)},
+    ]}
 
 
 def zebra_bands(html: str) -> str:
@@ -1293,12 +1311,34 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
     cards = "".join(post_card(p, lang, url, site, eager=i < 2, priority=(i == 0))
                     for i, p in enumerate(rest))
 
-    tracks = "".join("""<article class="track">
-  <h3>%s</h3>
-  <p class="track-meta">%s</p>
-  <p>%s</p>
-</article>""" % (esc(loc(item["title"], lang)), esc(loc(item["meta"], lang)),
-                  esc(loc(item["body"], lang))) for item in data["tracks"])
+    by_tag: dict = {}
+    for p in posts:
+        for tag in p.get("tags") or []:
+            by_tag.setdefault(tag, []).append(p)
+
+    def track_html(item: dict) -> str:
+        tag = item.get("tag") or ""
+        group = by_tag.get(tag, [])
+        minutes = sum(reading_time(x, lang) for x in group)
+        meta = ("%s · %s" % (t["articles_n"].format(n=len(group)),
+                             t["min_read"].format(n=minutes))
+                if group else loc(item["meta"], lang))
+        return """<a class="track" href="%(href)s" data-track="%(tag)s">
+  <h3>%(title)s</h3>
+  <p class="track-meta">%(meta)s</p>
+  <p>%(body)s</p>
+  <span class="track-cta">%(cta)s <span aria-hidden="true">→</span></span>
+</a>""" % {
+            # tracks live on this page only — keep the query local
+            "href": esc("?tag=" + tag),
+            "tag": esc(tag),
+            "title": esc(loc(item["title"], lang)),
+            "meta": esc(meta),
+            "body": esc(loc(item["body"], lang)),
+            "cta": esc(t["track_cta"]),
+        }
+
+    tracks = "".join(track_html(item) for item in data["tracks"])
 
     items = [{"@type": "ListItem", "position": i + 1,
               "url": site["base_url"].rstrip("/") + "/" + url_for(lang, p["slug"]),
@@ -1361,11 +1401,24 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
                                        loc(data["newsletter"]["body"], lang), compact=True),
     }
 
+    base = site["base_url"].rstrip("/")
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": t["nav_home"],
+         "item": base + "/" + url_for(lang)},
+        {"@type": "ListItem", "position": 2, "name": t["nav_articles"],
+         "item": base + "/" + url},
+    ]}
+    og_image = None
+    if featured and featured.get("image"):
+        og_image = {"path": "assets/img/%s-og.jpg" % featured["slug"],
+                    "width": 1200, "height": 630,
+                    "alt": (featured["image"].get("alt") or {}).get(lang, featured[lang]["title"])}
+
     return page_shell_simple(
         lang=lang, name="articles", site=site, title=t["nav_articles"],
         body_html=body, schema_type="CollectionPage",
-        extra_structured=[{"@type": "ItemList", "itemListElement": items}],
-        preload=preload,
+        extra_structured=[{"@type": "ItemList", "itemListElement": items}, crumbs],
+        preload=preload, image=og_image,
     )
 
 
@@ -1443,6 +1496,20 @@ def render_products(lang: str, posts: list, site: dict) -> str:
                         "acceptedAnswer": {"@type": "Answer", "text": loc(f["a"], lang)}}
                        for f in p["faqs"]],
     }]
+    structured[0]["image"] = (site["base_url"].rstrip("/")
+                              + "/assets/img/og-products-%s.jpg" % lang)
+
+    structured.append({
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t["nav_home"],
+             "item": site["base_url"].rstrip("/") + "/" + url_for(lang)},
+            {"@type": "ListItem", "position": 2, "name": t["nav_products"],
+             "item": site["base_url"].rstrip("/") + "/" + url},
+        ],
+    })
+
+    related_cards = "".join(post_card(x, lang, url, site) for x in posts[:3])
 
     body = """<section class="product-hero">
   <div class="product-copy">
@@ -1488,6 +1555,12 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   <div class="compare">%(compare)s</div>
   <div class="center"><button class="btn" type="button" data-open="checkout">%(cta)s</button></div>
 </section>
+
+<section class="section">
+  <div class="section-head"><h2>%(related_title)s</h2><a class="more" href="%(articles)s">%(view_all)s →</a></div>
+  <p class="section-lede">%(related_lede)s</p>
+  <div class="grid">%(related_cards)s</div>
+</section>
 """ % {
         "badge": esc(t["instant"]),
         "h1": esc(loc(p["title"], lang)),
@@ -1510,6 +1583,11 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "faqs": faqs,
         "compare_title": esc(loc(p["compare_title"], lang)),
         "compare": compare,
+        "related_title": esc(t["related_title"]),
+        "related_lede": esc(t["related_lede"]),
+        "related_cards": related_cards,
+        "articles": esc(rel(url, page_url(lang, "articles"))),
+        "view_all": esc(t["view_all"]),
     }
 
     base = site["base_url"].rstrip("/")
@@ -1518,6 +1596,8 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         description=s["products_seo_description"], site=site, page_type="product",
         alternates={"th": page_url("th", "products"), "en": page_url("en", "products")},
         structured=structured,
+        image={"path": "assets/img/og-products-%s.jpg" % lang, "width": 1200, "height": 630,
+               "alt": loc(p["title"], lang)},
     )
     shell = page_shell(lang=lang, url=url, head=head, body=body, site=site,
                        other_url=rel(url, page_url(OTHER[lang], "products")), active="products")
@@ -1628,6 +1708,9 @@ def render_contact(lang: str, site: dict) -> str:
     return page_shell_simple(
         lang=lang, name="contact", site=site, title=t["contact_title"],
         body_html=body, schema_type="ContactPage",
+        extra_structured=[breadcrumb(lang, site, "contact", t["contact_title"])],
+        image={"path": "assets/img/og-contact-%s.jpg" % lang, "width": 1200, "height": 630,
+               "alt": loc(data["hero"]["title"], lang)},
     )
 
 # --------------------------------------------------------------------------
@@ -1750,7 +1833,9 @@ def render_about(lang: str, posts: list, by_slug: dict, site: dict) -> str:
             "inLanguage": SCHEMA_LANG[lang],
             "description": data["seo"][lang]["description"],
             "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
-        }],
+        }, breadcrumb(lang, site, "about", title)],
+        image={"path": "assets/img/og-about-%s.jpg" % lang, "width": 1200, "height": 630,
+               "alt": title},
     )
     return page_shell(lang=lang, url=url, head=head, body=body, site=site,
                       other_url=rel(url, page_url(OTHER[lang], "about")), active="about")

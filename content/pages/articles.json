@@ -1,51 +1,97 @@
 {
   "hero": {
-    "title": { "th": "คลังปัญญาจิตวิทยาการเทรด", "en": "The trading psychology library" },
+    "title": {
+      "th": "คลังปัญญาจิตวิทยาการเทรด",
+      "en": "The trading psychology library"
+    },
     "lede": {
       "th": "สร้างภูมิคุ้มกันทางใจก่อนลงสนามจริง — รวมบทวิเคราะห์พฤติกรรมศาสตร์ บันทึกข้อผิดพลาด และปรัชญา Stoic ที่นำไปใช้ได้ทันที",
       "en": "Build a mental immune system before you trade live — behavioural analysis, recorded mistakes, and Stoic practice you can apply immediately."
     },
-    "search": { "th": "ค้นหาบทความ เช่น Overtrading, Cut Loss, วินัย…", "en": "Search articles: overtrading, cut loss, discipline…" },
-    "popular": { "th": "ยอดนิยม", "en": "Popular" },
-    "tags": ["Overtrading", "Stop Loss", "Stoic Trading"]
+    "search": {
+      "th": "ค้นหาบทความ เช่น Overtrading, Cut Loss, วินัย…",
+      "en": "Search articles: overtrading, cut loss, discipline…"
+    },
+    "popular": {
+      "th": "ยอดนิยม",
+      "en": "Popular"
+    },
+    "tags": [
+      "Overtrading",
+      "Stop Loss",
+      "Stoic Trading"
+    ]
   },
-  "tracks_title": { "th": "เส้นทางการอ่านตามเป้าหมาย", "en": "Learning tracks" },
+  "tracks_title": {
+    "th": "เส้นทางการอ่านตามเป้าหมาย",
+    "en": "Learning tracks"
+  },
   "tracks": [
     {
-      "title": { "th": "ปฐมพยาบาลจิตใจหลังขาดทุน", "en": "First aid after a loss" },
-      "meta": { "th": "4 บทความ · 25 นาที", "en": "4 articles · 25 min" },
+      "title": {
+        "th": "ปฐมพยาบาลจิตใจหลังขาดทุน",
+        "en": "First aid after a loss"
+      },
+      "meta": {
+        "th": "4 บทความ · 25 นาที",
+        "en": "4 articles · 25 min"
+      },
       "body": {
         "th": "สำหรับคนที่กำลังดิ่ง หรือกำลังคิดจะเอาคืน — อ่านตามลำดับนี้ก่อนกลับเข้าตลาด",
         "en": "For the day after a heavy loss, or the hour before you try to win it back."
-      }
+      },
+      "tag": "cases"
     },
     {
-      "title": { "th": "สร้างวินัยแบบ Stoic", "en": "Stoic discipline" },
-      "meta": { "th": "5 บทความ · 40 นาที", "en": "5 articles · 40 min" },
+      "title": {
+        "th": "สร้างวินัยแบบ Stoic",
+        "en": "Stoic discipline"
+      },
+      "meta": {
+        "th": "5 บทความ · 40 นาที",
+        "en": "5 articles · 40 min"
+      },
       "body": {
         "th": "สร้างระบบที่ยึดมั่นในแผน ไม่หวั่นไหวกับความผันผวนของราคาและอารมณ์",
         "en": "Building a system that holds the plan steady while price and mood move."
-      }
+      },
+      "tag": "stoic"
     },
     {
-      "title": { "th": "บริหารความเสี่ยงเชิงพฤติกรรม", "en": "Behavioural risk management" },
-      "meta": { "th": "4 บทความ · 30 นาที", "en": "4 articles · 30 min" },
+      "title": {
+        "th": "บริหารความเสี่ยงเชิงพฤติกรรม",
+        "en": "Behavioural risk management"
+      },
+      "meta": {
+        "th": "4 บทความ · 30 นาที",
+        "en": "4 articles · 30 min"
+      },
       "body": {
         "th": "เจาะลึก Position Sizing และ Expectancy ในมุมที่เกี่ยวกับความกลัวและความโลภ",
         "en": "Position sizing and expectancy, seen through fear and greed rather than formulas."
-      }
+      },
+      "tag": "psychology"
     }
   ],
   "breather": {
-    "title": { "th": "อ่านมาถึงตรงนี้ วันนี้คุณเปิดดูกราฟไปแล้วกี่ชั่วโมง", "en": "How many hours have you spent staring at charts today?" },
+    "title": {
+      "th": "อ่านมาถึงตรงนี้ วันนี้คุณเปิดดูกราฟไปแล้วกี่ชั่วโมง",
+      "en": "How many hours have you spent staring at charts today?"
+    },
     "body": {
       "th": "ถ้าสายตาเริ่มล้าและใจเริ่มกระสับกระส่าย ลองพักหน้าจอ 10 วินาที แล้วค่อยอ่านต่อ",
       "en": "If your eyes are tired and your mind is pacing, take ten seconds off the screen before reading on."
     },
-    "cta": { "th": "พักสายตา 10 วินาที", "en": "Take ten seconds" }
+    "cta": {
+      "th": "พักสายตา 10 วินาที",
+      "en": "Take ten seconds"
+    }
   },
   "newsletter": {
-    "title": { "th": "รับบทเรียนจิตวิทยาการเทรดสัปดาห์ละ 1 ฉบับ", "en": "One lesson in trading psychology, every week" },
+    "title": {
+      "th": "รับบทเรียนจิตวิทยาการเทรดสัปดาห์ละ 1 ฉบับ",
+      "en": "One lesson in trading psychology, every week"
+    },
     "body": {
       "th": "ทุกเช้าวันจันทร์ เราส่งสรุปแนวคิดที่กลั่นจากข้อผิดพลาดจริงของเทรดเดอร์ เพื่อให้คุณเริ่มสัปดาห์ด้วยความนิ่ง",
       "en": "Every Monday morning: one idea distilled from real trading mistakes, so the week starts calm."

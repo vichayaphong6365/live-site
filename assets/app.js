@@ -234,8 +234,25 @@
 
   for (var c = 0; c < chips.length; c++) {
     chips[c].addEventListener("click", function () {
-      applyFilter(this.dataset.filter || "");
+      var value = this.dataset.filter || "";
+      applyFilter(value);
+      if (window.history && history.replaceState) {
+        var q = value ? "?tag=" + encodeURIComponent(value) : location.pathname;
+        history.replaceState(null, "", q);
+      }
     });
+  }
+
+  /* deep link: /articles/?tag=stoic */
+  var preset = "";
+  try { preset = new URLSearchParams(location.search).get("tag") || ""; } catch (e) { preset = ""; }
+  if (preset) {
+    applyFilter(preset);
+    var grid = document.querySelector("[data-grid]");
+    if (grid) {
+      grid.setAttribute("tabindex", "-1");
+      grid.scrollIntoView({ block: "start" });
+    }
   }
 
   /* ---------------- copy link ---------------- */

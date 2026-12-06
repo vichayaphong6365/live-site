@@ -12,40 +12,67 @@
     "en": "A five-part, fifteen-chapter field manual that turns trading psychology into a procedure before the click."
   },
   "bullets": [
-    { "th": "E-Book 5 ภาค 15 บท จัดหน้าพรีเมียม", "en": "Five parts, fifteen chapters, properly typeset" },
-    { "th": "ของแถม 3 รายการ มูลค่ารวม ฿1,590", "en": "Three bonuses worth ฿1,590" },
-    { "th": "เข้าถึงไฟล์ได้ทันทีหลังชำระเงิน", "en": "Instant access after payment" }
+    {
+      "th": "E-Book 5 ภาค 15 บท จัดหน้าพรีเมียม",
+      "en": "Five parts, fifteen chapters, properly typeset"
+    },
+    {
+      "th": "ของแถม 3 รายการ มูลค่ารวม ฿1,590",
+      "en": "Three bonuses worth ฿1,590"
+    },
+    {
+      "th": "เข้าถึงไฟล์ได้ทันทีหลังชำระเงิน",
+      "en": "Instant access after payment"
+    }
   ],
-  "cta": { "th": "สั่งซื้อคู่มือ ฿490", "en": "Buy the manual — ฿490" },
-  "cta2": { "th": "อ่านตัวอย่างบทที่ 1 ฟรี", "en": "Read chapter one free" },
+  "cta": {
+    "th": "สั่งซื้อคู่มือ ฿490",
+    "en": "Buy the manual — ฿490"
+  },
+  "cta2": {
+    "th": "ดูสารบัญ 5 ภาค 15 บท",
+    "en": "See the 5 parts"
+  },
   "problem_title": {
     "th": "คุณไม่ได้ขาดความรู้เทคนิคอล คุณแค่แพ้สงครามประสาทในหัวตัวเอง",
     "en": "You are not short on technical knowledge. You are losing a war inside your own head."
   },
   "problem_cards": [
     {
-      "title": { "th": "Overconfidence", "en": "Overconfidence" },
+      "title": {
+        "th": "Overconfidence",
+        "en": "Overconfidence"
+      },
       "body": {
         "th": "ชนะติดกัน 4 ไม้ รู้สึกว่าอ่านตลาดขาด จึงเพิ่ม Lot จนไม้ที่ 5 ลบกำไรทั้งสัปดาห์หายใน 5 นาที",
         "en": "Four wins in a row convince you the market is readable, so size doubles — and the fifth trade erases the week in five minutes."
       }
     },
     {
-      "title": { "th": "Profit Paralyze", "en": "Profit paralysis" },
+      "title": {
+        "th": "Profit Paralyze",
+        "en": "Profit paralysis"
+      },
       "body": {
         "th": "ทนเห็นพอร์ตบวกไม่ได้ รีบขายหมู แต่พอติดลบกลับถือข้ามคืนด้วยความหวัง",
         "en": "You cannot sit with an open profit and close it early — then hold a loss overnight, hoping."
       }
     },
     {
-      "title": { "th": "Revenge Fury", "en": "Revenge fury" },
+      "title": {
+        "th": "Revenge Fury",
+        "en": "Revenge fury"
+      },
       "body": {
         "th": "โมโหที่โดนลากชน Stop Loss แล้วกดสวนด้วยอารมณ์จนลืมแผนที่วางไว้",
         "en": "Stopped out, then the price reverses — so you re-enter on anger and forget the plan entirely."
       }
     },
     {
-      "title": { "th": "Analysis Paralysis", "en": "Analysis paralysis" },
+      "title": {
+        "th": "Analysis Paralysis",
+        "en": "Analysis paralysis"
+      },
       "body": {
         "th": "ดูกราฟจนตาลาย ลังเลไม่กล้าเข้าตามระบบ จนตลาดวิ่งไปไกลแล้วกระโดดตามด้วย FOMO",
         "en": "Endless chart study, no decision — until the move is gone and you chase it with FOMO."
@@ -59,8 +86,14 @@
   "parts": [
     {
       "num": "I",
-      "title": { "th": "กลไกประสาทวิทยาของการตัดสินใจ", "en": "The neuroscience of the decision" },
-      "chapters": { "th": "บทที่ 1–3", "en": "Chapters 1–3" },
+      "title": {
+        "th": "กลไกประสาทวิทยาของการตัดสินใจ",
+        "en": "The neuroscience of the decision"
+      },
+      "chapters": {
+        "th": "บทที่ 1–3",
+        "en": "Chapters 1–3"
+      },
       "body": {
         "th": "ทำความเข้าใจสารเคมีในสมองเมื่อเผชิญหน้ากับความเสี่ยง และทำไมความมั่นใจจึงหลอกเราได้ง่ายกว่าที่คิด",
         "en": "What happens chemically when you face risk, and why confidence is easier to fake than to earn."
@@ -72,8 +105,14 @@
     },
     {
       "num": "II",
-      "title": { "th": "กำแพง 10 วินาที", "en": "The ten-second barrier" },
-      "chapters": { "th": "บทที่ 4–6", "en": "Chapters 4–6" },
+      "title": {
+        "th": "กำแพง 10 วินาที",
+        "en": "The ten-second barrier"
+      },
+      "chapters": {
+        "th": "บทที่ 4–6",
+        "en": "Chapters 4–6"
+      },
       "body": {
         "th": "ขั้นตอนการฝึกหายใจ การตั้งคำถามสามระดับ และการสร้างจังหวะหยุดก่อนกด Order ที่ทำได้จริงใน 10 วินาที",
         "en": "Breathing, three levels of questions, and a pause you can actually execute in ten seconds."
@@ -85,8 +124,14 @@
     },
     {
       "num": "III",
-      "title": { "th": "ศิลปะการยอมรับความสูญเสียแบบ Stoic", "en": "Stoic acceptance of loss" },
-      "chapters": { "th": "บทที่ 7–9", "en": "Chapters 7–9" },
+      "title": {
+        "th": "ศิลปะการยอมรับความสูญเสียแบบ Stoic",
+        "en": "Stoic acceptance of loss"
+      },
+      "chapters": {
+        "th": "บทที่ 7–9",
+        "en": "Chapters 7–9"
+      },
       "body": {
         "th": "ปรับมุมมองต่อ Stop Loss และคำนวณ Position Sizing จากความสามารถในการยอมรับจริง ไม่ใช่จากความอยากได้",
         "en": "Reframing the stop loss, and sizing from what you can genuinely accept rather than what you want."
@@ -98,8 +143,14 @@
     },
     {
       "num": "IV",
-      "title": { "th": "แผนกู้ชีพพอร์ต (Anti-Revenge)", "en": "The anti-revenge protocol" },
-      "chapters": { "th": "บทที่ 10–12", "en": "Chapters 10–12" },
+      "title": {
+        "th": "แผนกู้ชีพพอร์ต (Anti-Revenge)",
+        "en": "The anti-revenge protocol"
+      },
+      "chapters": {
+        "th": "บทที่ 10–12",
+        "en": "Chapters 10–12"
+      },
       "body": {
         "th": "กฎการปิดจอ 24 ชั่วโมงหลังวันแย่ ๆ และขั้นตอนรีเซ็ตจิตใจก่อนกลับเข้าตลาด",
         "en": "The 24-hour screen rule after a bad day, and the reset ritual before you return."
@@ -111,8 +162,14 @@
     },
     {
       "num": "V",
-      "title": { "th": "การสร้างระบบนิเวศแห่งความนิ่ง", "en": "Building an ecosystem of calm" },
-      "chapters": { "th": "บทที่ 13–15", "en": "Chapters 13–15" },
+      "title": {
+        "th": "การสร้างระบบนิเวศแห่งความนิ่ง",
+        "en": "Building an ecosystem of calm"
+      },
+      "chapters": {
+        "th": "บทที่ 13–15",
+        "en": "Chapters 13–15"
+      },
       "body": {
         "th": "ออกแบบโต๊ะทำงาน บันทึกการเทรดที่เก็บอารมณ์ด้วย และรักษาพลังสมาธิในระยะยาว",
         "en": "Desk design, a journal that records emotion as well as P&L, and protecting attention over months."
@@ -129,7 +186,10 @@
   },
   "bonuses": [
     {
-      "title": { "th": "Pre-Click Decision Checklist", "en": "Pre-Click Decision Checklist" },
+      "title": {
+        "th": "Pre-Click Decision Checklist",
+        "en": "Pre-Click Decision Checklist"
+      },
       "value": "฿490",
       "body": {
         "th": "เช็กลิสต์Printable Card สำหรับพิมพ์เคลือบวางข้างจอ ทวนสติ 10 วินาทีก่อนกดส่งคำสั่ง",
@@ -137,7 +197,10 @@
       }
     },
     {
-      "title": { "th": "Notion Trade Psychology Journal", "en": "Notion Trade Psychology Journal" },
+      "title": {
+        "th": "Notion Trade Psychology Journal",
+        "en": "Notion Trade Psychology Journal"
+      },
       "value": "฿690",
       "body": {
         "th": "เทมเพลตบันทึกการเทรดที่เก็บอารมณ์ สภาวะจิตใจ และข้อผิดพลาดซ้ำซาก ไม่ใช่แค่ P&L",
@@ -145,7 +208,10 @@
       }
     },
     {
-      "title": { "th": "Stoic Trader Wallpapers 4K", "en": "Stoic Trader 4K Wallpapers" },
+      "title": {
+        "th": "Stoic Trader Wallpapers 4K",
+        "en": "Stoic Trader 4K Wallpapers"
+      },
       "value": "฿410",
       "body": {
         "th": "ชุดภาพหน้าจอคอมพิวเตอร์และมือถือ 10 ดีไซน์ เตือนสติทุกครั้งที่เปิดจอ",
@@ -158,9 +224,18 @@
     "en": "Spend less on your discipline than one bad trade costs"
   },
   "includes": [
-    { "th": "E-Book ฉบับเต็ม 5 ภาค 15 บท (PDF จัดหน้าพรีเมียม)", "en": "The full e-book: five parts, fifteen chapters (typeset PDF)" },
-    { "th": "ของแถม 3 รายการ: Checklist, Notion Template, 4K Wallpapers", "en": "All three bonuses: checklist, Notion template, 4K wallpapers" },
-    { "th": "การันตีความพึงพอใจ 30 วัน — ไม่พอใจคืนเงินเต็มจำนวน", "en": "30-day satisfaction guarantee — full refund if it does not help" }
+    {
+      "th": "E-Book ฉบับเต็ม 5 ภาค 15 บท (PDF จัดหน้าพรีเมียม)",
+      "en": "The full e-book: five parts, fifteen chapters (typeset PDF)"
+    },
+    {
+      "th": "ของแถม 3 รายการ: Checklist, Notion Template, 4K Wallpapers",
+      "en": "All three bonuses: checklist, Notion template, 4K wallpapers"
+    },
+    {
+      "th": "การันตีความพึงพอใจ 30 วัน — ไม่พอใจคืนเงินเต็มจำนวน",
+      "en": "30-day satisfaction guarantee — full refund if it does not help"
+    }
   ],
   "guarantee": {
     "th": "หากนำไปปฏิบัติตามแล้วยังรู้สึกว่าคุมอารมณ์การเทรดไม่ได้ แจ้งได้ภายใน 30 วัน เราคืนเงินเต็มจำนวน",
@@ -168,28 +243,40 @@
   },
   "faqs": [
     {
-      "q": { "th": "เหมาะกับตลาดไหน", "en": "Which markets does it cover?" },
+      "q": {
+        "th": "เหมาะกับตลาดไหน",
+        "en": "Which markets does it cover?"
+      },
       "a": {
         "th": "ใช้ได้กับ Forex, Crypto, หุ้นไทย หุ้นต่างประเทศ และ TFEX เพราะเนื้อหาอยู่ที่จิตวิทยาและวินัย ไม่ใช่เทคนิคเฉพาะตลาด",
         "en": "It applies to forex, crypto, Thai and international equities, and futures — the material is about psychology and discipline, not a specific market's technique."
       }
     },
     {
-      "q": { "th": "ได้รับไฟล์อย่างไร", "en": "How do I get the files?" },
+      "q": {
+        "th": "ได้รับไฟล์อย่างไร",
+        "en": "How do I get the files?"
+      },
       "a": {
         "th": "หลังชำระเงิน ระบบจะส่งลิงก์ดาวน์โหลดและรหัสเข้าถึง Notion ทางอีเมลภายใน 2–5 นาที",
         "en": "After payment you receive the download link and the Notion access code by email within two to five minutes."
       }
     },
     {
-      "q": { "th": "มีกลุ่มซิกแนลหรือชวนลงทุนไหม", "en": "Do you run a signals group?" },
+      "q": {
+        "th": "มีกลุ่มซิกแนลหรือชวนลงทุนไหม",
+        "en": "Do you run a signals group?"
+      },
       "a": {
         "th": "ไม่มี CalmBeforeClick ให้ความรู้ด้านจิตวิทยาและวินัยเท่านั้น ไม่มีการระดมทุนหรือใบ้จุดเข้าเทรด",
         "en": "No. CalmBeforeClick is education on psychology and discipline — no signals, no fund, no calls."
       }
     },
     {
-      "q": { "th": "ขอใบเสร็จหรือเอกสารหัก ณ ที่จ่ายได้ไหม", "en": "Can I get an invoice or withholding certificate?" },
+      "q": {
+        "th": "ขอใบเสร็จหรือเอกสารหัก ณ ที่จ่ายได้ไหม",
+        "en": "Can I get an invoice or withholding certificate?"
+      },
       "a": {
         "th": "ได้ ระบุชื่อ ที่อยู่ และเลขผู้เสียภาษีในแบบฟอร์มติดต่อ แล้วเราจะออกเอกสารให้",
         "en": "Yes — send your name, address and tax ID through the contact form and we will issue it."
@@ -202,19 +289,43 @@
   },
   "compare": {
     "a": {
-      "title": { "th": "เทรดแบบเดิมตามอารมณ์", "en": "Trading on emotion" },
+      "title": {
+        "th": "เทรดแบบเดิมตามอารมณ์",
+        "en": "Trading on emotion"
+      },
       "items": [
-        { "th": "กดไม้เพราะความเบื่อ กลัว หรืออยากเอาคืน", "en": "Clicking out of boredom, fear or revenge" },
-        { "th": "ขนาดไม้เปลี่ยนตามความมั่นใจในวันนั้น", "en": "Position size set by today's mood" },
-        { "th": "จ่ายค่าบทเรียนให้ตลาดซ้ำ ๆ", "en": "Paying tuition to the market, repeatedly" }
+        {
+          "th": "กดไม้เพราะความเบื่อ กลัว หรืออยากเอาคืน",
+          "en": "Clicking out of boredom, fear or revenge"
+        },
+        {
+          "th": "ขนาดไม้เปลี่ยนตามความมั่นใจในวันนั้น",
+          "en": "Position size set by today's mood"
+        },
+        {
+          "th": "จ่ายค่าบทเรียนให้ตลาดซ้ำ ๆ",
+          "en": "Paying tuition to the market, repeatedly"
+        }
       ]
     },
     "b": {
-      "title": { "th": "เทรดด้วยระบบและสติ", "en": "Trading with a system and a pause" },
+      "title": {
+        "th": "เทรดด้วยระบบและสติ",
+        "en": "Trading with a system and a pause"
+      },
       "items": [
-        { "th": "มีเช็กลิสต์ก่อนกดทุกครั้ง", "en": "A checklist before every click" },
-        { "th": "ขนาดไม้คำนวณจากความเสี่ยงที่ยอมรับได้", "en": "Size calculated from acceptable risk" },
-        { "th": "บันทึกอารมณ์เพื่อหาจุดบอดของตัวเอง", "en": "Emotion logged so blind spots surface" }
+        {
+          "th": "มีเช็กลิสต์ก่อนกดทุกครั้ง",
+          "en": "A checklist before every click"
+        },
+        {
+          "th": "ขนาดไม้คำนวณจากความเสี่ยงที่ยอมรับได้",
+          "en": "Size calculated from acceptable risk"
+        },
+        {
+          "th": "บันทึกอารมณ์เพื่อหาจุดบอดของตัวเอง",
+          "en": "Emotion logged so blind spots surface"
+        }
       ]
     }
   }

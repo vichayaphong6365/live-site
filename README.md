@@ -73,6 +73,15 @@ python tools\import_logo.py
 
 แก้โลโก้: วางไฟล์ชุดใหม่ทับใน `assets\brand\` แล้วรัน `import_logo.py` อีกครั้ง
 
+## OG image (รูปตอนแชร์ลิงก์)
+
+การ์ด 1200×630 สำหรับหน้า `/products/`, `/about/`, `/contact/` (ไทย+อังกฤษ) ทำจาก
+`tools\og\card.html` — เปิดไฟล์นี้ในเบราว์เซอร์ (ต้องรัน `python serve.py` ไว้เพราะดึงรูปผ่าน
+`http://127.0.0.1:8080`) แล้วแคปเจอร์เฉพาะ 1200×630 เก็บเป็น `assets\img\og-<หน้า>-<lang>.jpg`
+
+หน้าบทความใช้ `<slug>-og.jpg` ที่ `make_variants.py` สร้างให้อยู่แล้ว และหน้า `/articles/`
+ยืม og ของบทความเด่น
+
 ## รูปสินค้า (mockup)
 
 ภาพปกคู่มือมาจากไฟล์ที่ได้มา (`content\product-upload-0.jpg`) แล้วประมวลผลด้วย
