@@ -1911,6 +1911,96 @@ def render_legal(lang: str, name: str, site: dict) -> str:
                       other_url=rel(url, page_url(OTHER[lang], name)), active="")
 
 
+def render_404(site: dict) -> str:
+    """Branded not-found page. GitHub Pages serves this for every unknown path."""
+    base = site["base_url"].rstrip("/")
+    year = date.today().year
+    css = inlined_css("")
+    t = UI["th"]
+    return """<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้านี้ — %(name)s</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#fdfbf7">
+<link rel="icon" href="%(base)s/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="%(base)s/assets/brand/favicon.svg">
+<script>try{var t=localStorage.getItem("bl-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>%(css)s</style>
+<style>
+body.nf-page{min-height:100vh;display:flex;flex-direction:column}
+body.nf-page main{flex:1 0 auto;display:flex;align-items:center}
+.nf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.nf-bar .brand{order:1}
+.nf-bar .actions{order:2;margin-left:auto}
+.nf{max-width:660px;margin:0 auto;padding:clamp(52px,9vw,104px) 0 clamp(60px,10vw,120px);text-align:center}
+.nf-code{margin:0 0 10px;font-family:var(--serif);font-weight:700;font-size:1rem;letter-spacing:.24em;color:var(--accent)}
+.nf h1{margin:0 0 .4em;font-size:clamp(1.85rem,4.6vw,2.8rem)}
+.nf .lede{margin:0 auto 28px;max-width:44ch}
+.nf .hero-actions{justify-content:center;flex-wrap:wrap}
+.nf-hint{margin:26px 0 0;font-size:.86rem;color:var(--muted)}
+.nf-hint a{color:var(--accent-ink)}
+</style>
+</head>
+<body class="nf-page">
+<header class="topbar">
+  <div class="wrap nf-bar">
+    <a class="brand" href="%(base)s/" aria-label="%(name)s">
+      <img class="logo logo-day" src="%(base)s/assets/brand/logo-day.svg" alt="%(name)s" width="880" height="160">
+      <img class="logo logo-dark" src="%(base)s/assets/brand/logo-dark.svg" alt="%(name)s" width="880" height="160">
+    </a>
+    <div class="actions">
+      <a class="pill" href="%(base)s/en/" hreflang="en" lang="en" data-en-href="%(base)s/" data-en="TH">EN</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="nf">
+    <p class="nf-code">404</p>
+    <h1 data-en="Page not found">ไม่พบหน้านี้</h1>
+    <p class="lede" data-en="This link may be old, moved, or mistyped. Start again from one of these pages.">ลิงก์นี้อาจเก่า ถูกย้าย หรือพิมพ์ผิด — กลับไปเริ่มจากหน้าที่มีอยู่จริงได้เลย</p>
+    <div class="hero-actions">
+      <a class="btn" href="%(base)s/" data-en-href="%(base)s/en/" data-en="Home">หน้าแรก</a>
+      <a class="btn ghost" href="%(base)s/articles/" data-en-href="%(base)s/en/articles/" data-en="Articles">อ่านบทความ</a>
+      <a class="btn ghost" href="%(base)s/products/" data-en-href="%(base)s/en/products/" data-en="The manual">ดูคู่มือ ฿490</a>
+    </div>
+    <p class="nf-hint" data-en="Looking for something specific? <a href=&quot;%(base)s/en/contact/&quot;>Tell us</a> and we will point you to it.">หาสิ่งที่ต้องการไม่เจอ? <a href="%(base)s/contact/">บอกเราได้</a> แล้วเราชี้ทางให้</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-bottom">
+    <div class="footer-legal-row">
+      <p>© %(year)s %(name)s</p>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="%(base)s/privacy/" data-en-href="%(base)s/en/privacy/" data-en="Privacy policy">นโยบายความเป็นส่วนตัว</a>
+        <a href="%(base)s/terms/" data-en-href="%(base)s/en/terms/" data-en="Terms of service">ข้อกำหนดการใช้บริการ</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  if (location.pathname.indexOf("/en/") === -1) return;
+  document.documentElement.lang = "en";
+  document.title = "Page not found — %(name)s";
+  var nodes = document.querySelectorAll("[data-en]");
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    el.innerHTML = el.getAttribute("data-en");
+  }
+  var links = document.querySelectorAll("[data-en-href]");
+  for (var j = 0; j < links.length; j++) {
+    links[j].setAttribute("href", links[j].getAttribute("data-en-href"));
+  }
+})();
+</script>
+</body>
+</html>
+""" % {"base": base, "name": esc(site["name"]), "css": css, "year": year}
+
+
 def render_sample(lang: str, site: dict) -> str:
     data = load_page("sample")
     product = load_page("products")
@@ -2201,6 +2291,7 @@ def build(quiet: bool = False) -> int:
         pages["en/post/%s/index.html" % post["slug"]] = render_post(post, "en", posts, by_slug, site)
 
     pages["sitemap.xml"] = render_sitemap(posts, site)
+    pages["404.html"] = render_404(site)
     pages["feed.xml"] = render_feed("th", posts, site)
     pages["en/feed.xml"] = render_feed("en", posts, site)
     pages["robots.txt"] = render_robots(site)
