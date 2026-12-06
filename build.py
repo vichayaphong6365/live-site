@@ -1075,11 +1075,6 @@ def render_home(lang: str, posts: list, site: dict) -> str:
     <a class="btn" href="#tools">%(cta1)s</a>
     <a class="btn ghost" href="%(products)s">%(cta2)s</a>
   </div>
-  <ul class="hero-stats">
-    <li><strong>5</strong><span>%(stat_parts)s</span></li>
-    <li><strong>15</strong><span>%(stat_chapters)s</span></li>
-    <li><strong>฿490</strong><span>%(stat_price)s</span></li>
-  </ul>
   </div>
   %(art)s
 </section>
