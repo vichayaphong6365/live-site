@@ -1,0 +1,70 @@
+{
+  "slug": "overtrading-signs-and-fix",
+  "seo": {
+    "th": {
+      "title": "Overtrading: ทำไมยิ่งเทรดเยอะยิ่งขาดทุน",
+      "description": "Overtrading คืออะไร เช็กสัญญาณเตือนของคนเสพติดการเข้าออเดอร์ ดูตัวเลขค่าคอมมิชชันที่กัดกินกำไร พร้อมตารางกิจวัตรลดจำนวนไม้อย่างมีระบบ"
+    },
+    "en": {
+      "title": "Overtrading: Why Trading More Loses More",
+      "description": "Overtrading signs, the commission math, a daily trade cap, and a routine that cuts trade count without cutting opportunity."
+    }
+  },
+  "th": {
+    "title": "Overtrading: ทำไมยิ่งเทรดเยอะยิ่งขาดทุน",
+    "excerpt": "การเทรดบ่อยขึ้นไม่ได้แปลว่าจะทำเงินได้มากขึ้น แต่หมายถึงการจ่ายค่าธรรมเนียมถี่ขึ้นในจังหวะที่กราฟไม่มีความได้เปรียบ มาดูคณิตศาสตร์ค่าคอมมิชชันและกิจวัตรลดจำนวนไม้อย่างมีระบบ",
+    "faq": [
+      {
+        "q": "เทรดวันละกี่ไม้ถือว่าโอเวอร์",
+        "a": "ไม่มีตัวเลขตายตัวว่าวันละกี่ไม้จึงเรียกว่าโอเวอร์ เพราะขึ้นอยู่กับกรอบเวลาและกลยุทธ์ของแต่ละคน แต่ในเชิงพฤติกรรม ทันทีที่คุณกดเข้าออเดอร์นอกเงื่อนไขแผนการเทรด หรือเทรดเพิ่มเพียงเพราะความเบื่อและความอยากเอาคืน แม้เพียงไม้เดียวก็นับว่าเป็นการเทรดเกินจำเป็นแล้ว"
+      },
+      {
+        "q": "ค่าคอมกินกำไรจริงไหม",
+        "a": "จริงอย่างมาก โดยเฉพาะในกลุ่มที่เทรดสั้นและเข้าออกถี่ เพราะค่าคอมมิชชันและค่าสเปรดถูกหักทุกครั้งที่เปิดและปิดสถานะไม่ว่าไม้นั้นจะได้กำไรหรือขาดทุน เมื่อรวมกันหลายสิบหรือหลายร้อยไม้ ต้นทุนแฝงเหล่านี้สามารถเปลี่ยนระบบที่ควรจะมีกำไรให้กลายเป็นขาดทุนสุทธิได้ทันที"
+      },
+      {
+        "q": "ลดจำนวนไม้แล้วรู้สึกพลาดโอกาส ทำไง",
+        "a": "ความรู้สึกพลาดโอกาสเกิดจากการเข้าใจผิดว่าเงินได้มาจากการกดปุ่มบ่อย ๆ ให้เปลี่ยนวิธีวัดผลงานจากการนับจำนวนไม้ที่เข้า มาเป็นการนับจำนวนวันที่ทำตามกติกาครบถ้วน และจดบันทึกจังหวะที่คุณอดทนไม่เข้าในจุดที่คลุมเครือไว้เป็นหลักฐานความสำเร็จ"
+      }
+    ]
+  },
+  "en": {
+    "title": "Overtrading: Why Trading More Loses More",
+    "excerpt": "Clicking more often does not multiply your edge—it multiplies transaction costs on low-quality setups. Examine the commission math and build a daily routine that cuts trade count without cutting opportunity.",
+    "faq": [
+      {
+        "q": "How many trades per day counts as overtrading?",
+        "a": "There is no universal daily trade number because valid frequency depends on your strategy and timeframe. Behaviorally, overtrading begins the exact moment you take a setup outside your written rules or click out of boredom, urgency, or frustration."
+      },
+      {
+        "q": "Do commissions and spreads really eat into trading profits?",
+        "a": "Yes, significantly—especially for active intraday traders. Commissions and spreads are deducted on every round-trip trade regardless of whether you win or lose, meaning high trade volume can quietly turn a slightly positive gross strategy into a net loser."
+      },
+      {
+        "q": "How do you handle feeling like you are missing opportunities when trading less?",
+        "a": "That discomfort comes from equating screen activity with productivity. Shift your daily scorecard from counting trades taken to counting rules kept, and log every low-quality setup you successfully passed on as capital preserved."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "risk"
+  ],
+  "image": {
+    "src": "overtrading-signs-and-fix",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบแนวคิด ยิ่งเทรดมากไม่ได้แปลว่ากำไรมากขึ้น (ภาพวาดประกอบ ไม่ใช่ข้อมูลจริง)",
+      "en": "Illustration that more trades do not mean more profit (illustrative, not real data)"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

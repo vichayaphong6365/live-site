@@ -1,0 +1,70 @@
+{
+  "slug": "revenge-trading-stop-the-cycle",
+  "seo": {
+    "th": {
+      "title": "Revenge Trading: วิธีหยุดวงจรเทรดแก้มือ",
+      "description": "Revenge Trading คืออะไร สังเกตอาการเริ่มต้นอย่างไรเมื่อขาดทุนติดกัน และวิธีติดตั้งกฎหยุดเทรดอัตโนมัติไม่ให้พอร์ตพังยับภายในคืนเดียว"
+    },
+    "en": {
+      "title": "Revenge Trading: How to Break the Cycle",
+      "description": "Revenge trading anatomy, the early warning signs, and a stop-trading circuit breaker that protects your account from one bad night."
+    }
+  },
+  "th": {
+    "title": "Revenge Trading: วิธีหยุดวงจรเทรดแก้มือ",
+    "excerpt": "ความเสียหายหนักที่สุดในพอร์ตมักไม่ได้เกิดจากไม้แรกที่ขาดทุน แต่เกิดจากไม้ที่สองและสามที่คุณกดเพื่อเอาคืน มาดูกลไกและการติดตั้ง Circuit Breaker หยุดวงจรเทรดแก้มือ",
+    "faq": [
+      {
+        "q": "อาการเริ่มต้นของ revenge trading",
+        "a": "อาการเริ่มต้นมักแสดงออกทางร่างกายก่อนความคิด เช่น ใบหน้าและลำคอร้อนวูบวาบ มือกำเมาส์แน่น กัดฟัน และมีความรู้สึกเร่งรีบอยากเปิดกราฟหาจังหวะเข้าใหม่ภายในไม่กี่วินาทีหลังโดนตัดขาดทุน โดยไม่ได้ทบทวนว่าแผนเดิมผิดพลาดตรงไหน"
+      },
+      {
+        "q": "ขาดทุนติดกันกี่ไม้ควรหยุด",
+        "a": "ในทางปฏิบัติควรตั้งกฎหยุดพักชั่วคราวทันทีเมื่อขาดทุนติดต่อกัน 2 ไม้ในรอบวันเดียวกัน และหยุดเทรดทั้งวันทันทีเมื่อขาดทุนสะสมครบ 3 ไม้หรือครบเพดานความเสี่ยงสูงสุดรายวันที่กำหนดไว้ เพื่อป้องกันไม่ให้อารมณ์เข้ามาขยายขนาดความเสียหาย"
+      },
+      {
+        "q": "หยุดเทรดแล้วรู้สึกผิด แก้ยังไง",
+        "a": "ความรู้สึกผิดหลังหยุดเทรดเกิดจากการมองว่าตัวเองกำลังหนีปัญหาหรือเสียโอกาสทำเงินคืน ให้เปลี่ยนมุมมองใหม่ว่าการกดปิดหน้าจอตามกฎคือการทำหน้าที่ผู้จัดการความเสี่ยงที่สำเร็จสมบูรณ์ เพราะการรักษาเงินต้นที่เหลืออยู่ไว้ได้คือชัยชนะที่สำคัญที่สุดของวัน"
+      }
+    ]
+  },
+  "en": {
+    "title": "Revenge Trading: How to Break the Cycle",
+    "excerpt": "The worst account damage rarely comes from the first losing trade—it comes from the second and third trades fired off to win the money back. Learn the anatomy of revenge trading and install a hard circuit breaker.",
+    "faq": [
+      {
+        "q": "What are the earliest warning signs of revenge trading?",
+        "a": "The earliest clues show up in your body before your thoughts: sudden heat in your neck or face, a tight grip on the mouse, clenched teeth, and an urgent compulsion to click into a new setup seconds after taking a stop-out without reviewing your plan."
+      },
+      {
+        "q": "How many consecutive losses should trigger a stop-trading rule?",
+        "a": "A practical threshold is enforcing a mandatory screen break after two consecutive losses in a session, and shutting down trading for the entire day after three consecutive losses or reaching your daily risk cap. Stopping early keeps frustration from dictating lot sizes."
+      },
+      {
+        "q": "How do you deal with guilt after stopping trading for the day?",
+        "a": "Guilt comes from mistaking restraint for quitting or missing out on recovery. Reframe shutting down your platform as successfully completing your primary job as a risk manager, because preserving remaining capital is the highest-value win of the session."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "cases",
+    "psychology"
+  ],
+  "image": {
+    "src": "revenge-trading-stop-the-cycle",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบกฎ Circuit Breaker สามข้อ: ขาดสองไม้ติด จบที่ -2R และกลับเข้าด้วยขนาดครึ่งหนึ่ง (ภาพวาดประกอบ)",
+      "en": "Illustration of three circuit-breaker rules: two losses, -2R, return at half size"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
