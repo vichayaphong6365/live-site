@@ -1,0 +1,69 @@
+{
+  "slug": "4-emotions-that-wreck-accounts",
+  "seo": {
+    "th": {
+      "title": "จิตวิทยาการลงทุน: คุม 4 อารมณ์ก่อนพอร์ตพัง",
+      "description": "จิตวิทยาการลงทุนและการเทรดเริ่มจากการคุม 4 อารมณ์หลัก กลัว โลภ หวัง แค้น ดูสัญญาณทางร่างกายและวิธีตัดวงจรก่อนกดออเดอร์ใน 3 นาที"
+    },
+    "en": {
+      "title": "The 4 Emotions That Destroy Trading Accounts",
+      "description": "Fear, greed, hope and revenge, how each one shows up in your body, and a three-minute drill to break the loop before you click."
+    }
+  },
+  "th": {
+    "title": "จิตวิทยาการลงทุน: คุม 4 อารมณ์ก่อนพอร์ตพัง",
+    "excerpt": "กราฟไม่ได้มีอารมณ์ แต่คนกดปุ่มมีครบทั้งความกลัว ความโลภ ความหวัง และความแค้น มาดูสัญญาณทางร่างกายของแต่ละอารมณ์และวิธีตัดวงจรใน 3 นาทีก่อนพอร์ตพัง",
+    "faq": [
+      {
+        "q": "อารมณ์ไหนทำลายพอร์ตมากที่สุด",
+        "a": "ความแค้นหรือความอยากเอาคืนหลังขาดทุนมักสร้างความเสียหายรุนแรงและรวดเร็วที่สุด เพราะทำให้นักเทรดเพิ่มขนาดไม้โดยไม่สนใจจุดตัดขาดทุนและกดออเดอร์ต่อเนื่องแบบไร้แผน อย่างไรก็ตาม ทั้งความกลัว ความโลภ และความหวังต่างก็ทำงานเป็นวงจรที่ส่งต่อกันจนพอร์ตค่อย ๆ พังได้เช่นกัน"
+      },
+      {
+        "q": "ทำไมความกลัวแพ้แล้วยังเทรดต่อ",
+        "a": "เพราะสมองไม่ได้กลัวแค่การเสียเงิน แต่กลัวการยอมรับว่าตัวเองคิดผิดและการพลาดโอกาสทำกำไรไปพร้อมกัน เมื่อความกลัวตกรถหรือความอยากพิสูจน์ตัวเองมีน้ำหนักมากกว่าความกลัวขาดทุน เทรดเดอร์จึงยังฝืนกดออเดอร์ต่อไปทั้งที่สภาพจิตใจยังไม่พร้อม"
+      },
+      {
+        "q": "แยกอารมณ์ออกจากสัญญาณกราฟได้อย่างไร",
+        "a": "ให้เริ่มต้นจากการเช็กปฏิกิริยาทางร่างกายก่อนเสมอ เช่น อาการไหล่เกร็ง หายใจตื้น หรือความเร่งรีบอยากกดทันที จากนั้นนำเหตุผลที่จะเข้าเทรดมาเทียบกับเงื่อนไขที่เป็นลายลักษณ์อักษร หากเหตุผลนั้นไม่ได้เขียนไว้ในแผนล่วงหน้า แปลว่าคุณกำลังทำตามอารมณ์ไม่ใช่สัญญาณกราฟ"
+      }
+    ]
+  },
+  "en": {
+    "title": "The 4 Emotions That Destroy Trading Accounts",
+    "excerpt": "Charts feel nothing, yet the person clicking the mouse carries fear, greed, hope, and revenge into every session. Learn how each emotion shows up in your body and how to interrupt it in three minutes.",
+    "faq": [
+      {
+        "q": "Which emotion destroys trading accounts the fastest?",
+        "a": "Revenge trading after a painful loss typically causes the fastest account wipeouts because it pushes traders to double position sizes and ignore stop-losses in a single session. Even so, fear, greed, and hope work together as an interconnected cycle that steadily erodes capital over time."
+      },
+      {
+        "q": "Why do traders keep clicking even when they are afraid of losing?",
+        "a": "Fear of losing money often collides with the fear of missing out or the need to prove an analysis right. When urgency or pride overrides caution, traders continue forcing entries despite physical tension and unclear setups."
+      },
+      {
+        "q": "How can you separate emotions from genuine chart signals?",
+        "a": "Start by scanning your physical state—such as tight shoulders, shallow breathing, or an urge to rush—before looking at price action. Compare your entry reasons against written criteria prepared before the market opened; if a reason is not on your checklist, emotion is driving the trade."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ],
+  "image": {
+    "src": "4-emotions-that-wreck-accounts",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบ 4 อารมณ์ที่ทำลายพอร์ต: กลัว โลภ หวัง แค้น (ภาพวาดประกอบ)",
+      "en": "Illustration of the four emotions: fear, greed, hope and revenge"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

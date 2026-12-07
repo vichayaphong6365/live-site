@@ -1,0 +1,69 @@
+{
+  "slug": "fomo-trading-how-to-stop",
+  "seo": {
+    "th": {
+      "title": "FOMO ในการเทรด: วิธีหยุดไล่ราคาติดดอย",
+      "description": "FOMO ในการเทรดคืออะไร เกิดจากกลไกสมองส่วนไหน และจะหยุดนิสัยไล่ราคาตามแท่งเขียวได้อย่างไร ด้วยกฎรอราคาย้อนกลับที่ใช้ได้จริงหน้ากราฟ"
+    },
+    "en": {
+      "title": "How to Stop FOMO in Trading (Practical Steps)",
+      "description": "FOMO in trading explained: why you chase green candles, what it costs, and the waiting rules that stop the pattern for good."
+    }
+  },
+  "th": {
+    "title": "FOMO ในการเทรด: วิธีหยุดไล่ราคาติดดอย",
+    "excerpt": "อาการกลัวตกรถไม่ได้เกิดจากความโลภอย่างเดียว แต่เกิดจากกลไกการเปรียบเทียบทางสังคมและสมองส่วนเอาตัวรอด มาหยุดนิสัยไล่ราคาด้วยกฎรอราคาย้อนกลับและแบบฝึก 1 สัปดาห์",
+    "faq": [
+      {
+        "q": "FOMO ต่างจากความมั่นใจอย่างไร",
+        "a": "ความมั่นใจเกิดจากการเตรียมแผนล่วงหน้าและเห็นเงื่อนไขบนกราฟครบถ้วนโดยมีจุดตัดขาดทุนชัดเจน ส่วน FOMO เกิดจากความเร่งรีบทางอารมณ์เมื่อเห็นราคาวิ่งแรงไปแล้ว ทำให้คุณกระโดดเข้าโดยไม่มีแผนรองรับและวางจุดยอมแพ้ไม่ได้"
+      },
+      {
+        "q": "ไล่ราคาแล้วติดดอย แก้ยังไง",
+        "a": "หากคุณเผลอกดไล่ราคาไปแล้วและไม่มีจุดตัดขาดทุนที่สมเหตุสมผล ให้ประเมินความเสี่ยงตามโครงสร้างราคาล่าสุดทันที หากระยะตัดขาดทุนกว้างเกินเพดานความเสี่ยงที่รับได้ ให้กดปิดสถานะออกมาก่อนเพื่อรักษาวินัยและเงินทุน แทนที่จะทนถือรอด้วยความหวัง"
+      },
+      {
+        "q": "ตั้งกฎรอราคาย้อนกลับได้จริงไหม",
+        "a": "ทำได้จริงและเป็นวิธีที่นักเทรดมืออาชีพใช้คัดกรองจังหวะเข้าที่ได้เปรียบ โดยกำหนดเป็นตัวเลขชัดเจน เช่น รอให้ราคาย่อตัวกลับลงมาทดสอบแนวรับเดิมหรือระดับการย่อตัวตามสัดส่วนที่กำหนดก่อนจึงพิจารณาเข้า แม้บางครั้งราคาจะวิ่งเลยไปโดยไม่ย้อนกลับ แต่ในระยะยาวจะช่วยลดการติดดอยได้อย่างมาก"
+      }
+    ]
+  },
+  "en": {
+    "title": "How to Stop FOMO in Trading (Practical Steps)",
+    "excerpt": "Chasing green candles is driven by social comparison and ancient survival wiring, not simple greed. Break the habit with concrete pullback rules and a seven-day waiting drill.",
+    "faq": [
+      {
+        "q": "How is FOMO different from genuine trading confidence?",
+        "a": "Confidence comes from pre-planned criteria, defined invalidation levels, and calm execution. FOMO is an emotional rush triggered by fast price movement, pushing you to enter late without a clear stop-loss or risk-reward plan."
+      },
+      {
+        "q": "What should you do if you already chased a candle and got trapped?",
+        "a": "Measure your actual risk from current market structure immediately. If placing a valid stop-loss exceeds your maximum allowed risk per trade, close the position right away to protect capital rather than holding onto hope."
+      },
+      {
+        "q": "Can strict pullback rules really stop you from chasing price?",
+        "a": "Yes—defining exact numerical thresholds for pullbacks removes guesswork under pressure. While you will occasionally miss runaway moves that never retrace, waiting for structured pullbacks dramatically reduces late entries at market tops."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ],
+  "image": {
+    "src": "fomo-trading-how-to-stop",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบโซนไล่ราคา: ราคาวิ่งขึ้นเกินจุดเข้าเดิม (ภาพวาดประกอบ)",
+      "en": "Illustration of a chasing zone above the planned entry"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
