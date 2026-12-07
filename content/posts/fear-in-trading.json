@@ -1,0 +1,69 @@
+{
+  "slug": "fear-in-trading",
+  "seo": {
+    "th": {
+      "title": "กลัวการเทรด: แก้อาการมือสั่นก่อนกดออเดอร์",
+      "description": "กลัวการเทรดจนมือสั่นและลังเลไม่กล้าเข้าตามระบบเกิดจากอะไร ดูความสัมพันธ์ระหว่างขนาดไม้กับระดับความเครียด พร้อมวิธีคำนวณล็อตให้กดได้อย่างสงบ"
+    },
+    "en": {
+      "title": "Fear in Trading: How to Stop Hesitating",
+      "description": "Trading fear comes from position size, not volatility. Learn the body checklist and sizing rules that make entries calm."
+    }
+  },
+  "th": {
+    "title": "กลัวการเทรด: แก้อาการมือสั่นก่อนกดออเดอร์",
+    "excerpt": "อาการมือสั่นและลังเลไม่กล้ากดออเดอร์ตามแผนไม่ได้เกิดจากกราฟผันผวนเกินไป แต่เกิดจากขนาดความเสี่ยงที่ใหญ่เกินระดับที่ระบบประสาทของคุณคุ้นเคย มาปรับขนาดไม้และฝึกเช็กลิสต์ร่างกายให้กดได้อย่างสงบ",
+    "faq": [
+      {
+        "q": "มือสั่นก่อนกดออเดอร์เกิดจากอะไร",
+        "a": "อาการมือสั่น มือเย็น และหายใจสั้นเกิดจากระบบประสาทอัตโนมัติประเมินว่าเงินที่กำลังจะวางเดิมพันมีความเสี่ยงสูงเกินกว่าที่ร่างกายรับไหว สมองส่วนเอาตัวรอดจึงส่งสัญญาณเตือนภัยผ่านกล้ามเนื้อก่อนที่คุณจะทันใช้เหตุผลวิเคราะห์กราฟเสียอีก"
+      },
+      {
+        "q": "Position size เกี่ยวกับความกลัวอย่างไร",
+        "a": "ขนาดไม้หรือ Position Size คือตัวกำหนดจำนวนเงินจริงที่จะหายไปหากราคาชนจุดตัดขาดทุน ยิ่งขนาดไม้ใหญ่เกินสัดส่วนทุนและความคุ้นเคยของจิตใจ ความกลัวจะยิ่งทวีความรุนแรงจนทำให้คุณลังเลไม่กล้ากดเข้าตามระบบหรือรีบปิดกำไรเร็วเกินไป"
+      },
+      {
+        "q": "กลัวจนไม่กล้าเข้าตามระบบ แก้ยังไง",
+        "a": "วิธีแก้ที่ได้ผลเร็วที่สุดคือการลดขนาดความเสี่ยงต่อไม้ลงครึ่งหนึ่งทันทีจนกว่าคุณจะมองตัวเลขขาดทุนสูงสุดของไม้นั้นเป็นเรื่องปกติ จากนั้นใช้เช็กลิสต์สำรวจร่างกายก่อนกดปุ่มและฝึกทำซ้ำต่อเนื่องเป็นเวลา 2 สัปดาห์เพื่อสร้างความคุ้นเคยใหม่ให้กับสมอง"
+      }
+    ]
+  },
+  "en": {
+    "title": "Fear in Trading: How to Stop Hesitating",
+    "excerpt": "Shaking hands and hesitation at valid entries rarely come from volatile charts—they come from risking more money per trade than your nervous system is accustomed to handling. Calibrate your position size and use a pre-click body check to execute calmly.",
+    "faq": [
+      {
+        "q": "What causes shaking hands right before clicking a trade?",
+        "a": "Shaking hands, cold palms, and shallow breathing happen when your autonomic nervous system perceives the money at risk as an immediate survival threat. Your body triggers a physical alarm response before your analytical mind even finishes checking chart structure."
+      },
+      {
+        "q": "How does position size relate to trading fear?",
+        "a": "Position size directly dictates the exact dollar loss you absorb if price hits your stop-loss. When lot size exceeds your financial comfort zone and familiarity level, fear spikes—causing you either to freeze at valid entries or exit winners prematurely."
+      },
+      {
+        "q": "How do you overcome freezing and hesitating on valid system entries?",
+        "a": "Cut your standard risk per trade in half immediately until a full stop-out feels financially routine, then run a rapid five-point physical check before every click for two full weeks to rebuild calm execution habits."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ],
+  "image": {
+    "src": "fear-in-trading",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบขนาดไม้ 3 ระดับ (5% / 1% / 0.5%) กับปฏิกิริยาของร่างกายที่ต่างกัน (ภาพวาดประกอบ)",
+      "en": "Illustration of three sizing tiers and how the body reacts to each"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "probabilistic-thinking-trading",
+  "seo": {
+    "th": {
+      "title": "คิดแบบความน่าจะเป็น: แพ้ 60% แต่ยังกำไร",
+      "description": "คิดแบบความน่าจะเป็นในการเทรดคืออะไร ทำไมแพ้ 6 ไม้จาก 10 ไม้ยังทำกำไรได้ เรียนรู้วิธีคำนวณ Expectancy และประเมินผลลัพธ์เป็นชุด 100 ออเดอร์"
+    },
+    "en": {
+      "title": "Probabilistic Thinking: Win With a 40% Rate",
+      "description": "Why losing six of ten trades can still be profitable, how to calculate expectancy, and how to judge results in batches of 100."
+    }
+  },
+  "th": {
+    "title": "คิดแบบความน่าจะเป็น: แพ้ 60% แต่ยังกำไร",
+    "excerpt": "ผลลัพธ์ของออเดอร์เพียงไม้เดียวไม่ได้พิสูจน์ว่าระบบเทรดของคุณดีหรือแย่ มาทำความเข้าใจกรอบความคิดแบบความน่าจะเป็น สูตรคำนวณ Expectancy และการประเมินผลเป็นชุด 100 ไม้",
+    "faq": [
+      {
+        "q": "แพ้ติดกันกี่ไม้ถือว่าปกติทางสถิติ",
+        "a": "ในระบบที่มีอัตราชนะ 40% การแพ้ติดต่อกัน 5 ไม้มีโอกาสเกิดขึ้นได้ประมาณ 7.8% ต่อชุดการสุ่ม ซึ่งเป็นเรื่องปกติทางสถิติที่ย่อมเกิดขึ้นแน่นอนเมื่อเทรดต่อเนื่องหลายสิบหรือหลายร้อยไม้ ไม่ใช่สัญญาณว่าระบบเทรดพังแต่อย่างใด"
+      },
+      {
+        "q": "Win rate ต่ำกว่า 50% กำไรได้จริงไหม",
+        "a": "ทำกำไรได้จริงหากค่าเฉลี่ยกำไรในไม้ที่ชนะมีขนาดใหญ่กว่าค่าเฉลี่ยขาดทุนในไม้ที่แพ้อย่างเพียงพอ เช่น หากชนะเพียง 40% แต่ทุกครั้งที่ชนะได้กำไรเฉลี่ย 2R และทุกครั้งที่แพ้จำกัดขาดทุนไว้ที่ 1R ค่าคาดหวังสุทธิต่อไม้จะยังคงเป็นบวกที่ +0.2R เสมอ"
+      },
+      {
+        "q": "คำนวณ expectancy เองได้ไหม",
+        "a": "คำนวณเองได้ง่ายมากโดยใช้สูตรนำอัตราชนะคูณกำไรเฉลี่ย แล้วลบด้วยอัตราแพ้คูณขาดทุนเฉลี่ย หากได้ผลลัพธ์เป็นตัวเลขบวกแสดงว่าระบบมีความได้เปรียบทางสถิติในระยะยาว แต่หากได้ผลลัพธ์ติดลบแสดงว่าต้องปรับปรุงอัตราส่วนกำไรต่อความเสี่ยงหรือเงื่อนไขการคัดกรองจุดเข้า"
+      }
+    ]
+  },
+  "en": {
+    "title": "Probabilistic Thinking: Win With a 40% Rate",
+    "excerpt": "A single trade outcome proves nothing about whether your strategy works. Master probabilistic thinking, calculate mathematical expectancy, and evaluate performance in 100-trade batches.",
+    "faq": [
+      {
+        "q": "How many consecutive losses are statistically normal in trading?",
+        "a": "With a 40% win rate, losing five trades in a row carries roughly a 7.8% probability per sequence—meaning multi-trade losing streaks are a mathematical certainty over dozens of setups rather than proof that your strategy is broken."
+      },
+      {
+        "q": "Can a trading strategy with a win rate below 50% still be profitable?",
+        "a": "Yes, provided your average winning trade is sufficiently larger than your average losing trade. At a 40% win rate with 2R average winners and 1R average losers, mathematical expectancy remains positive at +0.2R per trade."
+      },
+      {
+        "q": "Can you calculate mathematical expectancy yourself?",
+        "a": "Yes, using a simple formula: multiply your win rate by your average win, then subtract your loss rate multiplied by your average loss. A positive figure confirms a statistical edge over large samples, while a negative figure signals that risk-reward or entry selectivity must be fixed."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "risk"
+  ],
+  "image": {
+    "src": "probabilistic-thinking-trading",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบชุด 100 ไม้แบ่ง 5 บล็อก แพ้ 60 ชนะ 40 แต่รวมได้ +20R (ภาพวาดประกอบ ไม่ใช่ผลจริง)",
+      "en": "Illustration of 100 trades in five blocks: 60 losses, 40 wins, +20R in total"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
