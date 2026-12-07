@@ -137,7 +137,7 @@ UI = {
         "value": "มูลค่า %s",
         "email_label": "อีเมลของคุณ",
         "subscribe": "สมัครฟรี",
-        "no_spam": "ไม่มีสแปม ยกเลิกได้ทุกเมื่อ",
+        "no_spam": "ไม่มีสแปม ยกเลิกได้ทุกเมื่อ · ฟอร์มนี้เป็นตัวอย่าง ยังไม่เชื่อมระบบอีเมล",
         "subscribed": "สมัครเรียบร้อย (ตัวอย่าง)",
         "close": "ปิด",
         "ms_title": "แบบประเมินสภาวะจิตใจก่อนเทรด",
@@ -150,6 +150,7 @@ UI = {
         "mindset_items": ["ความสงบ", "ความโลภ", "อยากเอาคืน", "ความล้า", "แผนชัดเจน"],
         "checkout_title": "ชำระเงิน (ตัวอย่าง)",
         "checkout_note": "ส่วนนี้เป็น mockup — ยังไม่ได้เชื่อมระบบชำระเงินจริง เมื่อเชื่อม Gumroad หรือ Stripe แล้วปุ่มนี้จะพาไปหน้าจ่ายเงิน",
+        "checkout_hint": "ระบบชำระเงินยังไม่เปิดให้บริการ — ปุ่มนี้เปิดตัวอย่างขั้นตอนชำระเงินเท่านั้น",
     },
     "en": {
         "nav_home": "Home",
@@ -239,7 +240,7 @@ UI = {
         "value": "worth %s",
         "email_label": "Your email",
         "subscribe": "Subscribe",
-        "no_spam": "No spam. Unsubscribe any time.",
+        "no_spam": "No spam. Unsubscribe any time. This form is a demo — no email system is connected yet.",
         "subscribed": "Subscribed (demo)",
         "close": "Close",
         "ms_title": "Pre-trade mindset check",
@@ -252,6 +253,7 @@ UI = {
         "mindset_items": ["Calm", "Greed", "Revenge", "Fatigue", "Plan clarity"],
         "checkout_title": "Checkout (demo)",
         "checkout_note": "This is a mockup — no payment provider is connected yet. Once Gumroad or Stripe is wired up, this button opens the real checkout.",
+        "checkout_hint": "Payments are not open yet — this button only shows a preview of the checkout.",
     },
 }
 
@@ -1111,6 +1113,16 @@ def money(product: dict) -> str:
     return ("฿%s" % price) if currency == "THB" else ("%s %s" % (price, currency))
 
 
+def price_row_html(product: dict, big: bool = False) -> str:
+    """Price, plus a struck-through old price only when one is actually declared."""
+    cls = "price-row big" if big else "price-row"
+    full = product.get("price_full")
+    if full:
+        return '<div class="%s"><strong>%s</strong><s>฿%s</s></div>' % (
+            cls, esc(money(product)), esc(full))
+    return '<div class="%s"><strong>%s</strong></div>' % (cls, esc(money(product)))
+
+
 def jpeg_size(path: str) -> tuple[int, int]:
     """Read width/height from a JPEG header (no Pillow needed in CI)."""
     with open(path, "rb") as fh:
@@ -1298,11 +1310,10 @@ def render_home(lang: str, posts: list, site: dict) -> str:
     cards = "".join(post_card(p, lang, url, site)
                     for p in posts[:3])
 
-    testimonials = "".join("""<figure class="testimonial">
-  <blockquote>%s</blockquote>
-  <figcaption><strong>%s</strong><span>%s</span></figcaption>
-</figure>""" % (esc(loc(item["text"], lang)), esc(item["name"]), esc(loc(item["role"], lang)))
-        for item in home["quotes"]["testimonials"])
+    standards_title = esc(loc(home["quotes"]["standards_title"], lang))
+    standards = "".join('<li><strong>%s</strong> %s</li>' % (
+        esc(loc(item["title"], lang)), esc(loc(item["body"], lang)))
+        for item in home["quotes"]["standards"])
 
     body = """<section class="hero-simple">
   <div class="hero-copy">
@@ -1350,7 +1361,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
       <h2>%(book_title)s</h2>
       <p class="section-lede">%(book_sub)s</p>
       <ul class="bullets">%(bullets)s</ul>
-      <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+      %(price_row)s
       <a class="btn" href="%(products)s">%(buy)s</a>
     </div>
   </div>
@@ -1368,7 +1379,10 @@ def render_home(lang: str, posts: list, site: dict) -> str:
       <blockquote>%(quote)s</blockquote>
       <figcaption>— %(quote_author)s</figcaption>
     </figure>
-    <div class="testimonials">%(testimonials)s</div>
+    <div class="standards">
+      <h3>%(standards_title)s</h3>
+      <ul>%(standards)s</ul>
+    </div>
   </div>
 </section>
 
@@ -1405,7 +1419,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "book_sub": esc(loc(prod["subtitle"], lang)),
         "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in prod["bullets"]),
         "price": esc(money(prod)),
-        "price_full": esc("฿%s" % prod.get("price_full", "")),
+        "price_row": price_row_html(prod),
         "buy": esc(loc(prod["cta"], lang)),
         "insights_title": esc(loc(home["insights"]["title"], lang)),
         "insights_lede": esc(loc(home["insights"]["lede"], lang)),
@@ -1413,7 +1427,8 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "cards": cards,
         "quote": esc(loc(home["quotes"]["quote"], lang)),
         "quote_author": esc(home["quotes"]["author"]),
-        "testimonials": testimonials,
+        "standards_title": standards_title,
+        "standards": standards,
         "newsletter": newsletter_block(lang, loc(home["final"]["title"], lang),
                                        loc(home["final"]["body"], lang)),
     }
@@ -1678,11 +1693,12 @@ def render_products(lang: str, posts: list, site: dict) -> str:
     <h1>%(h1)s</h1>
     <p class="lede">%(sub)s</p>
     <ul class="bullets">%(bullets)s</ul>
-    <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+    %(price_row)s
     <div class="hero-actions">
       <button class="btn" type="button" data-open="checkout">%(cta)s</button>
       <a class="btn ghost" href="%(sample)s">%(cta2)s</a>
     </div>
+    <p class="checkout-hint">%(checkout_hint)s</p>
     <a class="hero-sub-link" href="#curriculum">%(see_toc)s ↓</a>
   </div>
   <div class="product-visual">%(cover)s</div>
@@ -1705,10 +1721,11 @@ def render_products(lang: str, posts: list, site: dict) -> str:
 
 <section class="section pricing-box">
   <h2>%(pricing_title)s</h2>
-  <div class="price-row big"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+  %(price_row_big)s
   <ul class="bullets">%(includes)s</ul>
   <p class="guarantee">%(guarantee)s</p>
   <button class="btn" type="button" data-open="checkout">%(cta)s</button>
+  <p class="checkout-hint">%(checkout_hint)s</p>
   <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a> · <a href="%(checklist)s">%(checklist_label)s →</a></p>
   <div class="faq-list">%(faqs)s</div>
 </section>
@@ -1730,7 +1747,9 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "sub": esc(loc(p["subtitle"], lang)),
         "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in p["bullets"]),
         "price": esc(money(p)),
-        "price_full": esc("฿%s" % p.get("price_full", "")),
+        "price_row": price_row_html(p),
+        "price_row_big": price_row_html(p, big=True),
+        "checkout_hint": esc(t["checkout_hint"]),
         "cta": esc(loc(p["cta"], lang)),
         "cta2": esc(loc(p["cta2"], lang)),
         "cover": product_visual(lang, url, p, eager=True),
@@ -2205,7 +2224,7 @@ def render_sample(lang: str, site: dict) -> str:
   <p class="badge">%(badge)s</p>
   <h2>%(cta_title)s</h2>
   <p>%(cta_body)s</p>
-  <div class="price-row"><strong>%(price)s</strong><s>%(price_full)s</s></div>
+  %(price_row)s
   <div class="hero-actions">
     <button class="btn" type="button" data-open="checkout">%(buy)s</button>
     <a class="btn ghost" href="%(products)s">%(more)s</a>
@@ -2215,7 +2234,7 @@ def render_sample(lang: str, site: dict) -> str:
         "cta_title": esc(t["sample_cta_title"]),
         "cta_body": esc(t["sample_cta_body"]),
         "price": esc(money(product)),
-        "price_full": esc("฿%s" % product.get("price_full", "")),
+        "price_row": price_row_html(product),
         "buy": esc(loc(product["cta"], lang)),
         "products": esc(rel(url, page_url(lang, "products"))),
         "more": esc(t["sample_more"]),
