@@ -1,0 +1,69 @@
+{
+  "slug": "trading-plan-and-journal",
+  "seo": {
+    "th": {
+      "title": "บันทึกการเทรด: คู่มือวางแผนและจดบันทึก",
+      "description": "บันทึกการเทรดควรจดอะไรเพิ่มเติมนอกเหนือจากตัวเลขกำไรขาดทุน แจกโครงสร้างแผนการเทรด 1 หน้าและวิธีอ่านบันทึกเพื่ออุดรอยรั่วทางอารมณ์ของพอร์ต"
+    },
+    "en": {
+      "title": "Trading Plan & Journal: A Practical Template",
+      "description": "A one-page trading plan and a five-field journal that take minutes a day and show exactly where your edge leaks. Start today."
+    }
+  },
+  "th": {
+    "title": "บันทึกการเทรด: คู่มือวางแผนและจดบันทึก",
+    "excerpt": "ตัวเลขกำไรขาดทุนบอกแค่ผลลัพธ์ปลายทาง แต่ไม่ได้บอกว่าเงินในพอร์ตรั่วไหลออกไปเพราะอารมณ์จังหวะไหน มาวางโครงแผนเทรด 1 หน้าและระบบบันทึก 5 ช่องที่กรอกได้จริงทุกวัน",
+    "faq": [
+      {
+        "q": "แผนเทรดที่ดีต้องมีอะไรบ้าง",
+        "a": "แผนเทรดที่ดีไม่จำเป็นต้องยาวหลายสิบหน้า แต่ต้องตอบคำถามหลักให้ครบในหน้าเดียว ได้แก่ เงื่อนไขในการเข้าออเดอร์ จุดตัดขาดทุนและจุดทำกำไร วิธีคำนวณขนาดไม้ตามความเสี่ยง และเงื่อนไขการยกเลิกแผนหรือหยุดเทรดประจำวัน หากข้อใดข้อหนึ่งไม่ชัดเจน แผนนั้นจะเปิดช่องให้อารมณ์เข้ามาตัดสินใจแทนหน้ากราฟ"
+      },
+      {
+        "q": "บันทึกการเทรดควรจดอะไรเพิ่มจากตัวเลข",
+        "a": "นอกจากราคาเข้า ราคาออก และกำไรขาดทุนแล้ว สิ่งที่สำคัญที่สุดที่ควรจดคือสภาวะอารมณ์และร่างกายก่อนกดออเดอร์ เหตุผลที่ตัดสินใจเข้าเทรดจริง และการให้คะแนนว่าทำตามแผนครบหรือไม่ ข้อมูลส่วนนี้จะช่วยให้คุณแยกออกว่าความเสียหายเกิดจากระบบเทรดไม่ทำงาน หรือเกิดจากการแหกกฎของตัวคุณเอง"
+      },
+      {
+        "q": "ใช้ Notion หรือ Excel ดีกว่า",
+        "a": "ทั้งสองเครื่องมือใช้งานได้ดีพอ ๆ กันขึ้นอยู่กับความถนัดของคุณ Excel หรือ Google Sheets เหมาะกับการคำนวณค่าสถิติและดูภาพรวมตัวเลขย้อนหลัง ส่วน Notion เหมาะกับการแนบภาพหน้าจอกราฟและเขียนบันทึกความรู้สึกแบบละเอียด สิ่งสำคัญที่สุดไม่ใช่ความสวยงามของโปรแกรม แต่คือความง่ายที่ทำให้คุณกรอกข้อมูลได้จริงทุกวันโดยไม่รู้สึกเป็นภาระ"
+      }
+    ]
+  },
+  "en": {
+    "title": "Trading Plan & Journal: A Practical Template",
+    "excerpt": "Profit and loss figures only tell you what happened after the fact, not where emotion drained your account. Use a one-page trading plan and a five-field journal you can actually maintain.",
+    "faq": [
+      {
+        "q": "What does a good trading plan need to include?",
+        "a": "An effective trading plan fits on a single page and defines four non-negotiables: clear entry criteria, exact invalidation and exit rules, position sizing based on fixed risk, and conditions that cancel a setup or end your session. Anything left vague becomes an invitation for emotion to improvise under live market pressure."
+      },
+      {
+        "q": "What should a trading journal track beyond profit and loss numbers?",
+        "a": "Alongside entry price, exit price, and dollar outcome, your journal needs to record your physical and emotional state before clicking, your actual trigger for entering, and a simple pass-or-fail grade on rule compliance. Separating process from outcome reveals whether losses stem from market conditions or self-inflicted errors."
+      },
+      {
+        "q": "Is Notion or Excel better for keeping a trading journal?",
+        "a": "Both tools work well depending on how you review data. Spreadsheets excel at tracking risk multiples and win-rate distributions over time, while Notion makes it effortless to embed chart screenshots and write structured reflections. Choose whichever format requires the least friction so you fill it out after every single session."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "journaling"
+  ],
+  "image": {
+    "src": "trading-plan-and-journal",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบเทมเพลตแผนเทรด 1 หน้าและช่องบันทึก 5 ช่อง (ภาพวาดประกอบ)",
+      "en": "Illustration of a one-page trading plan and five-field journal"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

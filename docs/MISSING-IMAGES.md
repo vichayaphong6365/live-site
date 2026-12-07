@@ -8,6 +8,8 @@
 |---|---|---|---|
 | `trading-psychology-guide` (ART-01) | `*-400/800/1200/1600.avif,webp,jpg` + `*-og.jpg` | **mockup** (ภาพวาดด้วยสคริปต์) | แทนด้วยภาพจริง |
 | `loss-aversion-cut-losses` (ART-06) | ชุดเดียวกัน | **mockup** | แทนด้วยภาพจริง |
+| `trading-plan-and-journal` (ART-10) | ชุดเดียวกัน | **mockup** (การ์ดแผนเทรด) | แทนด้วยภาพจริง |
+| `drawdown-recovery-90-days` (ART-11) | ชุดเดียวกัน | **mockup** (ไทม์ไลน์ 90 วัน) | แทนด้วยภาพจริง |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
 | ART-02 … ART-18 (13 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
 

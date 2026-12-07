@@ -1,0 +1,70 @@
+{
+  "slug": "drawdown-recovery-90-days",
+  "seo": {
+    "th": {
+      "title": "ล้างพอร์ตแล้วทำไงดี: แผนฟื้นฟู 90 วัน",
+      "description": "ล้างพอร์ตแล้วควรหยุดพักนานแค่ไหน จะประเมินอย่างไรว่าสภาพจิตใจพร้อมกลับเข้าตลาด พร้อมแผนฟื้นฟู 90 วันแบบ 3 เฟสที่ช่วยให้กลับมาอย่างปลอดภัย"
+    },
+    "en": {
+      "title": "Blown Account? The 90-Day Recovery Plan",
+      "description": "How long to stay out after blowing an account, how to know you are ready to return, and a three-phase 90-day plan that works."
+    }
+  },
+  "th": {
+    "title": "ล้างพอร์ตแล้วทำไงดี: แผนฟื้นฟู 90 วัน",
+    "excerpt": "ความเสียหายที่อันตรายที่สุดหลังพอร์ตแตกไม่ใช่ตัวเลขในบัญชีที่หายไป แต่คือแรงกระตุ้นให้รีบโอนเงินก้อนใหม่เข้าไปเอาคืน มาวางแผนฟื้นฟู 90 วันแบบ 3 เฟสเพื่อกลับมาอย่างปลอดภัย",
+    "faq": [
+      {
+        "q": "ล้างพอร์ตแล้วควรหยุดพักนานแค่ไหน",
+        "a": "ควรหยุดเทรดด้วยเงินจริงอย่างน้อย 14 ถึง 30 วันเต็มในเฟสแรก เพื่อให้ระดับความเครียดและความอยากเอาคืนลดลงจนมองกราฟได้โดยไม่รู้สึกเจ็บปวด การรีบกลับเข้าตลาดภายในไม่กี่วันมักจบลงด้วยการล้างพอร์ตซ้ำเพราะสภาพจิตใจยังไม่ฟื้นตัว"
+      },
+      {
+        "q": "จะรู้ได้ไงว่าพร้อมกลับเข้าตลาด",
+        "a": "คุณจะพร้อมกลับเข้าตลาดเมื่อสามารถเปิดดูกราฟและบันทึกการเทรดเก่าได้โดยไม่มีอาการใจสั่นหรือโกรธตัวเอง ผ่านการฝึกทำตามแผนบนบัญชีทดลองได้อย่างมีวินัยติดต่อกันอย่างน้อย 30 วัน และมีเงินทุนเย็นที่พร้อมรับความเสี่ยงโดยไม่กระทบค่าใช้จ่ายในชีวิตประจำวัน"
+      },
+      {
+        "q": "จัดการความรู้สึกผิดหวังหลังพอร์ตแตกยังไง",
+        "a": "ให้ยอมรับความจริงและแยกคุณค่าในฐานะมนุษย์ออกจากตัวเลขในบัญชีเทรด จากนั้นเขียนระบายความรู้สึกและลำดับเหตุการณ์ที่เกิดขึ้นลงในสมุดบันทึกในช่วง 7 วันแรก การเปลี่ยนความเสียใจให้เป็นบทเรียนที่เป็นลายลักษณ์อักษรจะช่วยลดการโทษตัวเองและทำให้คุณมองเห็นทางแก้ไขที่ชัดเจนขึ้น"
+      }
+    ]
+  },
+  "en": {
+    "title": "Blown Account? The 90-Day Recovery Plan",
+    "excerpt": "The biggest danger after blowing a trading account is not the money already lost, but the urge to deposit fresh cash and win it back immediately. Follow a structured three-phase 90-day recovery plan.",
+    "faq": [
+      {
+        "q": "How long should you stop trading after blowing an account?",
+        "a": "Step away from live capital for at least 14 to 30 full days during the first recovery phase so stress hormones and the urge for immediate payback subside. Jumping back into live markets within a few days almost always leads to a repeat blowup."
+      },
+      {
+        "q": "How do you know when you are ready to return to live trading?",
+        "a": "You are ready to return when you can review your blown-account logs without anger or physical tension, complete at least 30 days of disciplined rule execution in a simulator, and fund a small starter account strictly with disposable capital."
+      },
+      {
+        "q": "How do you deal with shame and disappointment after blowing an account?",
+        "a": "Separate your self-worth from your account balance and put the exact sequence of events onto paper during your first seven days off the charts. Turning vague regret into an objective written post-mortem stops self-blame and gives you concrete rules to rebuild."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "cases",
+    "psychology"
+  ],
+  "image": {
+    "src": "drawdown-recovery-90-days",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบแผนฟื้นฟู 90 วัน 3 เฟส (ภาพวาดประกอบ)",
+      "en": "Illustration of a three-phase 90-day recovery plan"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
