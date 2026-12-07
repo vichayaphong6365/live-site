@@ -15,6 +15,8 @@
 | 3 | **`sameAs` เสี่ยงชี้โปรไฟล์ปลอม:** YouTube/X ของ `@calmbeforeclick` ตอบ 404 | เพิ่มคำเตือน: ใส่เฉพาะโปรไฟล์ที่มีจริง ไม่งั้นไม่ต้องใส่ฟิลด์นี้ |
 | 4 | กฎ Two-Tier เขียนว่า TOFU/MOFU "รับ Checklist" | ปรับถ้อยคำกฎให้ตรงกับหน้าตัวอย่างจริง |
 
+> **อัปเดต 2026-12-07:** มีหน้า `/author/` และ `/checklist/` จริงแล้ว — CTA กลุ่ม MOFU จึงชี้ `/checklist/` (เช็กลิสต์ฟรี 15 ข้อ) แทนการสัญญาไฟล์ที่ไม่มี
+
 > **หมายเหตุข้อมูล Demand:** ตัวเลข Signal = จำนวนคำแนะนำจาก Google Autocomplete (0–10) ไม่ใช่ Search Volume — ต้องยืนยันตัวเลขค้นหาจริงใน Google Keyword Planner ก่อนเริ่มผลิตแต่ละเฟส
 
 ---
@@ -118,32 +120,32 @@
 
 ## 4_CTA_v3.5 (Two-Tier Conversion Funnel)
 
-> **กฎ Two-Tier CTA (ปรับให้ตรงกับสิ่งที่มีจริงบนเว็บ):**
-> - **TOFU / MOFU (`ART-01`–`10`, `ART-16`–`18`):** Primary → **`/sample/`** (บทที่ 1 ตัวอย่างฟรี) โดยยก "บทที่ X ในคู่มือ" เป็นเหตุผลให้ไปดูสารบัญ — **ห้ามสัญญาไฟล์/เช็กลิสต์ที่ยังไม่มีในหน้าตัวอย่าง**
-> - **BOFU (`ART-11`–`15`):** Primary → **`/products/`** เพื่อปิดการขายคู่มือ PDF (฿490)
+> **กฎ Two-Tier CTA (อัปเดต 2026-12-07 — หน้า `/checklist/` มีจริงแล้ว):**
+> - **TOFU / MOFU (`ART-01`–`10`, `ART-16`–`18`):** Primary → **`/checklist/`** (เช็กลิสต์ 15 ข้อ พิมพ์/บันทึก PDF ได้) + ลิงก์รอง `/sample/` (บทที่ 1 ตัวอย่าง)
+> - **BOFU (`ART-11`–`15`):** Primary → **`/products/`** (คู่มือ PDF ฿490)
 >
-> หมายเหตุ: ถ้าอนาคตทำหน้า Lead Magnet (เช็กลิสต์/เทมเพลตให้ดาวน์โหลด) ค่อยเปลี่ยนปลายทางของ TOFU/MOFU มาเป็นหน้านั้น
+> ห้ามสัญญาไฟล์หรือของแถมที่ไม่มีอยู่จริงบนหน้าที่ลิงก์ไป
 
 | Article | Funnel | Primary Destination | จุดขายที่อ้าง | ตำแหน่ง | ข้อความ Primary CTA (TH) | ข้อความ Primary CTA (EN) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ART-01 | TOFU | `/sample/` | บทที่ 1 | Mid + End | อ่าน **บทที่ 1: แผนที่จิตวิทยา 3 ระดับ** ตัวอย่างฟรี (คู่มือมี 15 บท) | Read **Chapter 1: 3 Levels of Trader Psychology** free (15-chapter handbook) |
-| ART-02 | MOFU | `/sample/` | บทที่ 2 | In-text + End | อ่านบทที่ 1 ฟรี แล้วดูว่าบทที่ 2 แยก 4 อารมณ์อย่างไร → ดูสารบัญคู่มือ | Read Chapter 1 free, then see how Chapter 2 maps the 4 emotions |
-| ART-03 | MOFU | `/sample/` | บทที่ 4 | Mid Callout | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 4 เรื่องศิลปะการรอคอย → ดูสารบัญคู่มือ | Read Chapter 1 free, then see Chapter 4 on the sniper's patience |
-| ART-04 | MOFU | `/sample/` | บทที่ 5 | End Highlight | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 5 เรื่อง Circuit Breaker หยุดเทรด → ดูคู่มือ | Read Chapter 1 free, then see Chapter 5's circuit breaker rules |
-| ART-05 | MOFU | `/sample/` | บทที่ 3 | In-text + End | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 3 เรื่อง Routine เทรดน้อยแต่ได้มาก | Read Chapter 1 free, then see Chapter 3's hunter routine |
-| ART-06 | MOFU | `/sample/` | บทที่ 7 | End + กราฟ | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 7 เรื่อง Prospect Theory และการปล่อยกำไร | Read Chapter 1 free, then see Chapter 7 on prospect theory |
-| ART-07 | MOFU | `/sample/` | บทที่ 8 | Mid Box | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 8 เรื่อง 12 กับดักอคติ | Read Chapter 1 free, then see Chapter 8's 12 cognitive traps |
-| ART-08 | MOFU | `/sample/` | บทที่ 6 | Mid Callout | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 6 เรื่อง Somatic Trading อ่านร่างกาย | Read Chapter 1 free, then see Chapter 6 on somatic trading |
-| ART-09 | MOFU | `/sample/` | บทที่ 9 | Mid Focus | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 9 เรื่อง Discipline OS | Read Chapter 1 free, then see Chapter 9's Discipline OS |
-| ART-10 | MOFU | `/sample/` | บทที่ 10 | Download Box | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 10 เรื่องเทมเพลตแผนและบันทึกการเทรด | Read Chapter 1 free, then see Chapter 10's plan & journal templates |
+| ART-01 | TOFU | `/checklist/` | บทที่ 1 | Mid + End | ดาวน์โหลด **เช็กลิสต์ 15 ข้อก่อนกดออเดอร์** ฟรี (หรืออ่านบทที่ 1 ตัวอย่าง) | Download the **15-point pre-trade checklist** free (or read Chapter 1) |
+| ART-02 | MOFU | `/checklist/` | บทที่ 2 | In-text + End | รับเช็กลิสต์ก่อนกดออเดอร์ฟรี แล้วดูบทที่ 2 เรื่อง 4 อารมณ์ในคู่มือ | Get the free pre-trade checklist, then see Chapter 2 on the 4 emotions |
+| ART-03 | MOFU | `/checklist/` | บทที่ 4 | Mid Callout | เช็ก 15 ข้อก่อนกดออเดอร์ (ฟรี) — บทที่ 4 อธิบายศิลปะการรอคอย | Run the free 15-point check — Chapter 4 explains the sniper's patience |
+| ART-04 | MOFU | `/checklist/` | บทที่ 5 | End Highlight | รับเช็กลิสต์หยุดเทรดฟรี — บทที่ 5 คือ Circuit Breaker ฉบับเต็ม | Free stop-trading checklist — Chapter 5 is the full circuit breaker |
+| ART-05 | MOFU | `/checklist/` | บทที่ 3 | In-text + End | ดาวน์โหลดเช็กลิสต์ฟรี เพื่อลดไม้เกินจำเป็น — บทที่ 3 คือ Routine นักล่า | Free checklist to cut overtrading — Chapter 3 is the hunter's routine |
+| ART-06 | MOFU | `/checklist/` | บทที่ 7 | End + กราฟ | เช็กก่อนตัด SL ทุกครั้ง (ฟรี) — บทที่ 7 อธิบาย Prospect Theory | Check before you move a stop (free) — Chapter 7 covers prospect theory |
+| ART-07 | MOFU | `/checklist/` | บทที่ 8 | Mid Box | ใช้เช็กลิสต์ฟรีกันการเข้าข้างตัวเอง — บทที่ 8 คือ 12 กับดักอคติ | Use the free checklist against bias — Chapter 8 lists 12 traps |
+| ART-08 | MOFU | `/checklist/` | บทที่ 6 | Mid Callout | มือสั่นไหม? ลองเช็กลิสต์ฟรีก่อนกด — บทที่ 6 คือ Somatic Trading | Hands shaking? Run the free checklist — Chapter 6 is somatic trading |
+| ART-09 | MOFU | `/checklist/` | บทที่ 9 | Mid Focus | ดาวน์โหลดเช็กลิสต์ฟรี แล้วต่อยอดด้วย Discipline OS ในบทที่ 9 | Get the free checklist, then build the Discipline OS in Chapter 9 |
+| ART-10 | MOFU | `/checklist/` | บทที่ 10 | Download Box | เริ่มจากเช็กลิสต์ฟรี แล้วใช้เทมเพลตแผนและบันทึกในบทที่ 10 | Start with the free checklist, then use the plan & journal in Chapter 10 |
 | ART-11 | BOFU | `/products/` | บทที่ 11 | Empathy Callout | คู่มือ PDF 15 บท — บทที่ 11 แผนฟื้นฟู 90 วันหลังล้างพอร์ต (฿490) | PDF handbook — Chapter 11: the 90-day recovery plan (฿490) |
 | ART-12 | BOFU | `/products/` | บทที่ 12 | Text + End | คู่มือ PDF 15 บท — บทที่ 12 คิดแบบคาสิโนและวัด edge (฿490) | PDF handbook — Chapter 12: think like the house (฿490) |
 | ART-13 | BOFU | `/products/` | ทั้งเล่ม | Hero + End | คู่มือ PDF 15 บท + Notion Journal: เติมอีก 80% ที่กราฟให้ไม่ได้ (฿490) | 15-chapter PDF + Notion journal: the missing 80% (฿490) |
 | ART-14 | BOFU | `/products/` | ทั้งเล่ม | Comparison | ดูสารบัญ 15 บท และอ่านบทที่ 1 ฟรีก่อนตัดสินใจ (฿490) | See all 15 chapters and read Chapter 1 free before buying |
 | ART-15 | BOFU | `/products/` | ทั้งเล่ม | Sticky + End | คู่มือ PDF + การ์ด 10 กฎ + Pre-Trade Checklist ในชุดเดียว (฿490) | PDF handbook + 10-rule card + pre-trade checklist (฿490) |
-| ART-16 | MOFU | `/sample/` | บทที่ 13 | Mid Sizing | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 13 เรื่องถือออเดอร์ข้ามคืน | Read Chapter 1 free, then see Chapter 13 on overnight holding |
-| ART-17 | MOFU | `/sample/` | บทที่ 14 | Mid + End | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 14 เรื่อง Drawdown ในตลาดไซด์เวย์ | Read Chapter 1 free, then see Chapter 14 on sideways drawdowns |
-| ART-18 | MOFU | `/sample/` | บทที่ 15 | Text + End | อ่านบทที่ 1 ฟรี แล้วดูบทที่ 15 เรื่อง Multi-Timeframe hierarchy | Read Chapter 1 free, then see Chapter 15's timeframe hierarchy |
+| ART-16 | MOFU | `/checklist/` | บทที่ 13 | Mid Sizing | เช็กลิสต์ฟรีสำหรับ Swing Trader — บทที่ 13 คือถือออเดอร์ข้ามคืน | Free checklist for swing traders — Chapter 13 covers overnight holds |
+| ART-17 | MOFU | `/checklist/` | บทที่ 14 | Mid + End | เช็กขนาดไม้ก่อนกด (ฟรี) — บทที่ 14 คือ Drawdown ในตลาดไซด์เวย์ | Check your size (free) — Chapter 14 covers sideways drawdowns |
+| ART-18 | MOFU | `/checklist/` | บทที่ 15 | Text + End | ใช้เช็กลิสต์ฟรีคุมวินัยหลาย TF — บทที่ 15 คือ Multi-Timeframe hierarchy | Use the free checklist for multi-TF discipline — Chapter 15 has the hierarchy |
 
 ---
 
