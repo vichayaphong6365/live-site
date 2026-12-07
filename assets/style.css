@@ -967,6 +967,8 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
   overflow: hidden;
 }
 .featured-media { display: block; min-height: 240px; }
+.featured.no-media { grid-template-columns: 1fr; }
+.featured.no-media .featured-copy { padding: 34px 30px; }
 .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .featured-copy { padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: .6em; }
 .featured-copy h2 { margin: 0; font-size: 1.4rem; line-height: 1.3; }

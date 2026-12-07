@@ -1,0 +1,53 @@
+{
+  "slug": "trading-psychology-guide",
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ],
+  "seo": {
+    "th": {
+      "title": "จิตวิทยาการเทรดคืออะไร? 3 ระดับความคิดแยกคนรอด",
+      "description": "จิตวิทยาการเทรดคืออะไร ทำไมสำคัญกว่าอินดิเคเตอร์ รวมหลักคิด 3 ระดับที่แยกคนอยู่รอดจากคนล้างพอร์ต พร้อมแบบฝึกเช็กสติก่อนกดออเดอร์"
+    },
+    "en": {
+      "title": "Trading Psychology: 3 Levels of Mastery",
+      "description": "What trading psychology is, why it beats indicators, and the three levels that separate survivors from blown accounts, with a pre-trade drill."
+    }
+  },
+  "th": {
+    "title": "จิตวิทยาการเทรดคืออะไร? 3 ระดับความคิดแยกคนรอด",
+    "excerpt": "กราฟและอินดิเคเตอร์เหมือนกันทุกคน แต่ผลลัพธ์ในพอร์ตกลับต่างกันคนละขั้ว มาดูกลไกในหัวและ 3 ระดับจิตวิทยาที่แยกคนอยู่รอดออกจากคนล้างพอร์ต",
+    "faq": [
+      {
+        "q": "จิตวิทยาการเทรดต่างจากเทคนิคอลอย่างไร",
+        "a": "เทคนิคอลคือเครื่องมืออ่านความน่าจะเป็นและหาจุดเข้าออกบนกราฟ ส่วนจิตวิทยาการเทรดคือความสามารถในการทำตามแผนที่วางไว้โดยไม่ถูกอารมณ์บิดเบือน ต่อให้มีระบบเทคนิคอลที่แม่นยำแค่ไหน หากขาดวินัยในการคุมอารมณ์ก็ยังขาดทุนได้"
+      },
+      {
+        "q": "ต้องเทรดกี่ปีจึงจะคุมอารมณ์ได้",
+        "a": "จำนวนปีไม่ได้แปลว่าจะคุมอารมณ์ได้ หากยังเทรดซ้ำพฤติกรรมเดิมโดยไม่บันทึกและทบทวนตัวเอง แต่เมื่อเริ่มแยกข้อมูลออกจากความรู้สึกและใช้กฎคุมขนาดไม้ที่เหมาะสม หลายคนเริ่มเห็นความนิ่งขึ้นชัดเจนภายในไม่กี่เดือนของการฝึกอย่างมีระบบ"
+      },
+      {
+        "q": "คนที่เทรดเก่งแล้วยังขาดทุนเพราะอะไร",
+        "a": "เพราะความเก่งในการวิเคราะห์ไม่ได้แปลว่าเก่งในการลงมือทำภายใต้แรงกดดัน เมื่อมีเงินจริงเข้ามาเกี่ยวข้อง สมองจะตอบสนองต่อความไม่แน่นอนด้วยความกลัวและความโลภ ทำให้เกิดอาการไม่กล้าตัดขาดทุนหรือรีบปิดกำไรเร็วเกินไปจนทำลายความได้เปรียบของระบบ"
+      }
+    ]
+  },
+  "en": {
+    "title": "Trading Psychology: 3 Levels of Mastery",
+    "excerpt": "Everyone looks at the same candles and indicators, yet account balances tell two opposite stories. Here are the three psychological levels that separate survivors from blown accounts.",
+    "faq": [
+      {
+        "q": "How is trading psychology different from technical analysis?",
+        "a": "Technical analysis helps you read price structure and identify high-probability setups, while trading psychology is your ability to execute those setups without emotional interference. Without emotional control, even a proven technical edge breaks down under real financial pressure."
+      },
+      {
+        "q": "How many years of trading does it take to control emotions?",
+        "a": "Time in the market alone does not build emotional control if you keep repeating unexamined habits. Once you start journaling your physical state, sizing positions calmly, and following pre-defined rules, many traders notice a clear change within a few months of deliberate practice."
+      },
+      {
+        "q": "Why do skilled chart analysts still lose money?",
+        "a": "Analyzing a chart in hindsight carries zero financial risk, whereas clicking buy or sell triggers survival responses in the brain. Under live uncertainty, skilled analysts often hesitate on valid entries, move stop-losses, or cut winners early, erasing their statistical edge."
+      }
+    ]
+  }
+}

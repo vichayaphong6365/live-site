@@ -39,9 +39,9 @@ def crop_to(image, width, height):
 
 
 def variant_widths(size) -> list[int]:
-    """Never upscale: cap at the widest 16:10 crop the original can actually give."""
+    """Never upscale past the source, and never exceed 1600px (display cap)."""
     width, height = size
-    natural = min(width, int(height * RATIO))
+    natural = min(width, int(height * RATIO), 1600)
     natural -= natural % 20
     widths = [w for w in WIDTHS if w < natural]
     widths.append(natural)

@@ -458,7 +458,9 @@ def prepare_body(body: str, lang: str, url: str, by_slug: dict) -> tuple[str, li
             text = label or UI[lang]["nav_" + slug]
             return '<a href="%s">%s</a>' % (
                 esc(rel(url, page_url(lang, slug))), esc(text))
-        return match.group(0)
+        # target article not written yet — show readable text, never raw [[brackets]]
+        fallback = label or slug.replace("-", " ")
+        return '<span class="pending-link">%s</span>' % esc(fallback)
 
     body = re.sub(r"\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]", link, body or "")
 
@@ -1380,8 +1382,9 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
     featured_html = ""
     if featured:
         c = featured[lang]
-        featured_html = """<article class="featured">
-  <a class="featured-media" href="%(link)s">%(media)s</a>
+        has_media = bool(featured.get("image"))
+        featured_html = """<article class="featured%(cls)s">
+  %(media_block)s
   <div class="featured-copy">
     <p class="badge">%(pick)s</p>
     <h2><a href="%(link)s">%(title)s</a></h2>
@@ -1390,10 +1393,14 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
     <a class="btn" href="%(link)s">%(read_more)s</a>
   </div>
 </article>""" % {
+            "cls": "" if has_media else " no-media",
             "link": esc(rel(url, url_for(lang, featured["slug"]))),
-            "media": (picture(featured["slug"], loc(featured.get("image", {}).get("alt"), lang),
-                              CARD_SIZES, url, eager=True, priority=True)
-                      if featured.get("image") else ""),
+            "media_block": (
+                '<a class="featured-media" href="%s">%s</a>'
+                % (esc(rel(url, url_for(lang, featured["slug"]))),
+                   picture(featured["slug"], loc(featured.get("image", {}).get("alt"), lang),
+                           CARD_SIZES, url, eager=True, priority=True))
+                if has_media else ""),
             "pick": esc(t["editors_pick"]),
             "title": esc(c["title"]),
             "excerpt": esc(c.get("excerpt", "")),
