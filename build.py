@@ -76,6 +76,10 @@ UI = {
         "cta_title": "ดาวน์โหลดเช็กลิสต์ 15 ข้อ (ฟรี)",
         "cta_text": "พิมพ์แปะข้างจอได้ ไม่ต้องสมัคร ใช้ได้เลย",
         "cta_btn": "รับเช็กลิสต์ฟรี",
+        "cta_prod_kicker": "อยากได้ระบบครบทั้ง 15 บท",
+        "cta_prod_title": "คู่มือ PDF: หยุด 10 วินาทีก่อนคลิก",
+        "cta_prod_text": "5 ภาค 15 บท + เทมเพลตบันทึกการเทรด + ของแถม 3 รายการ",
+        "cta_prod_btn": "ดูคู่มือ ฿490",
         "legal_label": "ข้อมูลทางกฎหมาย",
         "rss": "RSS",
         "see_toc": "ดูสารบัญ 5 ภาค 15 บท",
@@ -174,6 +178,10 @@ UI = {
         "cta_title": "Download the 15-point checklist (free)",
         "cta_text": "Print it and keep it next to your screen. No signup needed.",
         "cta_btn": "Get the free checklist",
+        "cta_prod_kicker": "Want the full system",
+        "cta_prod_title": "The PDF handbook: Ten Seconds Before You Click",
+        "cta_prod_text": "5 parts, 15 chapters, the trading journal template and 3 bonuses",
+        "cta_prod_btn": "See the handbook (฿490)",
         "legal_label": "Legal",
         "rss": "RSS",
         "see_toc": "See the 5 parts",
@@ -942,6 +950,15 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
             ],
         })
 
+    if (post.get("cta") or "checklist") == "products":
+        cta_target = page_url(lang, "products")
+        cta_kicker, cta_title, cta_text, cta_btn = (
+            t["cta_prod_kicker"], t["cta_prod_title"], t["cta_prod_text"], t["cta_prod_btn"])
+    else:
+        cta_target = page_url(lang, "checklist")
+        cta_kicker, cta_title, cta_text, cta_btn = (
+            t["cta_kicker"], t["cta_title"], t["cta_text"], t["cta_btn"])
+
     post_cta = (
         '<aside class="post-cta">'
         '<p class="post-cta-kicker">%s</p>'
@@ -949,8 +966,8 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
         '<p class="post-cta-text">%s</p>'
         '<a class="btn" href="%s">%s</a>'
         '</aside>'
-        % (esc(t["cta_kicker"]), esc(t["cta_title"]), esc(t["cta_text"]),
-           esc(rel(url, page_url(lang, "checklist"))), esc(t["cta_btn"])))
+        % (esc(cta_kicker), esc(cta_title), esc(cta_text),
+           esc(rel(url, cta_target)), esc(cta_btn)))
 
     author_box = (        '<aside class="author-box">'
         '<img src="%s" alt="" width="56" height="56" loading="lazy">'
