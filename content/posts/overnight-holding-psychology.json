@@ -1,0 +1,70 @@
+{
+  "slug": "overnight-holding-psychology",
+  "seo": {
+    "th": {
+      "title": "ถือออเดอร์ข้ามคืน: วิธีคุมใจไม่ให้แพนิค",
+      "description": "ถือออเดอร์ข้ามคืนแล้วนอนไม่หลับต้องตื่นมาเช็กกราฟกลางดึก แก้ที่ขนาดไม้ก่อนเสมอ ดูสูตรคำนวณล็อตสำหรับ Swing Trade และเช็กลิสต์ก่อนเข้านอน"
+    },
+    "en": {
+      "title": "Overnight Holding: Sleep Through Volatility",
+      "description": "Overnight anxiety is a sizing problem. Learn the swing position formula and the pre-sleep checklist that ends 3am chart checks."
+    }
+  },
+  "th": {
+    "title": "ถือออเดอร์ข้ามคืน: วิธีคุมใจไม่ให้แพนิค",
+    "excerpt": "อาการตื่นมาเช็กกราฟกลางดึกไม่ได้เกิดจากตลาดผันผวนเกินไป แต่เกิดจากขนาดไม้ที่ใหญ่เกินกว่าจะหลับตาลงได้ มาดูสูตรคำนวณล็อตสำหรับถือข้ามคืนและเช็กลิสต์ก่อนเข้านอน",
+    "faq": [
+      {
+        "q": "นอนไม่หลับเพราะถือข้ามคืน แก้ยังไง",
+        "a": "วิธีแก้ที่ตรงจุดที่สุดคือการลดขนาดล็อตลงจนกว่าตัวเลขขาดทุนสูงสุดของไม้นั้นจะเล็กพอที่คุณยอมรับได้สบายใจแม้มองไม่เห็นหน้าจอ จากนั้นตั้งคำสั่งตัดขาดทุนและทำกำไรไว้ในระบบให้เรียบร้อย แล้วปิดการแจ้งเตือนราคาบนโทรศัพท์มือถือก่อนเข้านอน"
+      },
+      {
+        "q": "ขนาดไม้เท่าไรจึงถือข้ามวันได้",
+        "a": "ขนาดไม้ที่เหมาะสมกับการถือข้ามวันควรคำนวณจากสูตรนำเงินทุนคูณเปอร์เซ็นต์ความเสี่ยงที่ยอมเสีย หารด้วยระยะตัดขาดทุนคูณมูลค่าต่อจุด โดยสำหรับกราฟรอบใหญ่ที่มีระยะตัดขาดทุนกว้าง ควรลดความเสี่ยงต่อไม้ลงเหลือประมาณครึ่งหนึ่งของรอบวันเพื่อเผื่อระยะกระโดดของราคา"
+      },
+      {
+        "q": "ควรปิดก่อนข่าวสำคัญไหม",
+        "a": "หากข่าวสำคัญนั้นเป็นเหตุการณ์ใหญ่ที่คาดเดาความผันผวนได้ยากและราคาปัจจุบันยังไม่ได้วิ่งไปไกลจนมีกำไรกันชนเพียงพอ ควรพิจารณาปิดทำกำไรบางส่วนหรือลดขนาดความเสี่ยงลงก่อนข่าวออก เพื่อป้องกันไม่ให้สเปรดที่ถ่างกว้างหรือราคาที่เปิดกระโดดสร้างความเสียหายเกินแผน"
+      }
+    ]
+  },
+  "en": {
+    "title": "Overnight Holding: Sleep Through Volatility",
+    "excerpt": "Waking up at 3:00 AM to check price charts is not a market volatility problem—it is a position sizing problem. Use the swing sizing formula and a five-minute pre-sleep checklist to rest calmly.",
+    "faq": [
+      {
+        "q": "How do you stop losing sleep when holding trades overnight?",
+        "a": "Reduce your lot size until the maximum possible loss feels completely acceptable even while you are away from the screen. Attach automated stop-loss and take-profit orders in the platform, then silence price alerts on your phone before going to bed."
+      },
+      {
+        "q": "What position size is safe enough to hold overnight?",
+        "a": "Calculate size using your account equity multiplied by your risk percentage, divided by stop distance multiplied by pip or point value. Because swing setups carry wider stops and potential gap exposure, cutting standard intraday risk in half keeps overnight swings manageable."
+      },
+      {
+        "q": "Should you close positions before major economic news releases?",
+        "a": "If a high-impact announcement is scheduled while your trade lacks a substantial profit cushion, trimming partial size or closing early protects you from sudden spread widening and price gaps that can slip past standard stop orders."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "risk"
+  ],
+  "image": {
+    "src": "overnight-holding-psychology",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบเช็กลิสต์ 6 ข้อก่อนเข้านอนสำหรับคนถือออเดอร์ข้ามคืน (ภาพวาดประกอบ)",
+      "en": "Illustration of a six-point pre-sleep checklist for overnight positions"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

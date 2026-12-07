@@ -20,8 +20,10 @@
 | `trading-psychology-books-review` (ART-14) | ชุดเดียวกัน | **mockup** (หนังสือ 5 เล่ม + หน้าที่ของแต่ละเล่ม) | แทนด้วยภาพจริง |
 | `fear-in-trading` (ART-08) | ชุดเดียวกัน | **mockup** (ขนาดไม้ 3 ระดับ + ปฏิกิริยาร่างกาย) | แทนด้วยภาพจริง |
 | `probabilistic-thinking-trading` (ART-12) | ชุดเดียวกัน | **mockup** (100 ไม้ 5 บล็อก +20R) | แทนด้วยภาพจริง |
+| `overnight-holding-psychology` (ART-16) | ชุดเดียวกัน | **mockup** (เช็กลิสต์ 6 ข้อก่อนนอน) | แทนด้วยภาพจริง |
+| `sideways-market-drawdown` (ART-17) | ชุดเดียวกัน | **mockup** (ขั้นบันไดลดขนาดไม้) | แทนด้วยภาพจริง |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
-| ART-07, 16, 17, 18 (4 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
+| ART-07, ART-18 (2 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
 
 ภาพ mockup ทั้งหมดมีข้อความในภาพว่า
 `Illustration — placeholder until a real screenshot is added`

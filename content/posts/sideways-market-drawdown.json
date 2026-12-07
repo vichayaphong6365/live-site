@@ -1,0 +1,70 @@
+{
+  "slug": "sideways-market-drawdown",
+  "seo": {
+    "th": {
+      "title": "Drawdown ตลาดไซด์เวย์: กติกาลดขนาดไม้",
+      "description": "Drawdown ช่วงตลาดไซด์เวย์ทำให้ระบบตามเทรนด์โดนสับขาหลอกติดกัน ดูวิธีแยกแยะว่าช่วงนี้ระบบพังหรือแค่ตลาดไม่เอื้อ พร้อมกติกาลดขนาดไม้รักษาทุน"
+    },
+    "en": {
+      "title": "Sideways Market Drawdown: Position Rules",
+      "description": "How to tell normal drawdown from a broken system in ranging markets, and the rules for cutting size before damage compounds."
+    }
+  },
+  "th": {
+    "title": "Drawdown ตลาดไซด์เวย์: กติกาลดขนาดไม้",
+    "excerpt": "ช่วงตลาดออกข้างคือบททดสอบความอดทนของคนใช้ระบบตามเทรนด์ มาเรียนรู้วิธีแยกแยะว่าระบบพังหรือแค่สภาวะตลาดไม่เอื้อ พร้อมกติกาลดขนาดไม้เป็นขั้นบันไดเพื่อรักษาทุน",
+    "faq": [
+      {
+        "q": "ขาดทุนติดกันกี่ไม้จึงลดขนาด",
+        "a": "ในทางปฏิบัติควรเริ่มลดขนาดไม้ลงเหลือครึ่งหนึ่งทันทีเมื่อขาดทุนติดต่อกัน 3 ถึง 4 ไม้ตามแผนหรือพอร์ตปรับตัวลดลงถึงเกณฑ์ที่กำหนด เพื่อชะลอความเสียหายระหว่างที่ตลาดยังไม่เข้าทาง และลดลงอีกขั้นหากยังคงขาดทุนต่อเนื่องโดยไม่ละทิ้งระบบ"
+      },
+      {
+        "q": "ดูอย่างไรว่าตลาดไซด์เวย์",
+        "a": "สังเกตได้จากพฤติกรรมราคาที่แกว่งตัวซ้ำอยู่ในกรอบเดิม ราคาไม่สามารถสร้างจุดสูงสุดใหม่ที่สูงขึ้นอย่างต่อเนื่องในขาขึ้น หรือไม่สร้างจุดต่ำสุดใหม่ที่ต่ำลงในขาลง พร้อมกับเกิดไส้เทียนยาวสลับไปมาทั้งด้านบนและด้านล่างของกรอบราคา"
+      },
+      {
+        "q": "แยกระบบพังกับตลาดไม่เข้ากันยังไง",
+        "a": "ให้ตรวจสอบจากบันทึกการเทรดว่าคุณยังทำตามเงื่อนไขครบทุกข้อหรือไม่ หากคุณทำตามกติกาครบถ้วนและสาเหตุที่แพ้เกิดจากราคาวิ่งทะลุกรอบแล้ววกกลับทันทีในสภาวะตลาดออกข้าง แปลว่าแค่ตลาดยังไม่เข้ากับระบบ ไม่ใช่ระบบพัง"
+      }
+    ]
+  },
+  "en": {
+    "title": "Sideways Market Drawdown: Position Rules",
+    "excerpt": "Choppy, ranging markets test every trend trader's patience through repeated whipsaws. Learn how to tell a broken strategy from a temporary regime mismatch and apply step-down sizing rules to protect capital.",
+    "faq": [
+      {
+        "q": "How many consecutive losses should trigger a position size cut?",
+        "a": "A practical rule is stepping down to half size after three to four consecutive rule-compliant losses or hitting a predefined drawdown threshold. Scaling down slows equity erosion while market structure remains choppy without forcing you to abandon your strategy."
+      },
+      {
+        "q": "How can you tell when a market has entered a sideways range?",
+        "a": "Look for price oscillating repeatedly between the same ceiling and floor, failing to print sustained higher highs or lower lows, and leaving long rejection wicks on both sides of brief breakout attempts."
+      },
+      {
+        "q": "How do you distinguish a broken trading system from an unfavorable market regime?",
+        "a": "Audit your journal for rule compliance first. If you followed every entry and exit rule cleanly and your losses occurred exclusively during tight, directionless ranges where breakouts immediately reversed, you are facing a temporary regime mismatch rather than a broken edge."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "risk",
+    "journaling"
+  ],
+  "image": {
+    "src": "sideways-market-drawdown",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบกติกาลดขนาดไม้เป็นขั้นบันได เต็มขนาด → 50% → 25% พร้อมเงื่อนไข (ภาพวาดประกอบ)",
+      "en": "Illustration of step-down position sizing from full size to half to quarter"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
