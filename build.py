@@ -2326,7 +2326,10 @@ def build(quiet: bool = False) -> int:
     pages[".assetsignore"] = ".build-mode\n.manifest.json\n.nojekyll\n"
 
     # 301s so /articles and /articles/ are one URL (Workers/Netlify honour this file)
-    redirects = ["/en /en/ 301"]
+    redirects = ["/en /en/ 301",
+                 # legacy sales URL from the content plan (CFG-07/08)
+                 "/products/trading-psychology-book /products/ 301",
+                 "/en/products/trading-psychology-book /en/products/ 301"]
     for lang in LANGS:
         for name in ("articles", "products", "about", "contact", "privacy", "terms", "sample"):
             path = page_url(lang, name).rstrip("/")
