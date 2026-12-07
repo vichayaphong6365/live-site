@@ -2502,7 +2502,10 @@ def build(quiet: bool = False) -> int:
     redirects = ["/en /en/ 301",
                  # legacy sales URL from the content plan (CFG-07/08)
                  "/products/trading-psychology-book /products/ 301",
-                 "/en/products/trading-psychology-book /en/products/ 301"]
+                 "/en/products/trading-psychology-book /en/products/ 301",
+                 # trailing-slash variants of the legacy sales URLs
+                 "/products/trading-psychology-book/ /products/ 301",
+                 "/en/products/trading-psychology-book/ /en/products/ 301"]
     for lang in LANGS:
         for name in ("articles", "products", "about", "contact", "privacy", "terms", "sample",
                  "author", "checklist"):
@@ -2515,6 +2518,8 @@ def build(quiet: bool = False) -> int:
             # legacy structure: /post/<slug>/ -> /articles/<slug>/
             old = ("post/%s" if lang == "th" else "en/post/%s") % post["slug"]
             redirects.append("/%s /%s/ 301" % (old, path))
+            # same legacy URL requested with a trailing slash
+            redirects.append("/%s/ /%s/ 301" % (old, path))
     pages["_redirects"] = "\n".join(sorted(set(redirects))) + "\n"
 
     for relpath, content in pages.items():
