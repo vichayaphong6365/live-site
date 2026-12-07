@@ -7,14 +7,20 @@
 | บทความ | รูปที่มี | สถานะ | ต้องทำ |
 |---|---|---|---|
 | `trading-psychology-guide` (ART-01) | `*-400/800/1200/1600.avif,webp,jpg` + `*-og.jpg` | **mockup** (ภาพวาดด้วยสคริปต์) | แทนด้วยภาพจริง |
+| `4-emotions-that-wreck-accounts` (ART-02) | ชุดเดียวกัน | **mockup** (การ์ด 4 อารมณ์) | แทนด้วยภาพจริง |
+| `fomo-trading-how-to-stop` (ART-03) | ชุดเดียวกัน | **mockup** (กราฟโซนไล่ราคา) | แทนด้วยภาพจริง |
+| `revenge-trading-stop-the-cycle` (ART-04) | ชุดเดียวกัน | **mockup** (การ์ด circuit breaker) | แทนด้วยภาพจริง |
+| `overtrading-signs-and-fix` (ART-05) | ชุดเดียวกัน | **mockup** (กราฟเทียบจำนวนไม้) | แทนด้วยภาพจริง |
 | `loss-aversion-cut-losses` (ART-06) | ชุดเดียวกัน | **mockup** | แทนด้วยภาพจริง |
 | `trading-plan-and-journal` (ART-10) | ชุดเดียวกัน | **mockup** (การ์ดแผนเทรด) | แทนด้วยภาพจริง |
 | `drawdown-recovery-90-days` (ART-11) | ชุดเดียวกัน | **mockup** (ไทม์ไลน์ 90 วัน) | แทนด้วยภาพจริง |
+| `why-good-traders-lose` (ART-13) | ชุดเดียวกัน | **mockup** (4 จุดบอดที่กราฟบอกไม่ได้) | แทนด้วยภาพจริง |
+| `10-trading-rules` (ART-15) | ชุดเดียวกัน | **mockup** (การ์ดกฎ 10 ข้อ 4 หมวด) | แทนด้วยภาพจริง |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
-| ART-02 … ART-18 (13 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
+| ART-07, 08, 09, 12, 14, 16, 17, 18 (8 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
 
-ภาพ mockup ทั้งสองมีข้อความในภาพว่า
-`Illustration — placeholder until a real chart screenshot is added`
+ภาพ mockup ทั้งหมดมีข้อความในภาพว่า
+`Illustration — placeholder until a real screenshot is added`
 และ caption บนหน้าเว็บระบุว่า "ภาพประกอบตัวอย่าง (mockup)" — เพื่อไม่ให้เข้าใจผิดว่าเป็นกราฟจริง
 
 ## ภาพจริงควรเป็นอะไร (ตามแผน E-E-A-T)
