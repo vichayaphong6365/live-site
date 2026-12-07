@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "sideways-market-drawdown",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบกติกาลดขนาดไม้เป็นขั้นบันได เต็มขนาด → 50% → 25% พร้อมเงื่อนไข (ภาพวาดประกอบ)",
-      "en": "Illustration of step-down position sizing from full size to half to quarter"
+      "th": "เรือไม้ลำเล็กนิ่งอยู่กลางทะเลเรียบ ไม่มีลม ไม่มีคลื่น",
+      "en": "A small wooden boat motionless on a flat calm sea"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ตลาดที่ไม่มีลมไม่ได้แปลว่าเรือพัง",
+      "en": "A windless market does not mean the boat is broken."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

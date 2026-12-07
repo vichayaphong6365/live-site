@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "probabilistic-thinking-trading",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบชุด 100 ไม้แบ่ง 5 บล็อก แพ้ 60 ชนะ 40 แต่รวมได้ +20R (ภาพวาดประกอบ ไม่ใช่ผลจริง)",
-      "en": "Illustration of 100 trades in five blocks: 60 losses, 40 wins, +20R in total"
+      "th": "ลูกเต๋าไม้สองลูกวางอยู่บนสมุดเปิดหน้าเปล่า",
+      "en": "Two wooden dice resting on an open blank notebook"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ผลของแต่ละไม้เป็นอิสระ สิ่งที่ควบคุมได้คือขนาดเดิมทุกครั้ง",
+      "en": "Each outcome is independent; the only thing you control is the same size every time."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

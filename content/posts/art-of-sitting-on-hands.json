@@ -53,17 +53,18 @@
   },
   "image": {
     "src": "art-of-sitting-on-hands",
+    "mockup": false,
     "alt": {
-      "th": "คนนั่งมองออกไปนอกหน้าต่างในแสงธรรมชาติ",
-      "en": "A person sitting and looking out of a window in daylight"
+      "th": "มือสองข้างวางนิ่งราบบนโต๊ะไม้เปล่า แสงธรรมชาติจากหน้าต่างด้านซ้าย",
+      "en": "Two hands resting flat and still on an empty wooden table in window light"
     },
     "caption": {
-      "th": "ภาพ: Stocksnap · CC0",
-      "en": "Photo: Stocksnap · CC0"
+      "th": "การนั่งทับมือคือการตัดสินใจ ไม่ใช่การรอ",
+      "en": "Sitting on your hands is a decision, not a wait."
     },
-    "license": "CC0",
-    "credit": "LinkedIn Sales Navigator",
-    "source_url": "https://stocksnap.io/photo/thinking-man-0XI3PE0LIO",
-    "query": "man thinking window"
+    "license": "own-work",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
   }
 }

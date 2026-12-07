@@ -53,18 +53,19 @@
   },
   "image": {
     "src": "reset-after-a-big-loss",
+    "mockup": false,
     "alt": {
-      "th": "สมุดบันทึกและปากกาวางอยู่บนโต๊ะ",
-      "en": "A notebook and a pen on a desk"
+      "th": "เก้าอี้ไม้ว่างข้างแล็ปท็อปที่ปิดฝาบนโต๊ะไม้ และแก้วกาแฟที่มีไอร้อนลอยขึ้น",
+      "en": "An empty wooden chair beside a closed laptop and a steaming mug on a wooden table"
     },
     "caption": {
-      "th": "ภาพ: Stocksnap · CC0",
-      "en": "Photo: Stocksnap · CC0"
+      "th": "วันที่ดีที่สุดหลังขาดทุน คือวันที่เราเลือกจะไม่เอาคืน",
+      "en": "The best day after a loss is the one where you choose not to win it back."
     },
-    "license": "CC0",
-    "credit": "Cathryn Lavery",
-    "source_url": "https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3",
-    "query": "writing journal desk"
+    "license": "own-work",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
   },
   "cta": "products"
 }

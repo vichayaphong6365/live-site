@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "multi-timeframe-discipline",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบลำดับชั้น 3 กรอบเวลา: กรอบใหญ่กำหนดทิศ กรอบกลางวางแผน กรอบเล็กหาจังหวะเข้า (ภาพวาดประกอบ)",
-      "en": "Illustration of a three-level timeframe hierarchy: direction, plan, entry"
+      "th": "แว่นขยายทองเหลืองสามอันขนาดต่างกันวางซ้อนกันบนโต๊ะไม้เก่า",
+      "en": "Three brass magnifying glasses of different sizes nested on an old wooden table"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ยิ่งส่องหลายชั้น ยิ่งเห็นรายละเอียดที่ไม่ช่วยให้ตัดสินใจดีขึ้น",
+      "en": "More layers of magnification show detail that does not improve the decision."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

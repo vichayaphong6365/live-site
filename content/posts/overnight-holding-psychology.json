@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "overnight-holding-psychology",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบเช็กลิสต์ 6 ข้อก่อนเข้านอนสำหรับคนถือออเดอร์ข้ามคืน (ภาพวาดประกอบ)",
-      "en": "Illustration of a six-point pre-sleep checklist for overnight positions"
+      "th": "ห้องนอนมืดยามค่ำ โทรศัพท์วางอยู่บนโต๊ะไม้ข้างเตียง แสงจากหน้าต่างสลัว",
+      "en": "A dim bedroom at night with a phone left on the wooden table beside the bed"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ความกังวลข้ามคืนมักวัดได้จากขนาดไม้ ไม่ใช่จากความผันผวนของตลาด",
+      "en": "Overnight anxiety is measured by position size, not by market volatility."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

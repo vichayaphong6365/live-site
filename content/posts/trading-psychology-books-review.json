@@ -53,16 +53,16 @@
   "cta": "products",
   "image": {
     "src": "trading-psychology-books-review",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบหนังสือจิตวิทยาการเทรด 5 เล่ม พร้อมบอกว่าแต่ละเล่มแก้ปัญหาอะไร (ภาพวาดประกอบ)",
-      "en": "Illustration of five trading psychology books and the job each one does"
+      "th": "หนังสือเก่าสีอุ่นห้าเล่มวางซ้อนกันบนโต๊ะไม้ข้างแก้วชาเย็น แสงบ่ายส่องจากด้านซ้าย",
+      "en": "Five worn hardcover books stacked beside a glass of tea in warm afternoon light"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "หนังสือที่ดีไม่เคยแทนการฝึก แต่ช่วยให้รู้ว่าควรฝึกอะไร",
+      "en": "A good book never replaces practice; it tells you what to practise."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

@@ -15,15 +15,15 @@
 | `trading-plan-and-journal` (ART-10) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `drawdown-recovery-90-days` (ART-11) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `why-good-traders-lose` (ART-13) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
-| `10-trading-rules` (ART-15) | ชุดเดียวกัน | **mockup** (การ์ดกฎ 10 ข้อ 4 หมวด) | แทนด้วยภาพจริง |
+| `10-trading-rules` (ART-15) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `trading-discipline-rules` (ART-09) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
-| `trading-psychology-books-review` (ART-14) | ชุดเดียวกัน | **mockup** (หนังสือ 5 เล่ม + หน้าที่ของแต่ละเล่ม) | แทนด้วยภาพจริง |
+| `trading-psychology-books-review` (ART-14) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `fear-in-trading` (ART-08) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
-| `probabilistic-thinking-trading` (ART-12) | ชุดเดียวกัน | **mockup** (100 ไม้ 5 บล็อก +20R) | แทนด้วยภาพจริง |
-| `overnight-holding-psychology` (ART-16) | ชุดเดียวกัน | **mockup** (เช็กลิสต์ 6 ข้อก่อนนอน) | แทนด้วยภาพจริง |
-| `sideways-market-drawdown` (ART-17) | ชุดเดียวกัน | **mockup** (ขั้นบันไดลดขนาดไม้) | แทนด้วยภาพจริง |
+| `probabilistic-thinking-trading` (ART-12) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `overnight-holding-psychology` (ART-16) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `sideways-market-drawdown` (ART-17) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `confirmation-bias-trading` (ART-07) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
-| `multi-timeframe-discipline` (ART-18) | ชุดเดียวกัน | **mockup** (ลำดับชั้น 3 TF) | แทนด้วยภาพจริง |
+| `multi-timeframe-discipline` (ART-18) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
 | — | — | ครบทุกบทความแล้ว | เหลือเปลี่ยน mockup เป็นภาพจริง |
 

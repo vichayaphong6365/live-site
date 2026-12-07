@@ -54,16 +54,16 @@
   "cta": "products",
   "image": {
     "src": "10-trading-rules",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบการ์ดสรุปกฎการเทรด 10 ข้อ แบ่ง 4 หมวดลงในแผน 1 หน้า (ภาพวาดประกอบ)",
-      "en": "Illustration of a ten-rule card grouped into four categories on one page"
+      "th": "หินสีเทาสิบก้อนเรียงเป็นเส้นตรงบนกระดาษสีครีม มีเงาจางใต้ก้อนหิน",
+      "en": "Ten small grey stones in a straight line on cream paper"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "สิบกฎ ไม่ใช่ยี่สิบ เพราะกฎที่จำหน้างานไม่ได้คือกฎที่ไม่มีอยู่",
+      "en": "Ten rules, not twenty: a rule you cannot recall mid-trade does not exist."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

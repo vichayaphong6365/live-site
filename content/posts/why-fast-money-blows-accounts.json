@@ -53,17 +53,18 @@
   },
   "image": {
     "src": "why-fast-money-blows-accounts",
+    "mockup": false,
     "alt": {
-      "th": "หน้าจอกราฟราคาในตลาดการเงินบนจอคอมพิวเตอร์",
-      "en": "A market price chart on a computer screen"
+      "th": "ไม้ขีดไฟเล่มเดียวกำลังลุกไหม้สว่างอยู่ในความมืดสนิท มีควันลอยขึ้น",
+      "en": "A single match burning bright in complete darkness, smoke rising"
     },
     "caption": {
-      "th": "ภาพ: Stocksnap · CC0",
-      "en": "Photo: Stocksnap · CC0"
+      "th": "ความเร็วที่สว่างที่สุดมักดับเร็วที่สุด",
+      "en": "The brightest speed is usually the first to go out."
     },
-    "license": "CC0",
-    "credit": "Altered Reality",
-    "source_url": "https://stocksnap.io/photo/stock-market-BI0OXVDDLY",
-    "query": "stock market"
+    "license": "own-work",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
   }
 }
