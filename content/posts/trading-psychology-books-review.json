@@ -1,0 +1,70 @@
+{
+  "slug": "trading-psychology-books-review",
+  "seo": {
+    "th": {
+      "title": "หนังสือจิตวิทยาการเทรด: เล่มไหนเหมาะกับคุณ",
+      "description": "รีวิวหนังสือจิตวิทยาการเทรด 5 เล่มดัง เปรียบเทียบจุดเด่นข้อจำกัดว่าเล่มไหนเหมาะกับมือใหม่ คนเทรดจริง และคนที่มองหาคู่มือลงมือทำภาษาไทย"
+    },
+    "en": {
+      "title": "Best Trading Psychology Books (Reviewed)",
+      "description": "Five trading psychology books compared: which suits beginners, which suits active traders, and which actually changes behaviour."
+    }
+  },
+  "th": {
+    "title": "หนังสือจิตวิทยาการเทรด: เล่มไหนเหมาะกับคุณ",
+    "excerpt": "การอ่านหนังสือจิตวิทยาการเทรดหลายสิบเล่มไม่ได้ทำให้พอร์ตนิ่งขึ้นหากเลือกไม่ตรงกับปัญหาที่กำลังเจอ มาเปรียบเทียบ 5 เล่มหลักแบบตรงไปตรงมาทั้งจุดเด่น ข้อจำกัด และลำดับการอ่านที่เหมาะกับคุณ",
+    "faq": [
+      {
+        "q": "Trading in the Zone เหมาะกับมือใหม่ไหม",
+        "a": "เหมาะสำหรับมือใหม่ที่มีพื้นฐานการส่งคำสั่งซื้อขายและเข้าใจความเสี่ยงเบื้องต้นแล้ว เพราะหนังสือเล่มนี้ช่วยวางกรอบความคิดเรื่องความน่าจะเป็นได้ชัดเจนตั้งแต่ต้น อย่างไรก็ตาม มือใหม่อาจรู้สึกว่าเนื้อหาค่อนข้างเป็นนามธรรมและไม่มีแบบฝึกหัดเป็นขั้นตอน จึงควรอ่านควบคู่กับการฝึกบันทึกการเทรดจริง"
+      },
+      {
+        "q": "หนังสือไทยเล่มไหนอ่านแล้วใช้ได้จริง",
+        "a": "หนังสือจิตวิทยาการเทรดภาษาไทยแท้ ๆ ยังมีจำนวนน้อยมากและส่วนใหญ่เป็นฉบับแปลจากต่างประเทศ ซึ่งมักเน้นอธิบายแนวคิดมากกว่าการลงมือปฏิบัติ ไม่มีหนังสือภาษาไทยเล่มใดทดแทนการฝึกวินัยหน้ากราฟได้ แต่หากต้องการเครื่องมือที่หยิบใช้ได้ทันที คู่มือภาคปฏิบัติที่มีแบบฝึกและเทมเพลตให้กรอกจริงจะช่วยปิดช่องว่างระหว่างการอ่านกับการลงมือทำได้ดีกว่า"
+      },
+      {
+        "q": "ควรเริ่มเล่มไหนก่อนถ้าเวลาจำกัด",
+        "a": "หากมีเวลาจำกัดและต้องการอ่านเพียงเล่มเดียวให้จบเพื่อปรับมุมมองการเทรด แนะนำให้เริ่มจาก Trading in the Zone ของ Mark Douglas เพราะสรุปแก่นความคิดเรื่องการยอมรับความเสี่ยงและการคิดเป็นชุดความน่าจะเป็นได้ครบถ้วนในเล่มเดียวโดยไม่ต้องใช้พื้นฐานจิตวิทยาเชิงลึก"
+      }
+    ]
+  },
+  "en": {
+    "title": "Best Trading Psychology Books (Reviewed)",
+    "excerpt": "Reading dozens of trading psychology books will not steady your equity curve if you pick the wrong book for your current bottleneck. Compare five core titles by core thesis, ideal reader, and honest limitations.",
+    "faq": [
+      {
+        "q": "Is Trading in the Zone suitable for beginners?",
+        "a": "It works well for beginners who already understand order mechanics and basic risk sizing because it builds a clear probabilistic mindset early on. However, its concepts are fairly philosophical and lack step-by-step drills, so newer traders should pair it with structured journaling."
+      },
+      {
+        "q": "Which Thai-language trading psychology books work best in practice?",
+        "a": "Original Thai titles on trading psychology remain scarce, with most options being translations of Western classics that emphasize theory over daily drills. No book can replace live execution practice, though a practical Thai workbook with fillable templates and checklists bridges the gap between reading and action."
+      },
+      {
+        "q": "Which book should you read first if you have limited time?",
+        "a": "If you only have time to finish one book, start with Trading in the Zone by Mark Douglas. It distills risk acceptance and probabilistic thinking into a focused framework without requiring prior background in behavioral science."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ],
+  "cta": "products",
+  "image": {
+    "src": "trading-psychology-books-review",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบหนังสือจิตวิทยาการเทรด 5 เล่ม พร้อมบอกว่าแต่ละเล่มแก้ปัญหาอะไร (ภาพวาดประกอบ)",
+      "en": "Illustration of five trading psychology books and the job each one does"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

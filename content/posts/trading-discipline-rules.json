@@ -1,0 +1,70 @@
+{
+  "slug": "trading-discipline-rules",
+  "seo": {
+    "th": {
+      "title": "วินัยการเทรด: สร้างกฎให้ทำตามแผนได้จริง",
+      "description": "วินัยการเทรดสร้างได้อย่างไร ทำไมการใช้พลังใจฝืนบังคับตัวเองถึงล้มเหลวเสมอ พร้อมวิธีออกแบบสภาพแวดล้อมและกฎเหล็ก 5 ข้อที่ทำตามได้จริงทุกวัน"
+    },
+    "en": {
+      "title": "Trading Discipline: Build Rules You Follow",
+      "description": "Discipline is a system, not willpower. Design five rules you can actually keep, build the environment, and stop relying on motivation."
+    }
+  },
+  "th": {
+    "title": "วินัยการเทรด: สร้างกฎให้ทำตามแผนได้จริง",
+    "excerpt": "วินัยไม่ใช่พรสวรรค์หรือการนั่งกัดฟันฝืนตัวเองหน้ากราฟ แต่คือการออกแบบสภาพแวดล้อมและกฎเหล็กที่วัดผลได้เพื่อให้การทำตามแผนเป็นเรื่องง่ายที่สุด",
+    "faq": [
+      {
+        "q": "วินัยสร้างได้จริงหรือต้องมีพรสวรรค์",
+        "a": "วินัยสร้างได้จริงผ่านการออกแบบระบบและสภาพแวดล้อม ไม่ใช่พรสวรรค์ติดตัวมาตั้งแต่เกิด คนที่ดูเหมือนมีวินัยสูงหน้ากราฟมักไม่ใช่คนที่อดทนเก่งกว่าคนอื่น แต่เป็นคนที่ตัดทางเลือกที่เสี่ยงออกไปล่วงหน้าและใช้กติกาที่เป็นขั้นตอนคั่นกลางก่อนลงมือทำ"
+      },
+      {
+        "q": "ทำตามแผนได้ 3 วันแล้วหลุด แก้ยังไง",
+        "a": "อาการทำได้ไม่กี่วันแล้วหลุดมักเกิดจากการพึ่งพาพลังใจมากเกินไป ตั้งกฎซับซ้อนเกินกว่าจะจำได้หน้างาน หรือปล่อยให้ตัวเองยังอยู่ในสภาพแวดล้อมเดิมที่กระตุ้นให้กดปุ่ม ให้ลดกฎเหลือเพียง 5 ข้อที่วัดผลได้ชัดเจน และจัดตารางทบทวนรายสัปดาห์เพื่อจับจุดที่หลุดซ้ำ"
+      },
+      {
+        "q": "ต้องมีกฎกี่ข้อจึงพอดี",
+        "a": "จำนวนกฎที่พอดีและใช้งานได้จริงในชีวิตประจำวันคือประมาณ 5 ข้อหลัก เพราะสมองสามารถตรวจสอบครบทุกข้อได้ภายในไม่กี่วินาทีแม้ในช่วงที่ตลาดเคลื่อนไหวเร็ว หากตั้งกฎมากเกินไปจนจำไม่หมด สมองจะเกิดอาการล้าและเลิกทำตามทั้งหมดทันทีที่เจอแรงกดดัน"
+      }
+    ]
+  },
+  "en": {
+    "title": "Trading Discipline: Build Rules You Follow",
+    "excerpt": "Discipline is not an innate gift or a test of white-knuckle willpower at the screen. It is an engineered environment paired with five measurable rules that make following your plan the path of least resistance.",
+    "faq": [
+      {
+        "q": "Can trading discipline really be built, or does it require natural talent?",
+        "a": "Trading discipline is a learnable operational habit built through environment design and clear procedures, not an inborn personality trait. Traders who appear effortlessly disciplined rarely possess superhuman self-control; they simply remove impulsive options before the market opens."
+      },
+      {
+        "q": "How do you fix sticking to your plan for three days and then breaking every rule?",
+        "a": "Relapsing after a few disciplined days happens when you rely on willpower instead of structural friction, write overly complex rules, or remain exposed to screen triggers. Simplify your rulebook down to five measurable checks and run a fifteen-minute weekly review to catch recurring slip points."
+      },
+      {
+        "q": "How many trading rules is the right number to follow consistently?",
+        "a": "Five core rules is the practical sweet spot because you can verify every single one in seconds under live market pressure. Writing twenty detailed rules causes decision fatigue, leading traders to abandon the entire list the moment volatility spikes."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "journaling"
+  ],
+  "image": {
+    "src": "trading-discipline-rules",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบกฎเหล็ก 5 ข้อ พร้อมวิธีตรวจว่าทำตามหรือไม่ในวันถัดไป (ภาพวาดประกอบ)",
+      "en": "Illustration of five rules with the daily check that proves compliance"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
