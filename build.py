@@ -15,6 +15,7 @@ canonical / hreflang / OpenGraph / JSON-LD and an automatic table of contents.
 from __future__ import annotations
 
 import html as htmllib
+import hashlib
 import json
 import math
 import os
@@ -338,6 +339,7 @@ IMG_WIDTHS = (400, 800, 1200, 1600, 2400)  # candidates; each post only ships wh
 HERO_SIZES = "(max-width: 764px) calc(100vw - 44px), 720px"
 CARD_SIZES = "(max-width: 700px) calc(100vw - 44px), (max-width: 1000px) 50vw, 33vw"
 _width_cache: dict[str, list[int]] = {}
+_ver_cache: dict[str, str] = {}
 
 
 def image_widths(slug: str) -> list[int]:
@@ -355,9 +357,27 @@ def image_widths(slug: str) -> list[int]:
     return _width_cache[slug]
 
 
+def image_query(slug: str) -> str:
+    """Short content hash so replaced artwork busts the immutable image cache."""
+    if slug in _ver_cache:
+        return _ver_cache[slug]
+    ver = ""
+    for suffix in ("1600.jpg", "1200.jpg"):
+        path = os.path.join(ROOT, "assets", "img", "%s-%s" % (slug, suffix))
+        if os.path.exists(path):
+            digest = hashlib.sha1()
+            with open(path, "rb") as fh:
+                digest.update(fh.read(131072))
+            ver = "?v=" + digest.hexdigest()[:8]
+            break
+    _ver_cache[slug] = ver
+    return ver
+
+
 def srcset(slug: str, url: str, ext: str) -> str:
+    q = image_query(slug)
     return ", ".join(
-        "%s %dw" % (rel(url, "assets/img/%s-%d.%s" % (slug, width, ext)), width)
+        "%s%s %dw" % (rel(url, "assets/img/%s-%d.%s" % (slug, width, ext)), q, width)
         for width in image_widths(slug)
     )
 
@@ -381,7 +401,7 @@ def picture(slug: str, alt: str, sizes: str, url: str,
     ) % (
         esc(srcset(slug, url, "avif")), esc(sizes),
         esc(srcset(slug, url, "webp")), esc(sizes),
-        esc(rel(url, "assets/img/%s-%d.jpg" % (slug, fallback))),
+        esc(rel(url, "assets/img/%s-%d.jpg" % (slug, fallback)) + image_query(slug)),
         esc(srcset(slug, url, "jpg")), esc(sizes),
         max_w, max_h, esc(alt), loading, prio,
     )
@@ -895,7 +915,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
     if img:
         alt_text = (img.get("alt") or {}).get(lang, "")
         hero_src = rel(url, "assets/img/%s-1200.jpg" % slug)
-        og_path = "assets/img/%s-og.jpg" % slug
+        og_path = "assets/img/%s-og.jpg%s" % (slug, image_query(slug))
         hero = ('<figure class="post-hero">%s%s</figure>' % (
             picture(slug, alt_text, HERO_SIZES, url, eager=True, priority=True),
             ('<figcaption>%s</figcaption>' % esc((img.get("caption") or {}).get(lang, ""))
