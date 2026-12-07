@@ -1,0 +1,70 @@
+{
+  "slug": "multi-timeframe-discipline",
+  "seo": {
+    "th": {
+      "title": "เทรดหลาย Timeframe: วิธีไม่ให้สับสนสัญญาณ",
+      "description": "เทรดหลาย Timeframe แล้วเกิดอาการลังเลเปลี่ยนแผนกลางทางทุกครั้ง เพราะขาดลำดับชั้นข้อมูล ดูวิธีกำหนด TF หลัก-รอง และกฎห้ามแก้แผนหน้างาน"
+    },
+    "en": {
+      "title": "Multi-Timeframe Discipline: End Chart Paralysis",
+      "description": "A fixed top-down timeframe hierarchy, the rule for conflicting signals, and why plan changes mid-trade cost more than bad entries."
+    }
+  },
+  "th": {
+    "title": "เทรดหลาย Timeframe: วิธีไม่ให้สับสนสัญญาณ",
+    "excerpt": "การเปิดกราฟหลายหน้าต่างพร้อมกันไม่ได้ช่วยให้มองเห็นภาพชัดขึ้นเสมอไปหากขาดลำดับชั้นในการตัดสินใจ มาจัดระบบวิเคราะห์จากบนลงล่างและตั้งกฎห้ามเปลี่ยนแผนกลางทาง",
+    "faq": [
+      {
+        "q": "ควรเริ่มวิเคราะห์จาก TF ไหนก่อน",
+        "a": "ควรเริ่มต้นวิเคราะห์จากกรอบเวลาที่ใหญ่กว่ากรอบเวลาที่คุณใช้กดส่งคำสั่งซื้อขายเสมอ เพื่อมองเห็นแนวโน้มหลักและแนวรับแนวต้านสำคัญของตลาดก่อน จากนั้นจึงค่อยย่อลงมาดูกรอบเวลาหลักและกรอบเวลาย่อยเพื่อหาจังหวะเข้าและวางจุดตัดขาดทุนที่แม่นยำ"
+      },
+      {
+        "q": "TF เล็กขัด TF ใหญ่ เชื่ออันไหน",
+        "a": "ให้ยึดกรอบเวลาใหญ่เป็นตัวตัดสินทิศทางหลักเสมอ ส่วนกรอบเวลาเล็กใช้สำหรับหาจังหวะเข้าและกำหนดจุดยอมแพ้เท่านั้น หากสัญญาณของทั้งสองกรอบเวลาขัดแย้งกันอย่างชัดเจน วิธีที่ปลอดภัยที่สุดคือการรอจนกว่ากรอบเวลาเล็กจะกลับมาเคลื่อนไหวสอดคล้องกับทิศทางของกรอบเวลาใหญ่"
+      },
+      {
+        "q": "ใช้กี่ TF จึงพอดี",
+        "a": "จำนวนกรอบเวลาที่พอดีและไม่สร้างความสับสนคือ 2 ถึง 3 กรอบเวลาที่เรียงลำดับความสัมพันธ์กันอย่างเหมาะสม เช่น กรอบเวลาภาพรวม กรอบเวลาวางแผนหลัก และกรอบเวลาหาจังหวะเข้า การเปิดหน้าจอดูกราฟพร้อมกัน 5 หรือ 6 กรอบเวลาจะทำให้เกิดข้อมูลขัดแย้งกันเองจนตัดสินใจได้แย่ลง"
+      }
+    ]
+  },
+  "en": {
+    "title": "Multi-Timeframe Discipline: End Chart Paralysis",
+    "excerpt": "Opening six chart windows at once rarely improves accuracy—it creates conflicting noise that triggers mid-trade plan changes. Establish a fixed top-down hierarchy and clear rules for conflicting signals.",
+    "faq": [
+      {
+        "q": "Which timeframe should you analyze first?",
+        "a": "Always start with a higher timeframe above your execution chart to map dominant trend structure and major support or resistance zones. Once the broader direction is clear, step down to your primary and entry timeframes strictly to refine timing and stop placement."
+      },
+      {
+        "q": "Which timeframe should you trust when lower and higher timeframes conflict?",
+        "a": "Trust the higher timeframe for overall trade direction and the lower timeframe solely for entry timing and structural stop placement. When both timeframes send opposing directional signals, stand aside until lower-timeframe momentum aligns back with the higher-timeframe trend."
+      },
+      {
+        "q": "How many timeframes are ideal to use without getting overwhelmed?",
+        "a": "Two to three logically spaced timeframes—covering broader context, primary setup structure, and entry execution—provide clarity without clutter. Watching five or six timeframes simultaneously floods you with contradictory signals and leads to hesitation."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "journaling"
+  ],
+  "image": {
+    "src": "multi-timeframe-discipline",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบลำดับชั้น 3 กรอบเวลา: กรอบใหญ่กำหนดทิศ กรอบกลางวางแผน กรอบเล็กหาจังหวะเข้า (ภาพวาดประกอบ)",
+      "en": "Illustration of a three-level timeframe hierarchy: direction, plan, entry"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

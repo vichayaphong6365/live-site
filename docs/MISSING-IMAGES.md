@@ -22,8 +22,10 @@
 | `probabilistic-thinking-trading` (ART-12) | ชุดเดียวกัน | **mockup** (100 ไม้ 5 บล็อก +20R) | แทนด้วยภาพจริง |
 | `overnight-holding-psychology` (ART-16) | ชุดเดียวกัน | **mockup** (เช็กลิสต์ 6 ข้อก่อนนอน) | แทนด้วยภาพจริง |
 | `sideways-market-drawdown` (ART-17) | ชุดเดียวกัน | **mockup** (ขั้นบันไดลดขนาดไม้) | แทนด้วยภาพจริง |
+| `confirmation-bias-trading` (ART-07) | ชุดเดียวกัน | **mockup** (ตาราง 2 คอลัมน์) | แทนด้วยภาพจริง |
+| `multi-timeframe-discipline` (ART-18) | ชุดเดียวกัน | **mockup** (ลำดับชั้น 3 TF) | แทนด้วยภาพจริง |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
-| ART-07, ART-18 (2 ตอน) | — | ยังไม่มี | ต้องใช้ภาพจริง 1 ภาพ/บทความ |
+| — | — | ครบทุกบทความแล้ว | เหลือเปลี่ยน mockup เป็นภาพจริง |
 
 ภาพ mockup ทั้งหมดมีข้อความในภาพว่า
 `Illustration — placeholder until a real screenshot is added`

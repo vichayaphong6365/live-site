@@ -1,0 +1,70 @@
+{
+  "slug": "confirmation-bias-trading",
+  "seo": {
+    "th": {
+      "title": "อคติในการเทรด: หยุดเข้าข้างกราฟจนพอร์ตพัง",
+      "description": "อคติในการเทรด (Confirmation Bias) ทำให้เราเลือกเสพแต่ข้อมูลที่เข้าข้างตัวเอง รู้ทันสัญญาณหลงรักสถานะและวิธีมองกราฟอย่างเป็นกลาง"
+    },
+    "en": {
+      "title": "Confirmation Bias: Stop Marrying Your Trades",
+      "description": "How confirmation bias turns analysis into an echo chamber, the signs you are married to a position, and a process to stay neutral."
+    }
+  },
+  "th": {
+    "title": "อคติในการเทรด: หยุดเข้าข้างกราฟจนพอร์ตพัง",
+    "excerpt": "เมื่อเราเปิดออเดอร์ไปแล้ว สมองจะหยุดทำหน้าที่นักวิเคราะห์และเปลี่ยนเป็นทนายความที่คอยหาหลักฐานมาแก้ต่างให้สถานะที่ถืออยู่ มาสร้างกระบวนการสองคอลัมน์เพื่อมองกราฟอย่างเป็นกลาง",
+    "faq": [
+      {
+        "q": "หลงรักสถานะสังเกตได้อย่างไร",
+        "a": "สังเกตได้จากพฤติกรรมที่เรามองข้ามสัญญาณกลับตัวที่ชัดเจนบนกราฟ เปลี่ยนคำเรียกจากการเก็งกำไรระยะสั้นเป็นการถือลงทุนระยะยาวเมื่อราคาติดลบ และรู้สึกหงุดหงิดเมื่อเห็นบทวิเคราะห์ที่มองทิศทางตรงข้ามกับออเดอร์ที่ตัวเองถืออยู่"
+      },
+      {
+        "q": "หาข่าวเข้าข้างตัวเองผิดตรงไหน",
+        "a": "การค้นหาข่าวสารหรือความเห็นของคนอื่นหลังจากเปิดสถานะไปแล้วมักกลายเป็นการคัดเลือกเฉพาะข้อมูลที่ช่วยปลอบใจให้ถือต่อ ซึ่งทำให้คุณมองไม่เห็นความเสี่ยงจริงที่กำลังก่อตัวขึ้นและละเลยการตัดขาดทุนตามแผนที่วางไว้"
+      },
+      {
+        "q": "ทำให้ตัวเองเป็นกลางหน้ากราฟได้จริงไหม",
+        "a": "ทำได้จริงผ่านการสร้างกติกาบังคับให้เขียนข้อโต้แย้งและเงื่อนไขที่ทำให้แผนผิดทางออกมาเป็นลายลักษณ์อักษรก่อนกดส่งคำสั่งซื้อขาย การบังคับตัวเองให้สวมบทบาทผู้คัดค้านก่อนเปิดสถานะช่วยลดการเข้าข้างตัวเองได้อย่างเป็นระบบ"
+      }
+    ]
+  },
+  "en": {
+    "title": "Confirmation Bias: Stop Marrying Your Trades",
+    "excerpt": "The moment you enter a trade, your brain stops acting like an objective analyst and turns into a defense attorney hunting for reasons to hold on. Use a two-column process to stay neutral at the screen.",
+    "faq": [
+      {
+        "q": "How can you tell when you are married to a trading position?",
+        "a": "You can spot it when you ignore obvious reversal signals on your chart, rebrand a failed short-term trade as a long-term investment, and feel irritated toward any analysis pointing in the opposite direction of your open position."
+      },
+      {
+        "q": "What is wrong with searching for news that supports your trade?",
+        "a": "Reading news or social commentary after entering a position turns research into selective comfort-seeking. You filter out genuine warning signs while clinging to headlines that rationalize holding past your planned stop-loss."
+      },
+      {
+        "q": "Can you genuinely stay neutral when looking at live charts?",
+        "a": "Yes, by installing a mandatory pre-trade rule that forces you to write down counterarguments and exact invalidation triggers before clicking buy or sell. Deliberately arguing against your own setup on paper prevents emotional attachment once money is at risk."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "cases"
+  ],
+  "image": {
+    "src": "confirmation-bias-trading",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบตารางสองคอลัมน์ หลักฐานที่สนับสนุน vs ที่ค้าน พร้อมเงื่อนไขที่ทำให้คิดผิด (ภาพวาดประกอบ)",
+      "en": "Illustration of a two-column trade audit: supporting evidence against opposing evidence"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
