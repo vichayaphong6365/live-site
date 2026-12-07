@@ -255,6 +255,11 @@
     }
   }
 
+  /* ---------------- print buttons (checklist) ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-print]"), function (btn) {
+    btn.addEventListener("click", function () { window.print(); });
+  });
+
   /* ---------------- copy link ---------------- */
   function toast(message) {
     var el = document.createElement("div");

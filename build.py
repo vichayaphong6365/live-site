@@ -65,6 +65,13 @@ UI = {
         "contact_title": "ติดต่อเรา",
         "nav_privacy": "นโยบายความเป็นส่วนตัว",
         "nav_terms": "ข้อกำหนดการใช้บริการ",
+        "nav_author": "ผู้เขียน",
+        "nav_checklist": "เช็กลิสต์ฟรี",
+        "written_by": "เขียนโดย",
+        "author_name": "เด็ด",
+        "author_bio": "นักเทรดอิสระ ประสบการณ์กว่า 10 ปี ในหุ้นไทย TFEX และ Forex — เขียนเรื่องจิตวิทยาการเทรดและวินัย",
+        "author_role": "นักเทรดอิสระ · ผู้เขียนคู่มือ",
+        "author_link": "อ่านประวัติผู้เขียน",
         "legal_label": "ข้อมูลทางกฎหมาย",
         "rss": "RSS",
         "see_toc": "ดูสารบัญ 5 ภาค 15 บท",
@@ -152,6 +159,13 @@ UI = {
         "contact_title": "Contact",
         "nav_privacy": "Privacy policy",
         "nav_terms": "Terms of service",
+        "nav_author": "Author",
+        "nav_checklist": "Free checklist",
+        "written_by": "Written by",
+        "author_name": "Ded",
+        "author_bio": "Independent trader with 10+ years across Thai equities, TFEX and FX — writing about trading psychology and discipline.",
+        "author_role": "Independent trader · Author",
+        "author_link": "Read the author profile",
         "legal_label": "Legal",
         "rss": "RSS",
         "see_toc": "See the 5 parts",
@@ -255,6 +269,8 @@ PAGE_PATHS = {
     "privacy": "privacy/",
     "terms": "terms/",
     "sample": "sample/",
+    "author": "author/",
+    "checklist": "checklist/",
 }
 
 
@@ -502,7 +518,7 @@ def nav_html(lang: str, url: str, active: str) -> str:
 
 def footer_nav(lang: str, url: str) -> str:
     items = [("home", "nav_home"), ("articles", "nav_articles"), ("products", "nav_products"),
-             ("about", "nav_about"), ("contact", "nav_contact")]
+             ("about", "nav_about"), ("author", "nav_author"), ("contact", "nav_contact")]
     return "".join('<li><a href="%s">%s</a></li>'
                    % (esc(rel(url, page_url(lang, name))), esc(UI[lang][key]))
                    for name, key in items)
@@ -598,6 +614,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         <li><a href="mailto:%(email)s">%(email)s</a></li>
         <li><a href="%(products_url)s">%(manual)s</a></li>
         <li><a href="%(contact_url)s">%(contact_page)s</a></li>
+        <li><a href="%(checklist_url)s">%(checklist_label)s</a></li>
         <li><a href="%(feed_url)s" type="application/rss+xml">%(rss)s</a></li>
       </ul>
     </div>
@@ -651,6 +668,8 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
         "email": esc((site.get("contact") or {}).get("email", "")),
         "contact_url": esc(rel(url, page_url(lang, "contact"))),
         "contact_page": esc(t["contact_title"]),
+        "checklist_url": esc(rel(url, page_url(lang, "checklist"))),
+        "checklist_label": esc(t["nav_checklist"]),
         "products_url": esc(rel(url, page_url(lang, "products"))),
         "manual": esc(t["nav_cta"]),
         "year": str(date.today().year),
@@ -879,7 +898,8 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
             "mainEntityOfPage": {"@type": "WebPage",
                                  "@id": site["base_url"].rstrip("/") + "/" + url},
             "url": site["base_url"].rstrip("/") + "/" + url,
-            "author": {"@type": "Organization", "name": site["author"]},
+            "author": {"@type": "Person", "name": t["author_name"],
+                       "url": site["base_url"].rstrip("/") + "/" + page_url(lang, "author")},
             "publisher": {"@type": "Organization", "name": site["author"]},
             "articleSection": [((site.get("tags", {}).get(x) or {}).get(lang, x))
                                for x in (post.get("tags") or [])],
@@ -912,6 +932,17 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
             ],
         })
 
+    author_box = (
+        '<aside class="author-box">'
+        '<img src="%s" alt="" width="56" height="56" loading="lazy">'
+        '<div><p class="author-label">%s</p>'
+        '<p class="author-name"><a href="%s">%s</a></p>'
+        '<p class="author-bio">%s <a href="%s">%s →</a></p></div></aside>'
+        % (esc(rel(url, "assets/brand/icon-day-1024.png")), esc(t["written_by"]),
+           esc(rel(url, page_url(lang, "author"))), esc(t["author_name"]),
+           esc(t["author_bio"]), esc(rel(url, page_url(lang, "author"))),
+           esc(t["author_link"])))
+
     head = head_block(
         lang=lang, url=url, title=title, description=description, site=site,
         page_type="article",
@@ -940,6 +971,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
 <div class="prose">
 %(content)s
 </div>
+%(author_box)s
 %(related)s
 %(postnav)s
 </article>""" % {
@@ -956,6 +988,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
         "copy": esc(t["copy"]),
         "toc": toc,
         "content": body_html,
+        "author_box": author_box,
         "related": related_block(post, posts, lang, url, site),
         "postnav": postnav_block(post, posts, lang, url),
     }
@@ -1613,7 +1646,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   <ul class="bullets">%(includes)s</ul>
   <p class="guarantee">%(guarantee)s</p>
   <button class="btn" type="button" data-open="checkout">%(cta)s</button>
-  <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a></p>
+  <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a> · <a href="%(checklist)s">%(checklist_label)s →</a></p>
   <div class="faq-list">%(faqs)s</div>
 </section>
 
@@ -1656,6 +1689,8 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "articles": esc(rel(url, page_url(lang, "articles"))),
         "view_all": esc(t["view_all"]),
         "sample": esc(rel(url, page_url(lang, "sample"))),
+        "checklist": esc(rel(url, page_url(lang, "checklist"))),
+        "checklist_label": esc(t["nav_checklist"]),
         "see_toc": esc(t["see_toc"]),
         "read_sample": esc(t["read_sample"]),
     }
@@ -2004,6 +2039,91 @@ body.nf-page main{flex:1 0 auto;display:flex;align-items:center}
 """ % {"base": base, "name": esc(site["name"]), "css": css, "year": year}
 
 
+def render_author(lang: str, site: dict) -> str:
+    data = load_page("author")
+    url = page_url(lang, "author")
+    t = UI[lang]
+    title = data["title"][lang]
+    body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, {})
+    toc = render_toc(heads, lang)
+    base = site["base_url"].rstrip("/")
+    card = ('<div class="author-card">'
+            '<img class="author-mark" src="%s" alt="" width="88" height="88" loading="lazy">'
+            '<div class="author-card-body">'
+            '<p class="author-label">%s</p>'
+            '<h2 class="author-name">%s</h2>'
+            '<p class="author-role">%s</p>'
+            '<p class="author-facts">%s</p>'
+            '</div></div>'
+            % (esc(rel(url, "assets/brand/icon-day-1024.png")), esc(t["written_by"]),
+               esc(t["author_name"]), esc(t["author_role"]), esc(t["author_bio"])))
+    lede = data[lang].get("lede", "")
+    body = ('<header class="page-head"><h1>%s</h1>%s</header>'
+            '<section class="section"><div class="author-wrap">%s%s'
+            '<div class="prose">%s</div></div></section>'
+            % (esc(title), '<p class="lede">%s</p>' % esc(lede) if lede else "",
+               card, toc, body_html))
+    person_id = base + "/" + url + "#person"
+    head = head_block(
+        lang=lang, url=url,
+        title=data["seo"][lang]["title"],
+        description=data["seo"][lang]["description"],
+        site=site, page_type="profile",
+        alternates={"th": page_url("th", "author"), "en": page_url("en", "author")},
+        structured=[{
+            "@type": "Person",
+            "@id": person_id,
+            "name": t["author_name"],
+            "jobTitle": t["author_role"],
+            "description": t["author_bio"],
+            "url": base + "/" + url,
+            "knowsAbout": ["Trading Psychology", "Behavioural Finance",
+                           "Risk Management", "Trading Discipline"],
+        }, {
+            "@type": "ProfilePage",
+            "name": title,
+            "url": base + "/" + url,
+            "inLanguage": SCHEMA_LANG[lang],
+            "mainEntity": {"@id": person_id},
+            "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
+        }, breadcrumb(lang, site, "author", title)],
+        image={"path": "assets/img/og-about-%s.jpg" % lang,
+               "width": 1200, "height": 630, "alt": title},
+    )
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], "author")), active="")
+
+
+def render_checklist(lang: str, site: dict) -> str:
+    data = load_page("checklist")
+    url = page_url(lang, "checklist")
+    title = data["title"][lang]
+    body_html, heads = prepare_body((data[lang].get("body") or ""), lang, url, {})
+    toc = render_toc(heads, lang)
+    base = site["base_url"].rstrip("/")
+    lede = data[lang].get("lede", "")
+    body = ('<header class="page-head"><h1>%s</h1>%s</header>'
+            '<section class="section"><div class="prose checklist-page">%s%s</div></section>'
+            % (esc(title), '<p class="lede">%s</p>' % esc(lede) if lede else "", toc, body_html))
+    head = head_block(
+        lang=lang, url=url,
+        title=data["seo"][lang]["title"],
+        description=data["seo"][lang]["description"],
+        site=site, page_type="website",
+        alternates={"th": page_url("th", "checklist"), "en": page_url("en", "checklist")},
+        structured=[{
+            "@type": "WebPage", "name": title, "url": base + "/" + url,
+            "inLanguage": SCHEMA_LANG[lang],
+            "description": data["seo"][lang]["description"],
+            "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
+        }, breadcrumb(lang, site, "checklist", title)],
+        image={"path": "assets/img/og-about-%s.jpg" % lang,
+               "width": 1200, "height": 630, "alt": title},
+    )
+    return page_shell(lang=lang, url=url, head=head, body=body, site=site,
+                      other_url=rel(url, page_url(OTHER[lang], "checklist")), active="articles")
+
+
 def render_sample(lang: str, site: dict) -> str:
     data = load_page("sample")
     product = load_page("products")
@@ -2119,6 +2239,8 @@ def render_sitemap(posts: list, site: dict) -> str:
     for name in ("articles", "products", "about", "contact", "privacy", "terms"):
         add(page_url("th", name), page_url("en", name), newest, "0.7")
     add(page_url("th", "sample"), page_url("en", "sample"), newest, "0.6")
+    add(page_url("th", "author"), page_url("en", "author"), newest, "0.5")
+    add(page_url("th", "checklist"), page_url("en", "checklist"), newest, "0.6")
     for post in posts:
         lastmod = post.get("updated") or post["date"]
         add(url_for("th", post["slug"]), url_for("en", post["slug"]), lastmod, "0.8")
@@ -2288,6 +2410,10 @@ def build(quiet: bool = False) -> int:
         "en/terms/index.html": render_legal("en", "terms", site),
         "sample/index.html": render_sample("th", site),
         "en/sample/index.html": render_sample("en", site),
+        "author/index.html": render_author("th", site),
+        "en/author/index.html": render_author("en", site),
+        "checklist/index.html": render_checklist("th", site),
+        "en/checklist/index.html": render_checklist("en", site),
     }
     for post in posts:
         pages["articles/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
@@ -2335,7 +2461,8 @@ def build(quiet: bool = False) -> int:
                  "/products/trading-psychology-book /products/ 301",
                  "/en/products/trading-psychology-book /en/products/ 301"]
     for lang in LANGS:
-        for name in ("articles", "products", "about", "contact", "privacy", "terms", "sample"):
+        for name in ("articles", "products", "about", "contact", "privacy", "terms", "sample",
+                 "author", "checklist"):
             path = page_url(lang, name).rstrip("/")
             redirects.append("/%s /%s/ 301" % (path, path))
     for post in posts:
@@ -2391,7 +2518,7 @@ def build(quiet: bool = False) -> int:
         fh.write(mode + "\n")
 
     if not quiet:
-        count = 16 + len(posts) * 2
+        count = 20 + len(posts) * 2
         print("built %d pages + sitemap/robots -> %s" % (count, OUT_DIR))
         warnings = check_seo(posts, site)
         if warnings:

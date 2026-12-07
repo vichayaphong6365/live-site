@@ -1,0 +1,22 @@
+{
+  "title": {
+    "th": "ผู้เขียน",
+    "en": "Author"
+  },
+  "seo": {
+    "th": {
+      "title": "ผู้เขียน — เด็ด · CalmBeforeClick",
+      "description": "เด็ด — นักเทรดอิสระและผู้เขียนคู่มือ “หยุด 10 วินาทีก่อนคลิก” ประสบการณ์เทรดกว่า 10 ปี ด้านจิตวิทยาการเทรดและวินัย"
+    },
+    "en": {
+      "title": "Author — Ded · CalmBeforeClick",
+      "description": "Ded is an independent trader and the author of Ten Seconds Before You Click, writing about trading psychology and discipline after a decade in the markets."
+    }
+  },
+  "th": {
+    "lede": "นักเทรดอิสระ ผู้เขียนคู่มือ “หยุด 10 วินาทีก่อนคลิก” — เขียนจากความผิดพลาดของตัวเอง ไม่ใช่ทฤษฎี"
+  },
+  "en": {
+    "lede": "Independent trader and author of Ten Seconds Before You Click — writing from my own mistakes, not from theory."
+  }
+}

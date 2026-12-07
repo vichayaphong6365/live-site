@@ -1364,8 +1364,90 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* sample chapter */
-.sample-note {
+/* author profile + author box */
+.author-wrap { max-width: var(--readw); margin: 0 auto; }
+.author-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 0 0 32px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.author-mark { width: 88px; height: 88px; border-radius: 20px; flex: 0 0 auto; }
+.author-card-body { min-width: 0; }
+.author-label {
+  margin: 0 0 4px;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.author-name { margin: 0 0 4px; font-size: 1.45rem; }
+.author-role { margin: 0 0 8px; font-size: .9rem; color: var(--accent-ink); font-weight: 600; }
+.author-facts { margin: 0; font-size: .92rem; color: var(--muted); }
+
+.author-box {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 36px 0 8px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.author-box img { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; }
+.author-box p { margin: 0; }
+.author-box .author-name a { color: var(--text); font-weight: 700; text-decoration: none; }
+.author-box .author-name a:hover { color: var(--accent); }
+.author-box .author-bio { margin-top: 4px; font-size: .88rem; color: var(--muted); }
+.author-box .author-bio a { color: var(--accent-ink); white-space: nowrap; }
+
+/* checklist page */
+.checklist-intro { font-size: 1rem; color: var(--muted); }
+.checklist { display: grid; gap: 2px; margin: 0 0 26px; }
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: .96rem;
+  cursor: pointer;
+}
+.check:last-child { border-bottom: 0; }
+.check input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+.check span { flex: 1; }
+.checklist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 10px;
+}
+.checklist-note { margin: 0; font-size: .82rem; color: var(--muted); }
+
+@media print {
+  .topbar, .footer, .skip, .checklist-actions, .checklist-note, .toc { display: none !important; }
+  .checklist-page { max-width: none; }
+  .check { border-bottom: 1px solid #ccc; }
+  .check input { -webkit-appearance: none; appearance: none; border: 1.5px solid #444; width: 16px; height: 16px; }
+}
+
+@media (max-width: 620px) {
+  .author-card { flex-direction: column; align-items: flex-start; text-align: left; }
+  .author-box { flex-direction: column; }
+}
+
+/* sample chapter */.sample-note {
   display: inline-block;
   margin: 0 0 26px;
   padding: .32em .85em;
