@@ -52,16 +52,16 @@
   },
   "image": {
     "src": "trading-psychology-guide",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบกรอบคิด R-multiple: จุดเข้า จุดตัดขาดทุน และเป้าหมายกำไร (ภาพวาดประกอบ)",
-      "en": "Illustration of an R-multiple framework with entry, stop and target levels"
+      "th": "หินสามก้อนวางซ้อนกันข้างเทียนในถ้วยดินเผาบนโต๊ะไม้ แสงเช้าส่องจากด้านซ้าย",
+      "en": "Three stones stacked beside a lit candle on a wooden desk in morning light"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริงจากบันทึกการเทรด",
-      "en": "Placeholder illustration — to be replaced with a real chart screenshot"
+      "th": "ความสงบไม่ได้มาจากการควบคุมตลาด แต่มาจากการจัดลำดับความคิด",
+      "en": "Calm comes from ordering your thinking, not from controlling the market."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

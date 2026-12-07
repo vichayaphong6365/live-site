@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "drawdown-recovery-90-days",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบแผนฟื้นฟู 90 วัน 3 เฟส (ภาพวาดประกอบ)",
-      "en": "Illustration of a three-phase 90-day recovery plan"
+      "th": "ต้นกล้าเล็กงอกผ่านดินแตกระแหงในแสงเช้าแรก",
+      "en": "A small seedling growing through cracked dry soil in first light"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "การฟื้นตัวไม่เคยเริ่มจากตัวเลข แต่เริ่มจากการที่ยังมีอะไรเหลืออยู่",
+      "en": "Recovery never starts with a number; it starts with what is still left."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

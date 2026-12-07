@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "revenge-trading-stop-the-cycle",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบกฎ Circuit Breaker สามข้อ: ขาดสองไม้ติด จบที่ -2R และกลับเข้าด้วยขนาดครึ่งหนึ่ง (ภาพวาดประกอบ)",
-      "en": "Illustration of three circuit-breaker rules: two losses, -2R, return at half size"
+      "th": "มือกดแป้นคีย์บอร์ดที่สึก แสงแดงสะท้อนบนพื้นโต๊ะไม้",
+      "en": "A hand pressing a worn keyboard key with red light across a wooden desk"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "การเทรดแก้มือมักเริ่มจากมือ ไม่ใช่จากแผน",
+      "en": "Revenge trading usually starts at the hand, not in the plan."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

@@ -52,16 +52,16 @@
   ],
   "image": {
     "src": "loss-aversion-cut-losses",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบอาการถือไม้ขาดทุน: จุดเข้า เส้นตัดขาดทุน และเป้าหมาย (ภาพวาดประกอบ)",
-      "en": "Illustration of holding a losing trade with entry, stop and target levels"
+      "th": "มือหนึ่งถือกระถางดินเผาร้าวที่มีต้นไม้เหี่ยว อีกมือแบว่างอยู่ข้าง ๆ",
+      "en": "One hand holding a cracked pot with a wilting plant, the other open beside it"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริงจากบันทึกการเทรด",
-      "en": "Placeholder illustration — to be replaced with a real chart screenshot"
+      "th": "การปล่อยสิ่งที่กำลังตายอยู่แล้วคือการตัดสินใจ ไม่ใช่ความล้มเหลว",
+      "en": "Letting go of something already dying is a decision, not a failure."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

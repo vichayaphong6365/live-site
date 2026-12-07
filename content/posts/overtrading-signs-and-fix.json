@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "overtrading-signs-and-fix",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบแนวคิด ยิ่งเทรดมากไม่ได้แปลว่ากำไรมากขึ้น (ภาพวาดประกอบ ไม่ใช่ข้อมูลจริง)",
-      "en": "Illustration that more trades do not mean more profit (illustrative, not real data)"
+      "th": "นิ้วกดปุ่มไม้ต้นหนึ่งในแถวยาวที่เรียงลึกเข้าไปในภาพจนเบลอ",
+      "en": "A finger resting on one of a long row of wooden buttons receding into blur"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ยิ่งกดมาก ไม่ได้แปลว่ายิ่งได้มาก",
+      "en": "More clicks do not mean more gain."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

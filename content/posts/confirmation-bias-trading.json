@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "confirmation-bias-trading",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบตารางสองคอลัมน์ หลักฐานที่สนับสนุน vs ที่ค้าน พร้อมเงื่อนไขที่ทำให้คิดผิด (ภาพวาดประกอบ)",
-      "en": "Illustration of a two-column trade audit: supporting evidence against opposing evidence"
+      "th": "เงาคนหันหลังยืนหันหน้าเข้าหาหน้าต่างที่สว่างบานเดียว ท่ามกลางหน้าต่างมืดบานอื่น",
+      "en": "A person's silhouette facing one lit window among many dark ones"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "เราไม่ได้อ่านตลาด — เรากำลังมองหาที่ที่แสงส่องถูกกับความเชื่อของเรา",
+      "en": "We rarely read the market; we look for the light that agrees with us."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

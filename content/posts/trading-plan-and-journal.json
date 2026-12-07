@@ -52,16 +52,16 @@
   ],
   "image": {
     "src": "trading-plan-and-journal",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบเทมเพลตแผนเทรด 1 หน้าและช่องบันทึก 5 ช่อง (ภาพวาดประกอบ)",
-      "en": "Illustration of a one-page trading plan and five-field journal"
+      "th": "สมุดเปิดที่หน้ากระดาษว่าง มีเส้นดินสอจาง ๆ และปากกาวางพาดอยู่",
+      "en": "An open notebook with a faint pencil line and a fountain pen resting on it"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "บันทึกที่ดีเริ่มจากหน้ากระดาษที่ยังว่าง",
+      "en": "A useful journal starts with a page that is still empty."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

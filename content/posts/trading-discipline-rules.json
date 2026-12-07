@@ -53,16 +53,16 @@
   ],
   "image": {
     "src": "trading-discipline-rules",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบกฎเหล็ก 5 ข้อ พร้อมวิธีตรวจว่าทำตามหรือไม่ในวันถัดไป (ภาพวาดประกอบ)",
-      "en": "Illustration of five rules with the daily check that proves compliance"
+      "th": "ไม้บรรทัดเรียบ การ์ดเปล่า และถ้วยเซรามิกเรียงตรงกันบนโต๊ะไม้ แสงเงาตัดชัด",
+      "en": "A plain unmarked ruler, a blank card and a ceramic cup aligned on a wooden desk"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "วินัยคือการจัดของให้เรียงตรง ก่อนที่อารมณ์จะมาขยับมัน",
+      "en": "Discipline is keeping things in line before emotion moves them."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

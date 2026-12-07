@@ -54,16 +54,16 @@
   "cta": "products",
   "image": {
     "src": "why-good-traders-lose",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบ 4 จุดบอดที่กราฟบอกไม่ได้: ขนาดไม้ วินัย อารมณ์ และการบันทึก (ภาพวาดประกอบ)",
-      "en": "Illustration of four blind spots a chart cannot show: size, discipline, emotion, journal"
+      "th": "กระดานหมากรุกที่จัดเรียงเรียบร้อย ยกเว้นตัวหนึ่งล้มตะแคง",
+      "en": "A neat chessboard with one piece lying on its side"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ทุกอย่างดูถูกต้อง ยกเว้นสิ่งเดียวที่ตัดสินผล",
+      "en": "Everything looks correct except the one thing that decided the outcome."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

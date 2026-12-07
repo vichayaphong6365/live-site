@@ -52,16 +52,16 @@
   ],
   "image": {
     "src": "4-emotions-that-wreck-accounts",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบ 4 อารมณ์ที่ทำลายพอร์ต: กลัว โลภ หวัง แค้น (ภาพวาดประกอบ)",
-      "en": "Illustration of the four emotions: fear, greed, hope and revenge"
+      "th": "เก้าอี้ไม้ตัวเดียวในห้องว่าง หันหน้าเข้าหาหน้าต่างใหญ่สี่บานที่แสดงสภาพอากาศต่างกัน",
+      "en": "A single wooden chair in an empty room facing four windows with different weather"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "สี่อารมณ์ไม่ได้มาเดี่ยว — มันมาพร้อมกันจากหลายทิศทาง",
+      "en": "Four emotions rarely arrive alone; they press from several directions at once."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

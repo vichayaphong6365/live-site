@@ -52,16 +52,16 @@
   ],
   "image": {
     "src": "fear-in-trading",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบขนาดไม้ 3 ระดับ (5% / 1% / 0.5%) กับปฏิกิริยาของร่างกายที่ต่างกัน (ภาพวาดประกอบ)",
-      "en": "Illustration of three sizing tiers and how the body reacts to each"
+      "th": "มือวางนิ่งบนคีย์บอร์ดใกล้หน้าต่างที่มีไอน้ำเกาะเป็นหยด",
+      "en": "Hands resting on a keyboard beside a condensation-covered window"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "ร่างกายหยุดก่อนที่ความคิดจะทันตัดสินใจ",
+      "en": "The body stops before the mind gets to decide."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

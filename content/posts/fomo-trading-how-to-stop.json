@@ -52,16 +52,16 @@
   ],
   "image": {
     "src": "fomo-trading-how-to-stop",
-    "mockup": true,
+    "mockup": false,
     "alt": {
-      "th": "ภาพประกอบโซนไล่ราคา: ราคาวิ่งขึ้นเกินจุดเข้าเดิม (ภาพวาดประกอบ)",
-      "en": "Illustration of a chasing zone above the planned entry"
+      "th": "มือ hovering เหนือเมาส์โดยยังไม่กด พร้อมแสงหน้าจอเบลออยู่ด้านหลัง",
+      "en": "A hand hovering above a mouse, blurred screen light far behind"
     },
     "caption": {
-      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
-      "en": "Placeholder illustration — to be replaced with a real screenshot"
+      "th": "วินาทีที่แทบจะกดตามราคาที่วิ่งไปแล้ว",
+      "en": "The second before chasing a move that has already gone."
     },
-    "license": "own-work (illustration)",
+    "license": "own-work",
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""

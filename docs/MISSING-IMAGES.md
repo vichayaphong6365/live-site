@@ -6,23 +6,23 @@
 
 | บทความ | รูปที่มี | สถานะ | ต้องทำ |
 |---|---|---|---|
-| `trading-psychology-guide` (ART-01) | `*-400/800/1200/1600.avif,webp,jpg` + `*-og.jpg` | **mockup** (ภาพวาดด้วยสคริปต์) | แทนด้วยภาพจริง |
-| `4-emotions-that-wreck-accounts` (ART-02) | ชุดเดียวกัน | **mockup** (การ์ด 4 อารมณ์) | แทนด้วยภาพจริง |
-| `fomo-trading-how-to-stop` (ART-03) | ชุดเดียวกัน | **mockup** (กราฟโซนไล่ราคา) | แทนด้วยภาพจริง |
-| `revenge-trading-stop-the-cycle` (ART-04) | ชุดเดียวกัน | **mockup** (การ์ด circuit breaker) | แทนด้วยภาพจริง |
-| `overtrading-signs-and-fix` (ART-05) | ชุดเดียวกัน | **mockup** (กราฟเทียบจำนวนไม้) | แทนด้วยภาพจริง |
-| `loss-aversion-cut-losses` (ART-06) | ชุดเดียวกัน | **mockup** | แทนด้วยภาพจริง |
-| `trading-plan-and-journal` (ART-10) | ชุดเดียวกัน | **mockup** (การ์ดแผนเทรด) | แทนด้วยภาพจริง |
-| `drawdown-recovery-90-days` (ART-11) | ชุดเดียวกัน | **mockup** (ไทม์ไลน์ 90 วัน) | แทนด้วยภาพจริง |
-| `why-good-traders-lose` (ART-13) | ชุดเดียวกัน | **mockup** (4 จุดบอดที่กราฟบอกไม่ได้) | แทนด้วยภาพจริง |
+| `trading-psychology-guide` (ART-01) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `4-emotions-that-wreck-accounts` (ART-02) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `fomo-trading-how-to-stop` (ART-03) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `revenge-trading-stop-the-cycle` (ART-04) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `overtrading-signs-and-fix` (ART-05) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `loss-aversion-cut-losses` (ART-06) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `trading-plan-and-journal` (ART-10) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `drawdown-recovery-90-days` (ART-11) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
+| `why-good-traders-lose` (ART-13) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `10-trading-rules` (ART-15) | ชุดเดียวกัน | **mockup** (การ์ดกฎ 10 ข้อ 4 หมวด) | แทนด้วยภาพจริง |
-| `trading-discipline-rules` (ART-09) | ชุดเดียวกัน | **mockup** (กฎ 5 ข้อ + วิธีตรวจ) | แทนด้วยภาพจริง |
+| `trading-discipline-rules` (ART-09) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `trading-psychology-books-review` (ART-14) | ชุดเดียวกัน | **mockup** (หนังสือ 5 เล่ม + หน้าที่ของแต่ละเล่ม) | แทนด้วยภาพจริง |
-| `fear-in-trading` (ART-08) | ชุดเดียวกัน | **mockup** (ขนาดไม้ 3 ระดับ + ปฏิกิริยาร่างกาย) | แทนด้วยภาพจริง |
+| `fear-in-trading` (ART-08) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `probabilistic-thinking-trading` (ART-12) | ชุดเดียวกัน | **mockup** (100 ไม้ 5 บล็อก +20R) | แทนด้วยภาพจริง |
 | `overnight-holding-psychology` (ART-16) | ชุดเดียวกัน | **mockup** (เช็กลิสต์ 6 ข้อก่อนนอน) | แทนด้วยภาพจริง |
 | `sideways-market-drawdown` (ART-17) | ชุดเดียวกัน | **mockup** (ขั้นบันไดลดขนาดไม้) | แทนด้วยภาพจริง |
-| `confirmation-bias-trading` (ART-07) | ชุดเดียวกัน | **mockup** (ตาราง 2 คอลัมน์) | แทนด้วยภาพจริง |
+| `confirmation-bias-trading` (ART-07) | 2624×1632 ต้นฉบับ → 400/800/1200/1600 avif,webp,jpg + og 1200×630 | ✅ **ภาพจริง** (AI-assisted) | — |
 | `multi-timeframe-discipline` (ART-18) | ชุดเดียวกัน | **mockup** (ลำดับชั้น 3 TF) | แทนด้วยภาพจริง |
 | 3 บทความเดิม (why-fast-money / art-of-sitting / reset) | มีรูป CC0 + เครดิต | ✅ ใช้ได้ (แต่ไม่ใช่ first-hand) | พิจารณาเปลี่ยนเป็นภาพจริง |
 | — | — | ครบทุกบทความแล้ว | เหลือเปลี่ยน mockup เป็นภาพจริง |
