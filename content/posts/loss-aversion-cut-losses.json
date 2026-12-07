@@ -1,0 +1,53 @@
+{
+  "slug": "loss-aversion-cut-losses",
+  "seo": {
+    "th": {
+      "title": "คัทลอส คืออะไร: ทำไมทนดอยได้แต่รีบขายหมู",
+      "description": "คัทลอส คืออะไร ทำไมสมองมนุษย์ถึงยอมทนติดลบหนักได้นานแต่รีบปิดกำไรนิดเดียว เรียนรู้หลัก Prospect Theory และวิธีตั้ง Stop Loss ตามค่า R"
+    },
+    "en": {
+      "title": "Loss Aversion: Why You Hold Losers Too Long",
+      "description": "Prospect theory explains why holding a losing trade feels safer than taking a small loss, and how R-multiple rules fix it."
+    }
+  },
+  "th": {
+    "title": "คัทลอส คืออะไร: ทำไมทนดอยได้แต่รีบขายหมู",
+    "excerpt": "ตัวเลขสีแดงในพอร์ตไม่ได้ทำร้ายเราเท่ากับการต้องกดยอมรับว่าคิดผิด มาดูกลไกเบื้องหลังอาการทนดอยแต่รีบขายหมู พร้อมวิธีตั้งจุดตัดขาดทุนด้วยค่า R ที่ทำตามได้จริง",
+    "faq": [
+      {
+        "q": "ทำไมทนติดลบได้นานแต่กำไรนิดเดียวรีบปิด",
+        "a": "เพราะสมองมองว่าการขาดทุนที่ยังไม่ปิดสถานะเป็นเพียงตัวเลขชั่วคราวที่ยังมีโอกาสฟื้นกลับมาได้ จึงเลือกถือรอเพื่อหลีกเลี่ยงความเจ็บปวดจากการยอมรับความผิดพลาด ในทางกลับกัน เมื่อเห็นกำไรเล็กน้อย สมองจะกลัวว่ากำไรก้อนนั้นจะหายไปจึงเร่งให้รีบปิดเพื่อล็อกความรู้สึกปลอดภัยทันที"
+      },
+      {
+        "q": "คัทลอสแล้วราคาเด้งกลับ ทำไงไม่ให้เสียใจ",
+        "a": "ให้แยกคุณภาพของการตัดสินใจออกจากผลลัพธ์ระยะสั้นของกราฟ เพราะจุดตัดขาดทุนคือเบี้ยประกันที่จ่ายเพื่อป้องกันความเสียหายหนัก หากจุดนั้นเป็นตำแหน่งที่แผนเทรดของคุณผิดทางแล้วจริง ๆ การกดออกตามกติกาถือว่าทำหน้าที่สำเร็จสมบูรณ์ ไม่ว่าหลังจากนั้นราคาจะวิ่งไปทางไหนก็ตาม"
+      },
+      {
+        "q": "ตั้ง SL ตามอะไรจึงไม่ถูกสะบัด",
+        "a": "ควรวางจุดตัดขาดทุนตามโครงสร้างราคาที่พิสูจน์ได้ว่าสมมติฐานของคุณผิดทางแล้ว เช่น ใต้แนวรับสำคัญหรือจุดต่ำสุดของรอบก่อนหน้า พร้อมเผื่อระยะผันผวนของตลาดด้วยค่า ATR แทนการตั้งตามจำนวนเงินหรือเปอร์เซ็นต์ที่คิดเอาเองในใจ"
+      }
+    ]
+  },
+  "en": {
+    "title": "Loss Aversion: Why You Hold Losers Too Long",
+    "excerpt": "An unrealized red number hurts far less than clicking close and admitting you were wrong. Here is why your brain holds losing trades and how R-multiple rules break the habit.",
+    "faq": [
+      {
+        "q": "Why can traders hold a 50% loss yet close a 5% gain immediately?",
+        "a": "An open loss still feels reversible, so holding allows the brain to delay the emotional pain of admitting a mistake. Once a trade shows a small green profit, however, loss aversion shifts into fear of losing that gain, pushing you to lock it in before the market can take it back."
+      },
+      {
+        "q": "What should I do when price bounces right after hitting my stop-loss?",
+        "a": "Judge your execution by whether you followed your invalidation rule, not by where price goes afterward. A stop-loss is an insurance cost designed to cap downside risk, and if your technical premise was broken at that level, exiting cleanly was the right decision."
+      },
+      {
+        "q": "Where should I place a stop-loss so normal market noise does not trigger it?",
+        "a": "Anchor your stop-loss to a clear market structure level—such as beyond a swing high, swing low, or key support zone—plus a volatility buffer like ATR. Placing stops based on an arbitrary dollar amount or tight percentage leaves your order exposed to routine price swings."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology"
+  ]
+}
