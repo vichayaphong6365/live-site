@@ -49,5 +49,21 @@
         "a": "Analyzing a chart in hindsight carries zero financial risk, whereas clicking buy or sell triggers survival responses in the brain. Under live uncertainty, skilled analysts often hesitate on valid entries, move stop-losses, or cut winners early, erasing their statistical edge."
       }
     ]
+  },
+  "image": {
+    "src": "trading-psychology-guide",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบกรอบคิด R-multiple: จุดเข้า จุดตัดขาดทุน และเป้าหมายกำไร (ภาพวาดประกอบ)",
+      "en": "Illustration of an R-multiple framework with entry, stop and target levels"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริงจากบันทึกการเทรด",
+      "en": "Placeholder illustration — to be replaced with a real chart screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
   }
 }

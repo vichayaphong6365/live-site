@@ -49,5 +49,21 @@
   "date": "2026-12-07",
   "tags": [
     "psychology"
-  ]
+  ],
+  "image": {
+    "src": "loss-aversion-cut-losses",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบอาการถือไม้ขาดทุน: จุดเข้า เส้นตัดขาดทุน และเป้าหมาย (ภาพวาดประกอบ)",
+      "en": "Illustration of holding a losing trade with entry, stop and target levels"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริงจากบันทึกการเทรด",
+      "en": "Placeholder illustration — to be replaced with a real chart screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
 }
