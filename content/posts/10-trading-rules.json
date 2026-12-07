@@ -1,0 +1,71 @@
+{
+  "slug": "10-trading-rules",
+  "seo": {
+    "th": {
+      "title": "กฎการเทรด 10 ข้อที่ทำให้รอดในทุกสภาวะ",
+      "description": "กฎการเทรด 10 ข้อที่นักเทรดมืออาชีพใช้รักษาเงินต้นไม่ว่าตลาดจะเป็นขาขึ้น ขาลง หรือไซด์เวย์ พร้อมแนวทางนำกฎไปใช้จริงในแผนเทรดประจำวัน"
+    },
+    "en": {
+      "title": "10 Trading Rules That Keep You Alive",
+      "description": "Ten rules professionals use to protect capital in trending, falling and sideways markets, plus a printable card you can keep."
+    }
+  },
+  "th": {
+    "title": "กฎการเทรด 10 ข้อที่ทำให้รอดในทุกสภาวะ",
+    "excerpt": "ตลาดเปลี่ยนสภาวะอยู่ตลอดเวลา แต่กติการักษาเงินต้นและควบคุมตัวเองต้องนิ่งเสมอ รวมกฎการเทรด 10 ข้อที่แบ่งหน้าที่ชัดเจนตั้งแต่การป้องกันทุนไปจนถึงการปรับตัวตามสภาพตลาด",
+    "faq": [
+      {
+        "q": "กฎข้อไหนสำคัญที่สุดสำหรับมือใหม่",
+        "a": "กฎการจำกัดความเสี่ยงต่อไม้และการวางจุดตัดขาดทุนก่อนกดออเดอร์สำคัญที่สุดสำหรับมือใหม่ เพราะในช่วงแรกคุณย่อมมีข้อผิดพลาดในการอ่านกราฟและควบคุมอารมณ์ การมีเพดานป้องกันเงินต้นจะช่วยให้ความผิดพลาดเหล่านั้นไม่ทำให้พอร์ตเสียหายหนักจนหมดโอกาสเรียนรู้ต่อ"
+      },
+      {
+        "q": "ต้องใช้นานแค่ไหนกว่าจะเป็นนิสัย",
+        "a": "การเปลี่ยนกติกาบนกระดาษให้กลายเป็นพฤติกรรมอัตโนมัติต้องอาศัยการทำซ้ำอย่างต่อเนื่องโดยไม่ยกเว้นกติกาให้ตัวเอง ซึ่งโดยทั่วไปต้องใช้เวลาฝึกฝนและบันทึกทบทวนอย่างสม่ำเสมอประมาณ 30 ถึง 60 วันทำการจึงจะเริ่มทำได้โดยไม่ต้องฝืนใช้พลังใจมากเหมือนช่วงแรก"
+      },
+      {
+        "q": "กฎข้อไหนคนรู้แต่ชอบละเมิด",
+        "a": "กฎที่คนรู้ดีที่สุดแต่ละเมิดบ่อยที่สุดคือการห้ามเลื่อนจุดตัดขาดทุนให้กว้างขึ้นและการหยุดเทรดเมื่อขาดทุนครบขีดจำกัดรายวัน เพราะในจังหวะที่กำลังขาดทุน สมองจะหลอกให้เราอยากยื้อเวลาเพื่อรอราคาเด้งกลับหรืออยากกดไม้เพิ่มเพื่อเอาคืนทันที"
+      }
+    ]
+  },
+  "en": {
+    "title": "10 Trading Rules That Keep You Alive",
+    "excerpt": "Market regimes shift constantly, yet the rules that protect capital and steady your mind must stay fixed. Explore ten distinct trading rules organized from risk defense to regime adaptation.",
+    "faq": [
+      {
+        "q": "Which trading rule is most important for beginners?",
+        "a": "Capping risk per trade and placing a hard stop-loss before clicking are the most critical rules for beginners. Early on, technical and emotional mistakes are unavoidable, and strict capital limits ensure those errors remain small enough for you to stay in the game and learn."
+      },
+      {
+        "q": "How long does it take for trading rules to become automatic habits?",
+        "a": "Turning written guidelines into automatic execution requires consistent repetition without granting yourself exceptions. Most traders need roughly 30 to 60 active trading sessions of disciplined logging before following their rules feels natural rather than effortful."
+      },
+      {
+        "q": "Which rule do traders know best yet break most often?",
+        "a": "The most frequently violated rules are refusing to widen stop-losses and honoring daily loss shutdown limits. Under acute drawdown stress, the brain rationalizes bending both rules to avoid immediate pain or win back losses quickly."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "risk"
+  ],
+  "cta": "products",
+  "image": {
+    "src": "10-trading-rules",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบการ์ดสรุปกฎการเทรด 10 ข้อ แบ่ง 4 หมวดลงในแผน 1 หน้า (ภาพวาดประกอบ)",
+      "en": "Illustration of a ten-rule card grouped into four categories on one page"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "why-good-traders-lose",
+  "seo": {
+    "th": {
+      "title": "เทรดหุ้น มือใหม่: ทำไมรู้กราฟแล้วยังขาดทุน",
+      "description": "เทรดหุ้น มือใหม่มักทุ่มเวลาเรียนอินดิเคเตอร์แต่ยังขาดทุน เพราะผลลัพธ์ส่วนใหญ่อยู่ที่จิตวิทยาและการคุมขนาดไม้ ดูจุดบอด 4 ข้อที่กราฟบอกคุณไม่ได้"
+    },
+    "en": {
+      "title": "Why Good Traders Still Lose Money",
+      "description": "Technical analysis explains only part of the result. See where the rest hides and what to fix before your next trade, step by step."
+    }
+  },
+  "th": {
+    "title": "เทรดหุ้น มือใหม่: ทำไมรู้กราฟแล้วยังขาดทุน",
+    "excerpt": "การอ่านกราฟออกเป็นเพียงจุดเริ่มต้นของเส้นทางเทรดเดอร์ แต่สิ่งที่ตัดสินผลลัพธ์ในพอร์ตจริงคือการคุมขนาดไม้ อารมณ์ และวินัยหน้างาน มาสำรวจจุดบอดที่อินดิเคเตอร์บอกคุณไม่ได้",
+    "faq": [
+      {
+        "q": "เก่งกราฟแล้วยังเสียเงินเพราะอะไร",
+        "a": "เพราะการวิเคราะห์กราฟย้อนหลังไม่มีแรงกดดันทางการเงินเข้ามาเกี่ยวข้อง แต่เมื่อกดออเดอร์ด้วยเงินจริง สมองจะตอบสนองต่อความไม่แน่นอนด้วยความกลัวและความโลภ ทำให้เกิดอาการลังเลไม่กล้าเข้าตามแผน ขยับจุดตัดขาดทุนหนีราคา หรือรีบปิดกำไรเร็วเกินไปจนทำลายความได้เปรียบของระบบ"
+      },
+      {
+        "q": "ควรแก้ที่จิตวิทยาหรือเทคนิคก่อน",
+        "a": "ควรมีระบบเทคนิคอลพื้นฐานที่ชัดเจนและตรวจสอบได้ก่อนว่ามีเงื่อนไขเข้าออกที่สมเหตุสมผล จากนั้นให้ทุ่มน้ำหนักหลักไปที่การฝึกจิตวิทยาและการบริหารความเสี่ยง เพราะหากขาดความสามารถในการทำตามแผน ต่อให้เปลี่ยนระบบเทคนิคอลใหม่ไปเรื่อย ๆ ก็ยังคงเจอปัญหาเดิมซ้ำซาก"
+      },
+      {
+        "q": "คู่มือ PDF ต่างจากคอร์สอย่างไร",
+        "a": "คอร์สเรียนทั่วไปมักเน้นสอนวิธีหาจุดเข้าซื้อขายและตัวชี้วัดบนกราฟผ่านวิดีโอยาว ๆ ซึ่งต้องใช้เวลาดูมากและไม่ได้ออกแบบมาให้หยิบใช้หน้างาน ส่วนคู่มือ PDF ถูกออกแบบเป็นคู่มือภาคปฏิบัติที่เน้นการฝึกควบคุมพฤติกรรมและอารมณ์ พร้อมเทมเพลตและเช็กลิสต์ที่เปิดทบทวนก่อนกดออเดอร์ได้ทันที"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why Good Traders Still Lose Money",
+    "excerpt": "Reading price patterns is only the entry ticket to the market. What determines real account survival is position sizing, emotional control, and execution discipline—the blind spots indicators never show.",
+    "faq": [
+      {
+        "q": "Why do traders who read charts well still lose money?",
+        "a": "Analyzing past candles involves zero financial risk, whereas clicking buy or sell with live capital triggers survival responses in the brain. Under real uncertainty, skilled analysts frequently hesitate on valid entries, widen stop-losses, or cut winners short, eroding their statistical edge."
+      },
+      {
+        "q": "Should you fix your trading psychology or technical strategy first?",
+        "a": "You first need a simple, rule-based technical framework with clear entry and exit criteria. Once those rules exist, focus primarily on behavioral discipline and risk management, because switching technical indicators will never solve execution errors driven by emotion."
+      },
+      {
+        "q": "How is a practical PDF handbook different from a standard trading course?",
+        "a": "Most trading courses focus heavily on chart patterns and indicators delivered through hours of passive video lectures. A structured PDF handbook serves as a concise operational field guide focused on behavior under pressure, paired with actionable templates and checklists you can review right before clicking."
+      }
+    ]
+  },
+  "date": "2026-12-07",
+  "tags": [
+    "psychology",
+    "journaling"
+  ],
+  "cta": "products",
+  "image": {
+    "src": "why-good-traders-lose",
+    "mockup": true,
+    "alt": {
+      "th": "ภาพประกอบ 4 จุดบอดที่กราฟบอกไม่ได้: ขนาดไม้ วินัย อารมณ์ และการบันทึก (ภาพวาดประกอบ)",
+      "en": "Illustration of four blind spots a chart cannot show: size, discipline, emotion, journal"
+    },
+    "caption": {
+      "th": "ภาพประกอบตัวอย่าง (mockup) — จะแทนที่ด้วยภาพจริง",
+      "en": "Placeholder illustration — to be replaced with a real screenshot"
+    },
+    "license": "own-work (illustration)",
+    "credit": "CalmBeforeClick",
+    "source_url": "",
+    "query": ""
+  }
+}
