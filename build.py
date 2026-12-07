@@ -1159,11 +1159,8 @@ def render_home(lang: str, posts: list, site: dict) -> str:
     prod = load_page("products")
     base = site["base_url"].rstrip("/")
 
-    lead = next((p for p in posts if p.get("image")), None)
-    home_image = None
-    if lead:
-        home_image = {"path": "assets/img/%s-og.jpg" % lead["slug"],
-                      "width": 1200, "height": 630, "alt": s["tagline"]}
+    home_image = {"path": "assets/img/og-home-%s.jpg" % lang,
+                  "width": 1200, "height": 630, "alt": s["tagline"]}
     # no image preload here: the cards sit below the fold while the hero text is
     # the LCP element, so preloading them only competes for bandwidth
 
@@ -1171,6 +1168,8 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         {"@type": "WebSite", "name": site["name"], "url": base + "/",
          "inLanguage": SCHEMA_LANG[lang], "description": s["tagline"]},
         {"@type": "Organization", "name": site["author"], "url": base + "/",
+         "logo": {"@type": "ImageObject", "url": base + "/assets/brand/favicon-512.png",
+                  "width": 512, "height": 512},
          "sameAs": [x["url"] for x in ((site.get("contact") or {}).get("social") or []) if x.get("url")]},
         {"@type": "Product", "name": loc(prod["title"], lang),
          "description": loc(prod["subtitle"], lang),
@@ -2321,6 +2320,7 @@ def build(quiet: bool = False) -> int:
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()\n"
         "  X-Frame-Options: SAMEORIGIN\n"
+        "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
     )
     # keep build bookkeeping files off the public site (Workers reads this at upload)
     pages[".assetsignore"] = ".build-mode\n.manifest.json\n.nojekyll\n"
@@ -2343,11 +2343,15 @@ def build(quiet: bool = False) -> int:
     generated = set(pages)
     assets_out = os.path.join(OUT_DIR, "assets")
     if os.path.isdir(ASSETS_DIR):
-        shutil.copytree(ASSETS_DIR, assets_out, dirs_exist_ok=True)
+        # style.css is only the build-time source for the inlined CSS — never served
+        shutil.copytree(ASSETS_DIR, assets_out, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("style.css"))
         # reflect the *source* tree, not leftovers already sitting in public/
         for dirpath, _dirnames, filenames in os.walk(ASSETS_DIR):
             for name in filenames:
                 relp = os.path.relpath(os.path.join(dirpath, name), ASSETS_DIR)
+                if relp.replace(os.sep, "/") == "style.css":
+                    continue
                 generated.add("assets/" + relp.replace(os.sep, "/"))
 
     # legacy /favicon.ico at the site root
