@@ -1366,6 +1366,25 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 }
 .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* post CTA */
+.post-cta {
+  margin: 34px 0 0;
+  padding: 26px 28px;
+  background: var(--accent-soft);
+  border-radius: var(--r);
+  text-align: left;
+}
+.post-cta-kicker {
+  margin: 0 0 6px;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.post-cta-title { margin: 0 0 6px; font-size: 1.22rem; }
+.post-cta-text { margin: 0 0 16px; font-size: .92rem; color: var(--muted); }
+.post-cta .btn { display: inline-block; }
+
 /* author profile + author box */
 .author-wrap { max-width: var(--readw); margin: 0 auto; }
 .author-card {

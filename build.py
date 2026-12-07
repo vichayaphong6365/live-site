@@ -72,6 +72,10 @@ UI = {
         "author_bio": "นักเทรดอิสระ ประสบการณ์กว่า 10 ปี ในหุ้นไทย TFEX และ Forex — เขียนเรื่องจิตวิทยาการเทรดและวินัย",
         "author_role": "นักเทรดอิสระ · ผู้เขียนคู่มือ",
         "author_link": "อ่านประวัติผู้เขียน",
+        "cta_kicker": "ก่อนกดออเดอร์ครั้งถัดไป",
+        "cta_title": "ดาวน์โหลดเช็กลิสต์ 15 ข้อ (ฟรี)",
+        "cta_text": "พิมพ์แปะข้างจอได้ ไม่ต้องสมัคร ใช้ได้เลย",
+        "cta_btn": "รับเช็กลิสต์ฟรี",
         "legal_label": "ข้อมูลทางกฎหมาย",
         "rss": "RSS",
         "see_toc": "ดูสารบัญ 5 ภาค 15 บท",
@@ -166,6 +170,10 @@ UI = {
         "author_bio": "Independent trader with 10+ years across Thai equities, TFEX and FX — writing about trading psychology and discipline.",
         "author_role": "Independent trader · Author",
         "author_link": "Read the author profile",
+        "cta_kicker": "Before your next order",
+        "cta_title": "Download the 15-point checklist (free)",
+        "cta_text": "Print it and keep it next to your screen. No signup needed.",
+        "cta_btn": "Get the free checklist",
         "legal_label": "Legal",
         "rss": "RSS",
         "see_toc": "See the 5 parts",
@@ -934,8 +942,17 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
             ],
         })
 
-    author_box = (
-        '<aside class="author-box">'
+    post_cta = (
+        '<aside class="post-cta">'
+        '<p class="post-cta-kicker">%s</p>'
+        '<p class="post-cta-title">%s</p>'
+        '<p class="post-cta-text">%s</p>'
+        '<a class="btn" href="%s">%s</a>'
+        '</aside>'
+        % (esc(t["cta_kicker"]), esc(t["cta_title"]), esc(t["cta_text"]),
+           esc(rel(url, page_url(lang, "checklist"))), esc(t["cta_btn"])))
+
+    author_box = (        '<aside class="author-box">'
         '<img src="%s" alt="" width="56" height="56" loading="lazy">'
         '<div><p class="author-label">%s</p>'
         '<p class="author-name"><a href="%s">%s</a></p>'
@@ -973,6 +990,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
 <div class="prose">
 %(content)s
 </div>
+%(post_cta)s
 %(author_box)s
 %(related)s
 %(postnav)s
@@ -990,6 +1008,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
         "copy": esc(t["copy"]),
         "toc": toc,
         "content": body_html,
+        "post_cta": post_cta,
         "author_box": author_box,
         "related": related_block(post, posts, lang, url, site),
         "postnav": postnav_block(post, posts, lang, url),
