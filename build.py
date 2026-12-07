@@ -243,7 +243,7 @@ def url_for(lang: str, slug: str | None = None) -> str:
     """Root-relative URL, always ending with a slash (directory index)."""
     if slug is None:
         return "" if lang == "th" else "en/"
-    return "post/%s/" % slug if lang == "th" else "en/post/%s/" % slug
+    return "articles/%s/" % slug if lang == "th" else "en/articles/%s/" % slug
 
 
 PAGE_PATHS = {
@@ -1503,6 +1503,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   <summary><span class="part-num">%(num)s</span><span class="part-title">%(title)s</span><span class="part-ch">%(chapters)s</span></summary>
   <div class="part-body">
     <p>%(body)s</p>
+    <ol class="chapter-list">%(chapter_list)s</ol>
     <p class="outcome"><strong>%(outcome_label)s</strong> %(outcome)s</p>
   </div>
 </details>""" % {
@@ -1511,6 +1512,9 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "title": esc(loc(part["title"], lang)),
         "chapters": esc(loc(part["chapters"], lang)),
         "body": esc(loc(part["body"], lang)),
+        "chapter_list": "".join(
+            '<li><span class="ch-num">%s</span>%s</li>' % (esc(c["n"]), esc(c[lang]))
+            for c in part.get("chapter_list") or []),
         "outcome_label": esc(t["what_you_get"]),
         "outcome": esc(loc(part["outcome"], lang)),
     } for i, part in enumerate(p["parts"]))
@@ -2286,8 +2290,8 @@ def build(quiet: bool = False) -> int:
         "en/sample/index.html": render_sample("en", site),
     }
     for post in posts:
-        pages["post/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
-        pages["en/post/%s/index.html" % post["slug"]] = render_post(post, "en", posts, by_slug, site)
+        pages["articles/%s/index.html" % post["slug"]] = render_post(post, "th", posts, by_slug, site)
+        pages["en/articles/%s/index.html" % post["slug"]] = render_post(post, "en", posts, by_slug, site)
 
     pages["sitemap.xml"] = render_sitemap(posts, site)
     pages["404.html"] = render_404(site)
@@ -2338,6 +2342,9 @@ def build(quiet: bool = False) -> int:
         for lang in LANGS:
             path = url_for(lang, post["slug"]).rstrip("/")
             redirects.append("/%s /%s/ 301" % (path, path))
+            # legacy structure: /post/<slug>/ -> /articles/<slug>/
+            old = ("post/%s" if lang == "th" else "en/post/%s") % post["slug"]
+            redirects.append("/%s /%s/ 301" % (old, path))
     pages["_redirects"] = "\n".join(sorted(set(redirects))) + "\n"
 
     for relpath, content in pages.items():

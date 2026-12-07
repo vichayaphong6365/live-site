@@ -1038,6 +1038,27 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 .part-body { padding: 0 0 16px 38px; }
 .part-body p { margin: 0 0 8px; font-size: .92rem; color: var(--muted); }
 .part-body .outcome { color: var(--text); }
+.chapter-list {
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.chapter-list li {
+  display: flex;
+  gap: 10px;
+  font-size: .9rem;
+  color: var(--text);
+}
+.chapter-list .ch-num {
+  flex: 0 0 22px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: .82rem;
+  color: var(--accent);
+  text-align: right;
+}
 .part[open] summary { color: var(--accent); }
 
 /* bonuses + pricing + compare */

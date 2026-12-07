@@ -101,7 +101,24 @@
       "outcome": {
         "th": "อ่านจบแล้วคุณจะแยกได้ว่าแรงกระตุ้นไหนมาจากข้อมูล และแรงกระตุ้นไหนมาจากร่างกาย",
         "en": "You will be able to tell which urge came from data and which came from your body."
-      }
+      },
+      "chapter_list": [
+        {
+          "n": "1",
+          "th": "แผนที่จิตวิทยานักเทรด 3 ระดับ",
+          "en": "The three levels of a trader's psychology"
+        },
+        {
+          "n": "2",
+          "th": "4 อารมณ์ที่ทำลายพอร์ต (กลัว โลภ หวัง แค้น)",
+          "en": "The four emotions that wreck accounts"
+        },
+        {
+          "n": "3",
+          "th": "Routine ของนักล่า: เทรดน้อยแต่ได้มาก",
+          "en": "The hunter's routine: trade less, keep more"
+        }
+      ]
     },
     {
       "num": "II",
@@ -120,7 +137,24 @@
       "outcome": {
         "th": "ได้เช็กลิสต์ก่อนคลิกที่พิมพ์แปะข้างจอได้ทันที",
         "en": "A pre-click checklist you can print and tape next to your screen."
-      }
+      },
+      "chapter_list": [
+        {
+          "n": "4",
+          "th": "ศิลปะการรอคอยแบบสไนเปอร์",
+          "en": "The sniper's patience"
+        },
+        {
+          "n": "5",
+          "th": "Circuit Breaker ทางอารมณ์",
+          "en": "The emotional circuit breaker"
+        },
+        {
+          "n": "6",
+          "th": "Somatic Trading: อ่านร่างกายก่อนอ่านกราฟ",
+          "en": "Somatic trading: read the body before the chart"
+        }
+      ]
     },
     {
       "num": "III",
@@ -139,7 +173,24 @@
       "outcome": {
         "th": "ขนาดไม้ที่ทำให้คุณหลับสบาย และไม่ต้องเฝ้าจอทั้งคืน",
         "en": "A position size you can sleep on without watching the screen all night."
-      }
+      },
+      "chapter_list": [
+        {
+          "n": "7",
+          "th": "ปลดล็อก Prospect Theory และการปล่อยกำไรให้วิ่ง",
+          "en": "Unlocking prospect theory and letting winners run"
+        },
+        {
+          "n": "8",
+          "th": "12 กับดักอคติทางจิตวิทยา",
+          "en": "Twelve cognitive traps"
+        },
+        {
+          "n": "9",
+          "th": "Discipline OS: วินัยที่ไม่ต้องใช้พลังใจ",
+          "en": "Discipline OS: discipline without willpower"
+        }
+      ]
     },
     {
       "num": "IV",
@@ -158,7 +209,24 @@
       "outcome": {
         "th": "มีแผนเฉพาะกิจสำหรับวันที่แย่ที่สุด ไม่ต้องตัดสินใจด้วยอารมณ์คนเดียว",
         "en": "A plan for your worst days, so the decision is not made by anger alone."
-      }
+      },
+      "chapter_list": [
+        {
+          "n": "10",
+          "th": "Trading Plan & Journal ที่ใช้ได้จริง",
+          "en": "A trading plan and journal that survive contact"
+        },
+        {
+          "n": "11",
+          "th": "แผนฟื้นฟู 90 วันหลังล้างพอร์ต",
+          "en": "The 90-day recovery plan"
+        },
+        {
+          "n": "12",
+          "th": "คิดแบบคาสิโน: Probabilistic edge",
+          "en": "Think like the house: probabilistic edge"
+        }
+      ]
     },
     {
       "num": "V",
@@ -177,7 +245,24 @@
       "outcome": {
         "th": "ระบบบันทึกที่ทำให้เห็นจุดบอดของตัวเองซ้ำ ๆ ก่อนที่มันจะกลายเป็นขาดทุน",
         "en": "A journal that surfaces your repeating blind spots before they become losses."
-      }
+      },
+      "chapter_list": [
+        {
+          "n": "13",
+          "th": "ถือออเดอร์ข้ามคืนอย่างไม่แพนิค",
+          "en": "Holding overnight without panic"
+        },
+        {
+          "n": "14",
+          "th": "Drawdown ในตลาดไซด์เวย์",
+          "en": "Drawdowns in sideways markets"
+        },
+        {
+          "n": "15",
+          "th": "Multi-timeframe hierarchy ที่ไม่สับสน",
+          "en": "A multi-timeframe hierarchy that stops confusion"
+        }
+      ]
     }
   ],
   "bonus_title": {
