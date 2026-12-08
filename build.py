@@ -1294,13 +1294,6 @@ def render_home(lang: str, posts: list, site: dict) -> str:
          "logo": {"@type": "ImageObject", "url": base + "/assets/brand/favicon-512.png",
                   "width": 512, "height": 512},
          "sameAs": [x["url"] for x in ((site.get("contact") or {}).get("social") or []) if x.get("url")]},
-        {"@type": "Product", "name": loc(prod["title"], lang),
-         "description": loc(prod["subtitle"], lang),
-         "brand": {"@type": "Brand", "name": site["name"]},
-         "offers": {"@type": "Offer", "price": str(prod.get("price")),
-                    "priceCurrency": prod.get("currency", "THB"),
-                    "availability": "https://schema.org/InStock",
-                    "url": base + "/" + page_url(lang, "products")}},
     ]
 
     structured.append({
@@ -1740,7 +1733,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "brand": {"@type": "Brand", "name": site["name"]},
         "offers": {"@type": "Offer", "price": str(p["price"]),
                    "priceCurrency": p.get("currency", "THB"),
-                   "availability": "https://schema.org/InStock",
+                   "availability": "https://schema.org/PreOrder",
                    "url": site["base_url"].rstrip("/") + "/" + url},
     }, {
         "@type": "FAQPage",
