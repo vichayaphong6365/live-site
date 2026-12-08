@@ -66,5 +66,28 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "The Disciplined Trader",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman"
+    },
+    {
+      "title": "The Daily Trading Coach",
+      "author": "Brett N. Steenbarger"
+    },
+    {
+      "title": "Best Loser Wins",
+      "author": "Tom Hougaard"
+    }
+  ],
+  "updated": "2026-12-08"
 }

@@ -66,5 +66,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "The Daily Trading Coach",
+      "author": "Brett N. Steenbarger"
+    },
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "SuperTrader",
+      "author": "Van K. Tharp"
+    }
+  ],
+  "updated": "2026-12-08"
 }

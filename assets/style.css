@@ -1698,3 +1698,10 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 /* cards use h3 now that section titles own the h2 slot */
 .card h3 { margin: 0 0 .35em; font-size: 1.12rem; line-height: 1.35; letter-spacing: -.01em; }
 .card h3 a { text-decoration: none; }
+
+/* further reading block */
+.sources { margin-top: 26px; }
+.sources h2 { font-size: 1.05rem; margin: 0 0 .4em; }
+.sources ul { margin: 0; padding-left: 1.1em; display: grid; gap: .35em; }
+.sources li { font-size: .9rem; line-height: 1.6; color: var(--muted); }
+.sources li strong { color: var(--text); }

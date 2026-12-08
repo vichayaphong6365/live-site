@@ -66,5 +66,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "Meditations",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "title": "The Daily Trading Coach",
+      "author": "Brett N. Steenbarger"
+    },
+    {
+      "title": "Trade Like a Monk",
+      "author": "Harneet Singh Kharbanda"
+    }
+  ],
+  "updated": "2026-12-08"
 }

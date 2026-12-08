@@ -67,5 +67,20 @@
     "source_url": "",
     "query": ""
   },
-  "cta": "products"
+  "cta": "products",
+  "sources": [
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "The Daily Trading Coach",
+      "author": "Brett N. Steenbarger"
+    },
+    {
+      "title": "Best Loser Wins",
+      "author": "Tom Hougaard"
+    }
+  ],
+  "updated": "2026-12-08"
 }

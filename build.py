@@ -161,6 +161,8 @@ UI = {
         "prelaunch_note": "เล่มนี้อยู่ในระหว่างเขียน — ยังไม่เปิดให้ซื้อ ลงชื่อรับแจ้งเตือน หรืออ่านตัวอย่างบทแรกได้เลย",
         "prelaunch_cta": "อ่านตัวอย่างบทแรก",
         "status_title": "สถานะการเปิดขาย",
+        "sources_title": "อ่านเพิ่มเติม",
+        "sources_lede": "หนังสือที่แนวคิดในบทความนี้อ้างอิงถึง — สรุปด้วยคำของเราเอง ไม่ได้คัดลอกข้อความ",
         "contact_sent": "ส่งข้อความแล้ว (ตัวอย่าง) — ยังไม่มีการส่งจริง ใช้ลิงก์อีเมลด้านบนแทน",
     },
     "en": {
@@ -275,6 +277,8 @@ UI = {
         "prelaunch_note": "This book is still being written — it is not on sale yet. Join the list for updates, or read the first chapter now.",
         "prelaunch_cta": "Read the first chapter",
         "status_title": "Release status",
+        "sources_title": "Further reading",
+        "sources_lede": "Books the ideas in this article draw on — summarised in our own words, never quoted at length.",
         "contact_sent": "Sent (demo) — nothing was actually delivered; use the email link above",
     },
 }
@@ -1038,6 +1042,14 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
                         for x in (post.get("tags") or [])),
     )
 
+    sources = ""
+    if post.get("sources"):
+        items = "".join('<li><strong>%s</strong> — %s</li>' % (esc(s["title"]), esc(s["author"]))
+                        for s in post["sources"])
+        sources = ('<section class="section sources"><h2>%s</h2>'
+                   '<p class="section-lede">%s</p><ul>%s</ul></section>'
+                   % (esc(t["sources_title"]), esc(t["sources_lede"]), items))
+
     body = """<article class="post">
 %(crumbs)s
 <header class="post-head">
@@ -1052,6 +1064,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
 <div class="prose">
 %(content)s
 </div>
+%(sources)s
 %(post_cta)s
 %(author_box)s
 %(related)s
@@ -1070,6 +1083,7 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
         "copy": esc(t["copy"]),
         "toc": toc,
         "content": body_html,
+        "sources": sources,
         "post_cta": post_cta,
         "author_box": author_box,
         "related": related_block(post, posts, lang, url, site),

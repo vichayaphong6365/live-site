@@ -65,5 +65,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "The Mental Game of Trading",
+      "author": "Jared Tendler"
+    },
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "Trade Like a Monk",
+      "author": "Harneet Singh Kharbanda"
+    }
+  ],
+  "updated": "2026-12-08"
 }

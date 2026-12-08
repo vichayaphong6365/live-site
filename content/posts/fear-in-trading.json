@@ -65,5 +65,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "The Mental Game of Trading",
+      "author": "Jared Tendler"
+    },
+    {
+      "title": "The Psychology of Trading",
+      "author": "Brett N. Steenbarger"
+    },
+    {
+      "title": "Trade Mindfully",
+      "author": "Gary Dayton"
+    }
+  ],
+  "updated": "2026-12-08"
 }

@@ -65,5 +65,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman"
+    },
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "Best Loser Wins",
+      "author": "Tom Hougaard"
+    }
+  ],
+  "updated": "2026-12-08"
 }

@@ -66,5 +66,20 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "The Mental Game of Trading",
+      "author": "Jared Tendler"
+    },
+    {
+      "title": "Trade Mindfully",
+      "author": "Gary Dayton"
+    }
+  ],
+  "updated": "2026-12-08"
 }

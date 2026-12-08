@@ -1,7 +1,7 @@
 {
   "slug": "why-fast-money-blows-accounts",
   "date": "2026-12-05",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "tags": [
     "psychology"
   ],
@@ -66,5 +66,19 @@
     "credit": "CalmBeforeClick",
     "source_url": "",
     "query": ""
-  }
+  },
+  "sources": [
+    {
+      "title": "Trading in the Zone",
+      "author": "Mark Douglas"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman"
+    },
+    {
+      "title": "The Mental Game of Trading",
+      "author": "Jared Tendler"
+    }
+  ]
 }
