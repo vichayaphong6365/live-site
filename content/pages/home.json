@@ -228,5 +228,95 @@
       "th": "ไม่มีสแปม ยกเลิกได้ทุกเมื่อ",
       "en": "No spam. Unsubscribe any time."
     }
+  },
+  "fit": {
+    "title": {
+      "th": "คู่มือนี้เหมาะกับใคร",
+      "en": "Who this manual is for"
+    },
+    "for_title": {
+      "th": "เหมาะถ้าคุณ…",
+      "en": "A good fit if you…"
+    },
+    "for_items": [
+      {
+        "th": "มีระบบเทรดของตัวเองแล้ว แต่ยังคุมอารมณ์ตอนกดจริงไม่ได้",
+        "en": "already have a system, but cannot hold your composure when you click"
+      },
+      {
+        "th": "เคยขยับจุดตัดขาดทุนหนี หรือรีบปิดกำไรก่อนถึงเป้า",
+        "en": "have widened a stop, or closed a winner before the target"
+      },
+      {
+        "th": "อยากได้แบบฝึกที่กรอกได้จริง ไม่ใช่คำคมให้อ่านแล้วจบ",
+        "en": "want exercises you can fill in, not quotes to read and forget"
+      }
+    ],
+    "not_title": {
+      "th": "ยังไม่เหมาะถ้าคุณ…",
+      "en": "Not for you yet if you…"
+    },
+    "not_items": [
+      {
+        "th": "ยังไม่รู้จักคำสั่งซื้อขายพื้นฐาน เช่น Stop Loss หรือ Lot",
+        "en": "do not yet know basic order types such as stop loss or lot size"
+      },
+      {
+        "th": "กำลังมองหาสัญญาณซื้อขายสำเร็จรูปหรือระบบอัตโนมัติ",
+        "en": "are looking for ready-made signals or an automated system"
+      },
+      {
+        "th": "ต้องการผลตอบแทนที่การันตีได้ — เราไม่ขายสิ่งนั้น",
+        "en": "want a guaranteed return — we do not sell one"
+      }
+    ]
+  },
+  "faq": {
+    "title": {
+      "th": "คำถามที่พบบ่อย",
+      "en": "Frequently asked"
+    },
+    "items": [
+      {
+        "q": {
+          "th": "คู่มือนี้ต่างจากคอร์สออนไลน์อย่างไร",
+          "en": "How is the manual different from an online course?"
+        },
+        "a": {
+          "th": "คอร์สสอนให้คุณรู้เรื่องจิตวิทยา แต่คู่มือนี้บังคับให้คุณเขียนและฝึกทุกบท มีเทมเพลตให้กรอกและแบบฝึกหน้ากราฟที่ต้องทำจริงก่อนไปบทถัดไป",
+          "en": "A course lets you learn about psychology. The manual makes you write and practice every chapter, with templates and chart-side exercises you must complete before moving on."
+        }
+      },
+      {
+        "q": {
+          "th": "ต้องมีพื้นฐานการเทรดแค่ไหนจึงจะอ่านได้",
+          "en": "How much trading experience do I need?"
+        },
+        "a": {
+          "th": "ต้องรู้จักคำสั่งพื้นฐานและเคยเทรดด้วยเงินจริงอย่างน้อยระดับหนึ่ง ถ้ายังไม่รู้จัก Stop Loss หรือการคำนวณขนาดไม้ ควรเรียนพื้นฐานก่อนแล้วค่อยกลับมา",
+          "en": "You should know basic order types and have traded with real money at least a little. If stop loss and position sizing are new to you, learn those first."
+        }
+      },
+      {
+        "q": {
+          "th": "ใช้ได้กับตลาดอะไรบ้าง",
+          "en": "Which markets does it apply to?"
+        },
+        "a": {
+          "th": "หลักการทั้งหมดเป็นเรื่องพฤติกรรมและกระบวนการตัดสินใจ จึงใช้ได้กับ FX, ทองคำ, ดัชนี หรือคริปโต แต่ตัวอย่างในคู่มืออ้างอิงบริบทตลาดที่เคลื่อนไหวตลอด 24 ชั่วโมง",
+          "en": "The principles are about behaviour and decision process, so they apply to FX, gold, indices or crypto. Examples reference a market that trades around the clock."
+        }
+      },
+      {
+        "q": {
+          "th": "มีรับประกันคืนเงินไหม และคืนอย่างไร",
+          "en": "Is there a refund policy?"
+        },
+        "a": {
+          "th": "มี 30 วัน หากทำแบบฝึกตามแล้วยังรู้สึกว่าคุมอารมณ์การเทรดไม่ได้ ให้ติดต่อกลับมา เราคืนเงินเต็มจำนวนโดยไม่ต้องให้เหตุผลเพิ่ม — รายละเอียดอยู่ในหน้าสินค้า",
+          "en": "Yes, thirty days. If you work through the exercises and still cannot hold your discipline, contact us and we refund in full without further justification. Details are on the product page."
+        }
+      }
+    ]
   }
 }

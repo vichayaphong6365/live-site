@@ -151,6 +151,7 @@ UI = {
         "checkout_title": "ชำระเงิน (ตัวอย่าง)",
         "checkout_note": "ส่วนนี้เป็น mockup — ยังไม่ได้เชื่อมระบบชำระเงินจริง เมื่อเชื่อม Gumroad หรือ Stripe แล้วปุ่มนี้จะพาไปหน้าจ่ายเงิน",
         "checkout_hint": "ระบบชำระเงินยังไม่เปิดให้บริการ — ปุ่มนี้เปิดตัวอย่างขั้นตอนชำระเงินเท่านั้น",
+        "offer_sample": "ยังไม่แน่ใจ? อ่านบทที่ 1 ฟรี",
     },
     "en": {
         "nav_home": "Home",
@@ -254,6 +255,7 @@ UI = {
         "checkout_title": "Checkout (demo)",
         "checkout_note": "This is a mockup — no payment provider is connected yet. Once Gumroad or Stripe is wired up, this button opens the real checkout.",
         "checkout_hint": "Payments are not open yet — this button only shows a preview of the checkout.",
+        "offer_sample": "Not sure yet? Read chapter one free",
     },
 }
 
@@ -1283,6 +1285,14 @@ def render_home(lang: str, posts: list, site: dict) -> str:
                     "url": base + "/" + page_url(lang, "products")}},
     ]
 
+    structured.append({
+        "@type": "FAQPage",
+        "inLanguage": SCHEMA_LANG[lang],
+        "mainEntity": [{"@type": "Question", "name": loc(f["q"], lang),
+                        "acceptedAnswer": {"@type": "Answer", "text": loc(f["a"], lang)}}
+                       for f in home["faq"]["items"]],
+    })
+
     head = head_block(
         lang=lang, url=url, title=s["seo_title"], description=s["seo_description"],
         site=site, page_type="website",
@@ -1363,6 +1373,21 @@ def render_home(lang: str, posts: list, site: dict) -> str:
       <ul class="bullets">%(bullets)s</ul>
       %(price_row)s
       <a class="btn" href="%(products)s">%(buy)s</a>
+      <p class="offer-alt"><a href="%(sample)s">%(sample_link)s</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="section-head"><h2>%(fit_title)s</h2></div>
+  <div class="fit-grid">
+    <div class="fit-col fit-yes">
+      <h3>%(fit_for_title)s</h3>
+      <ul>%(fit_for)s</ul>
+    </div>
+    <div class="fit-col fit-no">
+      <h3>%(fit_not_title)s</h3>
+      <ul>%(fit_not)s</ul>
     </div>
   </div>
 </section>
@@ -1380,10 +1405,15 @@ def render_home(lang: str, posts: list, site: dict) -> str:
       <figcaption>— %(quote_author)s</figcaption>
     </figure>
     <div class="standards">
-      <h3>%(standards_title)s</h3>
+      <h2>%(standards_title)s</h2>
       <ul>%(standards)s</ul>
     </div>
   </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>%(faq_title)s</h2></div>
+  <div class="faq-list">%(faq_items)s</div>
 </section>
 
 %(newsletter)s
@@ -1420,6 +1450,18 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in prod["bullets"]),
         "price": esc(money(prod)),
         "price_row": price_row_html(prod),
+        "sample": esc(rel(url, page_url(lang, "sample"))),
+        "sample_link": esc(t["offer_sample"]),
+        "fit_title": esc(loc(home["fit"]["title"], lang)),
+        "fit_for_title": esc(loc(home["fit"]["for_title"], lang)),
+        "fit_for": "".join("<li>%s</li>" % esc(loc(x, lang)) for x in home["fit"]["for_items"]),
+        "fit_not_title": esc(loc(home["fit"]["not_title"], lang)),
+        "fit_not": "".join("<li>%s</li>" % esc(loc(x, lang)) for x in home["fit"]["not_items"]),
+        "faq_title": esc(loc(home["faq"]["title"], lang)),
+        "faq_items": "".join(
+            '<details class="faq-item"><summary>%s</summary><div class="faq-a"><p>%s</p></div></details>'
+            % (esc(loc(f["q"], lang)), esc(loc(f["a"], lang)))
+            for f in home["faq"]["items"]),
         "buy": esc(loc(prod["cta"], lang)),
         "insights_title": esc(loc(home["insights"]["title"], lang)),
         "insights_lede": esc(loc(home["insights"]["lede"], lang)),
