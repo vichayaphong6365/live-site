@@ -23,7 +23,6 @@
 
   function paintTheme() {
     if (!themeBtn) return;
-    themeBtn.textContent = root.dataset.theme === "dark" ? "☀" : "☾";
     var label = themeLabel();
     themeBtn.title = label;
     themeBtn.setAttribute("aria-label", label);

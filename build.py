@@ -645,7 +645,7 @@ def page_shell(*, lang: str, url: str, head: str, body: str, site: dict,
     <div class="actions">
       <a class="pill" href="%(other)s" hreflang="%(other_lang)s" lang="%(other_lang)s" title="%(lang_full)s">%(lang_label)s</a>
       <button id="themeBtn" class="pill icon" type="button"
-              data-label-dark="%(ld)s" data-label-light="%(ll)s" aria-label="%(ld)s">☾</button>
+              data-label-dark="%(ld)s" data-label-light="%(ll)s" aria-label="%(ld)s"><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.6A8.6 8.6 0 1 1 10.4 3.4a6.8 6.8 0 0 0 10.2 10.2Z"/></svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg></button>
     </div>
     <button class="burger" type="button" aria-label="%(menu)s" aria-controls="site-nav" aria-expanded="false">
       <span></span><span></span><span></span>
