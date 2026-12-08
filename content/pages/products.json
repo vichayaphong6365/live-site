@@ -12,16 +12,16 @@
   },
   "bullets": [
     {
-      "th": "E-Book 5 ภาค 15 บท จัดหน้าพรีเมียม",
-      "en": "Five parts, fifteen chapters, properly typeset"
+      "th": "วางโครง 5 ภาค 15 บท — บทที่เขียนเสร็จจะทยอยส่งให้ผู้สมัครก่อนใคร",
+      "en": "A planned five parts and fifteen chapters; finished chapters go to subscribers first"
     },
     {
-      "th": "ของแถม 3 รายการ มูลค่ารวม ฿1,590",
-      "en": "Three bonuses worth ฿1,590"
+      "th": "ตัวอย่างบทแรกอ่านฟรี ไม่ต้องสมัคร ไม่ต้องจ่าย",
+      "en": "The first chapter is free to read, no signup and no payment"
     },
     {
-      "th": "เข้าถึงไฟล์ได้ทันทีหลังชำระเงิน",
-      "en": "Instant access after payment"
+      "th": "ยังไม่มีราคาให้จ่าย และไม่มีปุ่มซื้อจนกว่าเล่มจะเสร็จจริง",
+      "en": "Nothing to pay and no buy button until the book is actually finished"
     }
   ],
   "cta": {
@@ -265,8 +265,8 @@
     }
   ],
   "bonus_title": {
-    "th": "ของแถม 3 รายการ มูลค่ารวม ฿1,590",
-    "en": "Three bonuses, worth ฿1,590"
+    "th": "ของแถมในเวอร์ชันเต็ม (จะมอบให้เมื่อเปิดขาย)",
+    "en": "Bonuses in the full edition (released when the book opens)"
   },
   "bonuses": [
     {
@@ -304,8 +304,8 @@
     }
   ],
   "pricing_title": {
-    "th": "ลงทุนกับสติในราคาที่น้อยกว่าค่าเสียโอกาสจากไม้เดียว",
-    "en": "Spend less on your discipline than one bad trade costs"
+    "th": "ราคาเมื่อเปิดขาย",
+    "en": "Price when it opens"
   },
   "includes": [
     {

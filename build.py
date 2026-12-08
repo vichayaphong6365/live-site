@@ -70,9 +70,9 @@ UI = {
         "nav_checklist": "เช็กลิสต์ฟรี",
         "written_by": "เขียนโดย",
         "author_name": "เด็ด",
-        "author_bio": "นักเทรดอิสระ ประสบการณ์กว่า 10 ปี ในหุ้นไทย TFEX และ Forex — เขียนเรื่องจิตวิทยาการเทรดและวินัย",
-        "author_role": "นักเทรดอิสระ · ผู้เขียนคู่มือ",
-        "author_link": "อ่านประวัติผู้เขียน",
+        "author_bio": "เทรดเดอร์ Forex ที่ยังฝึกอยู่ — เขียนเรื่องจิตวิทยาและวินัยจากบันทึกของตัวเองและการอ่านหนังสือ ไม่ได้เขียนจากผลกำไร",
+        "author_role": "เทรดเดอร์ที่ยังฝึกอยู่ · ผู้เรียบเรียงคู่มือ",
+        "author_link": "อ่านว่าผมเขียนจากอะไร",
         "cta_kicker": "ก่อนกดออเดอร์ครั้งถัดไป",
         "cta_title": "ดาวน์โหลดเช็กลิสต์ 15 ข้อ (ฟรี)",
         "cta_text": "พิมพ์แปะข้างจอได้ ไม่ต้องสมัคร ใช้ได้เลย",
@@ -111,7 +111,7 @@ UI = {
         "min_read": "อ่าน {n} นาที",
         "skip": "ข้ามไปเนื้อหา",
         "crumb": "เส้นทาง",
-        "nav_cta": "รับคู่มือ ฿490",
+        "nav_cta": "รับเช็กลิสต์ฟรี",
         "timer_start": "เริ่มนับถอยหลัง 10 วินาที",
         "timer_title": "หยุด 10 วินาที",
         "timer_hint": "หายใจเข้า 4 วินาที · กลั้น 2 วินาที · หายใจออก 4 วินาที แล้วค่อยกด",
@@ -151,7 +151,15 @@ UI = {
         "checkout_title": "ชำระเงิน (ตัวอย่าง)",
         "checkout_note": "ส่วนนี้เป็น mockup — ยังไม่ได้เชื่อมระบบชำระเงินจริง เมื่อเชื่อม Gumroad หรือ Stripe แล้วปุ่มนี้จะพาไปหน้าจ่ายเงิน",
         "checkout_hint": "ระบบชำระเงินยังไม่เปิดให้บริการ — ปุ่มนี้เปิดตัวอย่างขั้นตอนชำระเงินเท่านั้น",
-        "offer_sample": "ยังไม่แน่ใจ? อ่านบทที่ 1 ฟรี",
+        "offer_sample": "อ่านตัวอย่างบทแรก (ฟรี)",
+        "offer_badge": "อยู่ในระหว่างเขียน — ยังไม่เปิดขาย",
+        "offer_1": "วางโครง 5 ภาค 15 บท — บทที่เขียนเสร็จจะทยอยอัปเดตให้ผู้สมัครก่อนใคร",
+        "offer_2": "ตัวอย่างบทแรกอ่านฟรี ไม่ต้องสมัคร",
+        "offer_3": "ไม่มีราคา ไม่มีปุ่มซื้อ จนกว่าเล่มจะเสร็จจริง",
+        "offer_cta": "แจ้งเตือนเมื่อเล่มเสร็จ",
+        "home_bio": "เทรดเดอร์ Forex ที่ยังฝึกอยู่ — เขียน 21 บทความเรื่องจิตวิทยาและวินัย ไม่มีสัญญาณซื้อขาย และไม่สัญญาผลตอบแทน",
+        "prelaunch_note": "เล่มนี้อยู่ในระหว่างเขียน — ยังไม่เปิดให้ซื้อ ลงชื่อรับแจ้งเตือน หรืออ่านตัวอย่างบทแรกได้เลย",
+        "prelaunch_cta": "อ่านตัวอย่างบทแรก",
     },
     "en": {
         "nav_home": "Home",
@@ -174,9 +182,9 @@ UI = {
         "nav_checklist": "Free checklist",
         "written_by": "Written by",
         "author_name": "Ded",
-        "author_bio": "Independent trader with 10+ years across Thai equities, TFEX and FX — writing about trading psychology and discipline.",
-        "author_role": "Independent trader · Author",
-        "author_link": "Read the author profile",
+        "author_bio": "A Forex trader still in training — writing about psychology and discipline from my own notes and reading, not from profits.",
+        "author_role": "Trader still in training · Editor",
+        "author_link": "Read how I write this",
         "cta_kicker": "Before your next order",
         "cta_title": "Download the 15-point checklist (free)",
         "cta_text": "Print it and keep it next to your screen. No signup needed.",
@@ -215,7 +223,7 @@ UI = {
         "min_read": "{n} min read",
         "skip": "Skip to content",
         "crumb": "Breadcrumb",
-        "nav_cta": "Get the manual",
+        "nav_cta": "Free checklist",
         "timer_start": "Start the 10-second countdown",
         "timer_title": "Ten seconds",
         "timer_hint": "Inhale 4s · hold 2s · exhale 4s, then click",
@@ -255,7 +263,15 @@ UI = {
         "checkout_title": "Checkout (demo)",
         "checkout_note": "This is a mockup — no payment provider is connected yet. Once Gumroad or Stripe is wired up, this button opens the real checkout.",
         "checkout_hint": "Payments are not open yet — this button only shows a preview of the checkout.",
-        "offer_sample": "Not sure yet? Read chapter one free",
+        "offer_sample": "Read the first chapter (free)",
+        "offer_badge": "In progress — not on sale yet",
+        "offer_1": "The 15-chapter structure is planned; finished chapters go to subscribers first",
+        "offer_2": "The first chapter is free to read, no signup",
+        "offer_3": "No price, no buy button, until the book is actually finished",
+        "offer_cta": "Tell me when it is ready",
+        "home_bio": "A Forex trader still in training — 21 articles on psychology and discipline, no signals, no promised returns",
+        "prelaunch_note": "This book is still being written — it is not on sale yet. Join the list for updates, or read the first chapter now.",
+        "prelaunch_cta": "Read the first chapter",
     },
 }
 
@@ -555,7 +571,7 @@ def nav_html(lang: str, url: str, active: str) -> str:
         links.append('<a href="%s"%s>%s</a>' % (esc(rel(url, target)), current,
                                                 esc(UI[lang][key])))
     links.append('<a class="nav-cta" href="%s">%s</a>'
-                 % (esc(rel(url, page_url(lang, "products"))), esc(UI[lang]["nav_cta"])))
+                 % (esc(rel(url, page_url(lang, "checklist"))), esc(UI[lang]["nav_cta"])))
     return '<nav class="nav" id="site-nav">%s</nav>' % "".join(links)
 
 def footer_nav(lang: str, url: str) -> str:
@@ -1199,7 +1215,7 @@ def timer_widget(lang: str) -> str:
 
 def newsletter_block(lang: str, title: str, body: str, compact: bool = False) -> str:
     t = UI[lang]
-    return """<section class="newsletter%(compact)s">
+    return """<section class="newsletter%(compact)s" id="newsletter">
   <div class="newsletter-copy">
     <h2>%(title)s</h2>
     <p>%(body)s</p>
@@ -1373,8 +1389,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
       <h2>%(book_title)s</h2>
       <p class="section-lede">%(book_sub)s</p>
       <ul class="bullets">%(bullets)s</ul>
-      %(price_row)s
-      <a class="btn" href="%(products)s">%(buy)s</a>
+      <a class="btn" href="#newsletter">%(buy)s</a>
       <p class="offer-alt"><a href="%(sample)s">%(sample_link)s</a></p>
     </div>
   </div>
@@ -1398,6 +1413,17 @@ def render_home(lang: str, posts: list, site: dict) -> str:
   <div class="section-head"><h2>%(insights_title)s</h2><a class="more" href="%(articles)s">%(view_all)s →</a></div>
   <p class="section-lede">%(insights_lede)s</p>
   <div class="grid">%(cards)s</div>
+</section>
+
+<section class="section">
+  <aside class="author-box">
+    <img src="%(author_icon)s" alt="" width="56" height="56" loading="lazy">
+    <div>
+      <p class="author-label">%(author_label)s</p>
+      <p class="author-name"><a href="%(author_url)s">%(author_name)s</a></p>
+      <p class="author-bio">%(author_bio_home)s <a href="%(author_url)s">%(author_link)s →</a></p>
+    </div>
+  </aside>
 </section>
 
 <section class="section">
@@ -1451,7 +1477,15 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "book_sub": esc(loc(prod["subtitle"], lang)),
         "bullets": "".join("<li>%s</li>" % esc(loc(b, lang)) for b in prod["bullets"]),
         "price": esc(money(prod)),
-        "price_row": price_row_html(prod),
+        "badge": esc(t["offer_badge"]),
+        "bullets": "".join("<li>%s</li>" % esc(t["offer_%d" % i]) for i in (1, 2, 3)),
+        "buy": esc(t["offer_cta"]),
+        "author_icon": esc(rel(url, "assets/brand/icon-day-1024.png")),
+        "author_label": esc(t["written_by"]),
+        "author_url": esc(rel(url, page_url(lang, "author"))),
+        "author_name": esc(t["author_name"]),
+        "author_bio_home": esc(t["home_bio"]),
+        "author_link": esc(t["author_link"]),
         "sample": esc(rel(url, page_url(lang, "sample"))),
         "sample_link": esc(t["offer_sample"]),
         "fit_title": esc(loc(home["fit"]["title"], lang)),
@@ -1464,7 +1498,6 @@ def render_home(lang: str, posts: list, site: dict) -> str:
             '<details class="faq-item"><summary>%s</summary><div class="faq-a"><p>%s</p></div></details>'
             % (esc(loc(f["q"], lang)), esc(loc(f["a"], lang)))
             for f in home["faq"]["items"]),
-        "buy": esc(loc(prod["cta"], lang)),
         "insights_title": esc(loc(home["insights"]["title"], lang)),
         "insights_lede": esc(loc(home["insights"]["lede"], lang)),
         "view_all": esc(t["view_all"]),
@@ -1733,14 +1766,15 @@ def render_products(lang: str, posts: list, site: dict) -> str:
 
     body = """<section class="product-hero">
   <div class="product-copy">
+    <p class="prelaunch">%(prelaunch_note)s</p>
     <p class="badge">%(badge)s</p>
     <h1>%(h1)s</h1>
     <p class="lede">%(sub)s</p>
     <ul class="bullets">%(bullets)s</ul>
     %(price_row)s
     <div class="hero-actions">
-      <button class="btn" type="button" data-open="checkout">%(cta)s</button>
-      <a class="btn ghost" href="%(sample)s">%(cta2)s</a>
+      <a class="btn" href="%(sample)s">%(prelaunch_cta)s</a>
+      <a class="btn ghost" href="%(checklist)s">%(cta2)s</a>
     </div>
     <p class="checkout-hint">%(checkout_hint)s</p>
     <a class="hero-sub-link" href="#curriculum">%(see_toc)s ↓</a>
@@ -1768,8 +1802,8 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   %(price_row_big)s
   <ul class="bullets">%(includes)s</ul>
   <p class="guarantee">%(guarantee)s</p>
-  <button class="btn" type="button" data-open="checkout">%(cta)s</button>
-  <p class="checkout-hint">%(checkout_hint)s</p>
+  <a class="btn" href="%(sample)s">%(prelaunch_cta)s</a>
+  <p class="checkout-hint">%(prelaunch_note)s</p>
   <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a> · <a href="%(checklist)s">%(checklist_label)s →</a></p>
   <div class="faq-list">%(faqs)s</div>
 </section>
@@ -1777,7 +1811,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
 <section class="section">
   <div class="section-head"><h2>%(compare_title)s</h2></div>
   <div class="compare">%(compare)s</div>
-  <div class="center"><button class="btn" type="button" data-open="checkout">%(cta)s</button></div>
+  <div class="center"><a class="btn" href="%(sample)s">%(prelaunch_cta)s</a></div>
 </section>
 
 <section class="section">
@@ -1794,6 +1828,8 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "price_row": price_row_html(p),
         "price_row_big": price_row_html(p, big=True),
         "checkout_hint": esc(t["checkout_hint"]),
+        "prelaunch_note": esc(t["prelaunch_note"]),
+        "prelaunch_cta": esc(t["prelaunch_cta"]),
         "cta": esc(loc(p["cta"], lang)),
         "cta2": esc(loc(p["cta2"], lang)),
         "cover": product_visual(lang, url, p, eager=True),
