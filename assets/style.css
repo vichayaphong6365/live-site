@@ -758,6 +758,22 @@ html[data-theme="dark"] .brand .logo-dark { display: block; }
 }
 .hero-copy { max-width: 640px; }
 .hero-media { margin: 0; }
+/* hero photograph (4:5) — eager but small, text stays the LCP element */
+.hero-media img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-left: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r);
+  background: var(--accent-soft);
+}
+@media (max-width: 900px) {
+  .hero-media img { max-width: 380px; margin: 0 auto; }
+}
+
 .hero-media svg {
   display: block;
   width: 100%;

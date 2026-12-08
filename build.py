@@ -1226,34 +1226,36 @@ def newsletter_block(lang: str, title: str, body: str, compact: bool = False) ->
 # home
 # --------------------------------------------------------------------------
 
-def hero_art() -> str:
-    """Hand-drawn inline SVG: a noisy chart settling into one calm line. ~1 KB, no request."""
-    return """<figure class="hero-media" aria-hidden="true">
-  <svg viewBox="0 0 400 300" role="presentation" focusable="false">
-    <rect width="400" height="300" rx="22" fill="var(--accent-soft)"></rect>
-    <g stroke="currentColor" stroke-width="2" opacity=".26">
-      <line x1="56" y1="92" x2="56" y2="176"></line>
-      <rect x="48" y="110" width="16" height="46" rx="2" fill="currentColor" stroke="none"></rect>
-      <line x1="88" y1="78" x2="88" y2="168"></line>
-      <rect x="80" y="96" width="16" height="52" rx="2" fill="currentColor" stroke="none"></rect>
-      <line x1="120" y1="104" x2="120" y2="196"></line>
-      <rect x="112" y="124" width="16" height="54" rx="2" fill="currentColor" stroke="none"></rect>
-      <line x1="152" y1="70" x2="152" y2="158"></line>
-      <rect x="144" y="86" width="16" height="50" rx="2" fill="currentColor" stroke="none"></rect>
-      <line x1="184" y1="96" x2="184" y2="184"></line>
-      <rect x="176" y="116" width="16" height="46" rx="2" fill="currentColor" stroke="none"></rect>
-      <line x1="216" y1="108" x2="216" y2="192"></line>
-      <rect x="208" y="126" width="16" height="44" rx="2" fill="currentColor" stroke="none"></rect>
-    </g>
-    <path d="M250 148 C 276 148 290 138 314 148 S 342 156 366 146"
-          fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"></path>
-    <circle cx="374" cy="146" r="6" fill="var(--accent)"></circle>
-    <g fill="var(--accent)">
-      <rect x="326" y="34" width="7" height="26" rx="3.5"></rect>
-      <rect x="341" y="34" width="7" height="26" rx="3.5"></rect>
-    </g>
-  </svg>
-</figure>"""
+def hero_art(url: str, lang: str) -> str:
+    """Homepage hero visual: a quiet still-life photograph (4:5, served ≤ 960px).
+
+    Kept eager but never preloaded — the hero text stays the LCP element.
+    """
+    sizes = "(max-width: 860px) 88vw, 440px"
+    alt = {
+        "th": "โต๊ะไม้ในแสงเช้า มีสมุดเปิดอยู่ แก้วชา และหินก้อนเล็ก — ภาพแทนช่วงหยุดสั้น ๆ ก่อนตัดสินใจ",
+        "en": "A wooden desk in morning light with an open notebook, a cup of tea and a small stone",
+    }[lang]
+    avif = ", ".join("%s %dw" % (rel(url, "assets/img/home-hero-%d.avif" % w), w)
+                     for w in (480, 720, 960))
+    webp = ", ".join("%s %dw" % (rel(url, "assets/img/home-hero-%d.webp" % w), w)
+                     for w in (480, 720, 960))
+    jpg = ", ".join("%s %dw" % (rel(url, "assets/img/home-hero-%d.jpg" % w), w)
+                    for w in (480, 720, 960))
+    return (
+        '<figure class="hero-media">'
+        '<picture>'
+        '<source type="image/avif" srcset="%s" sizes="%s">'
+        '<source type="image/webp" srcset="%s" sizes="%s">'
+        '<img src="%s" srcset="%s" sizes="%s" width="960" height="1200" alt="%s" '
+        'loading="eager" decoding="async">'
+        '</picture>'
+        "</figure>"
+    ) % (avif, sizes, webp, sizes,
+         rel(url, "assets/img/home-hero-720.jpg"), jpg, sizes, esc(alt))
+
+
+
 
 
 def render_home(lang: str, posts: list, site: dict) -> str:
@@ -1427,7 +1429,7 @@ def render_home(lang: str, posts: list, site: dict) -> str:
         "articles": esc(rel(url, page_url(lang, "articles"))),
         "breath": esc(t["breath_hint"]),
         "unit": esc(t["unit"]),
-        "art": hero_art(),
+        "art": hero_art(url, lang),
         "stat_parts": esc(t["stat_parts"]),
         "stat_chapters": esc(t["stat_chapters"]),
         "stat_price": esc(t["stat_price"]),
