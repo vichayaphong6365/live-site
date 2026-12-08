@@ -10,16 +10,6 @@
     },
     "social": [
       {
-        "label": "YouTube",
-        "handle": "@calmbeforeclick",
-        "url": "https://www.youtube.com/@calmbeforeclick"
-      },
-      {
-        "label": "X",
-        "handle": "@calmbeforeclick",
-        "url": "https://x.com/calmbeforeclick"
-      },
-      {
         "label": "Instagram",
         "handle": "@calmbeforeclick",
         "url": "https://www.instagram.com/calmbeforeclick"
@@ -80,7 +70,7 @@
     "about_seo_title": "เกี่ยวกับเรา — CalmBeforeClick",
     "about_seo_description": "CalmBeforeClick คือพื้นที่ฝึกจิตวิทยาการเทรดและวินัยแบบ Stoic เราเชื่อว่าการหยุด 10 วินาทีก่อนคลิกเปลี่ยนผลลัพธ์ได้มากกว่าการหาอินดิเคเตอร์ใหม่",
     "contact_seo_title": "ติดต่อเรา — CalmBeforeClick",
-    "contact_seo_description": "สอบถามเรื่องคู่มือปฏิบัติการ เสนอหัวข้อบทความ หรือชวนร่วมงาน — ส่งข้อความถึงทีม CalmBeforeClick ได้เลย เราตอบกลับภายใน 24 ชั่วโมงทำการ"
+    "contact_seo_description": "ติดต่อ CalmBeforeClick — สอบถามเรื่องคู่มือ เสนอหัวข้อบทความ หรือชวนร่วมงาน ติดต่อได้ทางอีเมลและโซเชียลทางการ"
   },
   "en": {
     "tagline": "Trading psychology and Stoic discipline",
@@ -99,6 +89,6 @@
     "about_seo_title": "About — CalmBeforeClick",
     "about_seo_description": "CalmBeforeClick is a practice space for trading psychology and Stoic discipline. Ten seconds before the click changes more than a new indicator ever will.",
     "contact_seo_title": "Contact — CalmBeforeClick",
-    "contact_seo_description": "Questions about the field manual, a topic you want covered, or a collaboration — send a message and we reply within 24 working hours."
+    "contact_seo_description": "Contact CalmBeforeClick — questions about the manual, article suggestions or collaboration, by email and the official channels."
   }
 }

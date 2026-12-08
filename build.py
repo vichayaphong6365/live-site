@@ -160,6 +160,8 @@ UI = {
         "home_bio": "เทรดเดอร์ที่ยืนได้ด้วยระบบ — คุมความเสียหายได้ ไม่ล้างพอร์ตมาหลายปี · ไม่มีสัญญาณซื้อขาย และไม่สัญญาผลตอบแทน",
         "prelaunch_note": "เล่มนี้อยู่ในระหว่างเขียน — ยังไม่เปิดให้ซื้อ ลงชื่อรับแจ้งเตือน หรืออ่านตัวอย่างบทแรกได้เลย",
         "prelaunch_cta": "อ่านตัวอย่างบทแรก",
+        "status_title": "สถานะการเปิดขาย",
+        "contact_sent": "ส่งข้อความแล้ว (ตัวอย่าง) — ยังไม่มีการส่งจริง ใช้ลิงก์อีเมลด้านบนแทน",
     },
     "en": {
         "nav_home": "Home",
@@ -272,6 +274,8 @@ UI = {
         "home_bio": "A trader standing on his own system — damage controlled, no blown account in several years, no signals and no promised returns",
         "prelaunch_note": "This book is still being written — it is not on sale yet. Join the list for updates, or read the first chapter now.",
         "prelaunch_cta": "Read the first chapter",
+        "status_title": "Release status",
+        "contact_sent": "Sent (demo) — nothing was actually delivered; use the email link above",
     },
 }
 
@@ -844,7 +848,7 @@ def post_card(post: dict, lang: str, url: str, site: dict, eager: bool = False,
 %(media)s
 <div class="card-body">
 <div class="card-meta"><time datetime="%(date)s">%(fdate)s</time><span aria-hidden="true">·</span><span>%(read)s</span></div>
-<h2>%(title)s</h2>
+<h3>%(title)s</h3>
 <p>%(excerpt)s</p>
 <div class="card-tags">%(chips)s</div>
 </div>
@@ -1534,7 +1538,7 @@ def render_articles(lang: str, posts: list, site: dict) -> str:
   %(media_block)s
   <div class="featured-copy">
     <p class="badge">%(pick)s</p>
-    <h2><a href="%(link)s">%(title)s</a></h2>
+    <h3><a href="%(link)s">%(title)s</a></h3>
     <p>%(excerpt)s</p>
     <p class="meta-line">%(date)s · %(read)s</p>
     <a class="btn" href="%(link)s">%(read_more)s</a>
@@ -1770,7 +1774,6 @@ def render_products(lang: str, posts: list, site: dict) -> str:
     <h1>%(h1)s</h1>
     <p class="lede">%(sub)s</p>
     <ul class="bullets">%(bullets)s</ul>
-    %(price_row)s
     <div class="hero-actions">
       <a class="btn" href="%(sample)s">%(prelaunch_cta)s</a>
       <a class="btn ghost" href="%(checklist)s">%(cta2)s</a>
@@ -1791,26 +1794,12 @@ def render_products(lang: str, posts: list, site: dict) -> str:
   <div class="parts">%(parts)s</div>
 </section>
 
-<section class="section">
-  <div class="section-head"><h2>%(bonus_title)s</h2></div>
-  <div class="grid three">%(bonuses)s</div>
-</section>
-
 <section class="section pricing-box">
-  <h2>%(pricing_title)s</h2>
-  %(price_row_big)s
-  <ul class="bullets">%(includes)s</ul>
-  <p class="guarantee">%(guarantee)s</p>
+  <h2>%(status_title)s</h2>
   <a class="btn" href="%(sample)s">%(prelaunch_cta)s</a>
   <p class="checkout-hint">%(prelaunch_note)s</p>
   <p class="pricing-sample"><a href="%(sample)s">%(read_sample)s →</a> · <a href="%(checklist)s">%(checklist_label)s →</a></p>
   <div class="faq-list">%(faqs)s</div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2>%(compare_title)s</h2></div>
-  <div class="compare">%(compare)s</div>
-  <div class="center"><a class="btn" href="%(sample)s">%(prelaunch_cta)s</a></div>
 </section>
 
 <section class="section">
@@ -1838,7 +1827,7 @@ def render_products(lang: str, posts: list, site: dict) -> str:
         "parts": parts,
         "bonus_title": esc(loc(p["bonus_title"], lang)),
         "bonuses": bonuses,
-        "pricing_title": esc(loc(p["pricing_title"], lang)),
+        "status_title": esc(t["status_title"]),
         "includes": "".join("<li>%s</li>" % esc(loc(i, lang)) for i in p["includes"]),
         "guarantee": esc(loc(p["guarantee"], lang)),
         "faqs": faqs,

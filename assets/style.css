@@ -1694,3 +1694,7 @@ html[data-theme="dark"] .ring-bg { stroke: rgba(255, 255, 255, .14); }
 
 /* Language switch pill */
 .actions .pill[lang] { text-decoration: none; }
+
+/* cards use h3 now that section titles own the h2 slot */
+.card h3 { margin: 0 0 .35em; font-size: 1.12rem; line-height: 1.35; letter-spacing: -.01em; }
+.card h3 a { text-decoration: none; }
