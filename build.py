@@ -956,7 +956,8 @@ def render_post(post: dict, lang: str, posts: list, by_slug: dict, site: dict) -
             "mainEntityOfPage": {"@type": "WebPage",
                                  "@id": site["base_url"].rstrip("/") + "/" + url},
             "url": site["base_url"].rstrip("/") + "/" + url,
-            "author": {"@type": "Person", "name": t["author_name"],
+            "author": {"@type": "Person", "@id": person_id(site),
+                       "name": t["author_name"],
                        "url": site["base_url"].rstrip("/") + "/" + page_url(lang, "author")},
             "publisher": {"@type": "Organization", "name": site["author"]},
             "articleSection": [((site.get("tags", {}).get(x) or {}).get(lang, x))
@@ -1121,6 +1122,11 @@ def search_text(post: dict) -> str:
         parts.append(c.get("title", ""))
         parts.append(c.get("excerpt", ""))
     return esc(" ".join(parts).lower())
+
+
+def person_id(site: dict) -> str:
+    """One canonical Person node for the author, shared by every page."""
+    return site["base_url"].rstrip("/") + "/author/#person"
 
 
 def money(product: dict) -> str:
@@ -2218,7 +2224,7 @@ def render_author(lang: str, site: dict) -> str:
             '<div class="prose">%s</div></div></section>'
             % (esc(title), '<p class="lede">%s</p>' % esc(lede) if lede else "",
                card, toc, body_html))
-    person_id = base + "/" + url + "#person"
+    pid = person_id(site)
     head = head_block(
         lang=lang, url=url,
         title=data["seo"][lang]["title"],
@@ -2227,7 +2233,7 @@ def render_author(lang: str, site: dict) -> str:
         alternates={"th": page_url("th", "author"), "en": page_url("en", "author")},
         structured=[{
             "@type": "Person",
-            "@id": person_id,
+            "@id": pid,
             "name": t["author_name"],
             "jobTitle": t["author_role"],
             "description": t["author_bio"],
@@ -2239,7 +2245,7 @@ def render_author(lang: str, site: dict) -> str:
             "name": title,
             "url": base + "/" + url,
             "inLanguage": SCHEMA_LANG[lang],
-            "mainEntity": {"@id": person_id},
+            "mainEntity": {"@id": pid},
             "isPartOf": {"@type": "WebSite", "url": base + "/", "name": site["name"]},
         }, breadcrumb(lang, site, "author", title)],
         image={"path": "assets/img/og-about-%s.jpg" % lang,
